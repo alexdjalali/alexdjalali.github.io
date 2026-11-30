@@ -10,6 +10,7 @@ from figures.model import FigureContext
 from figures.posts import (
     anatomy,
     bomb,
+    compgap,
     corpus,
     course,
     decorators,
@@ -112,11 +113,29 @@ def test_qud_stack_is_the_path_from_root_to_the_open_node() -> None:
     assert len(re.findall(r"<circle", svg)) >= len(qud.NODES)
 
 
+def test_compgap_fills_both_continuized_gaps_with_one_adjective() -> None:
+    """Continuations and Muskens: one *tall* fills both gaps of the comparative, via the reduplicator.
+
+    Why: the post's claim is that comparative deletion is a combinator, not ellipsis; the figure must
+    draw exactly that (two gaps, one adjective, the combinator) and the trans-world meaning it yields.
+    What: every word of the sentence frame is labelled, the two gaps are the two yellow squares, one
+    line runs from *tall* to each gap, and the combinator and the resulting Δ term are written out.
+    """
+    svg = compgap.compgap(CTX).svg
+    for word in compgap.FRAME:
+        assert f">{word}<" in svg
+    assert len(re.findall(r'<rect[^>]*fill="#F5C400"', svg)) == 2 * len(compgap.GAPS)  # wash: halo + body
+    assert compgap.GAPS == ("X", "Y")
+    assert ">tall<" in svg and len(re.findall(r'class="an-draw"', svg)) >= len(compgap.GAPS)
+    assert f">{compgap.COMBINATOR}<" in svg and f">{compgap.MEANING}<" in svg
+
+
 @pytest.mark.parametrize(
     "builder",
     [
         anatomy.anatomy,
         bomb.bomb,
+        compgap.compgap,
         corpus.corpus,
         course.course,
         decorators.decorators,
