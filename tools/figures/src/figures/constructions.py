@@ -332,6 +332,53 @@ def hasse(_ctx: FigureContext) -> Figure:
     return Figure(f.svg(), "The Boolean lattice on three constraints, drawn as a Hasse diagram")
 
 
+RELATIONS = ("≡", "⊏", "⊐", "^", "|", "⌣", "#")
+"""MacCartney's seven basic relations: equivalence, forward and reverse entailment, negation,
+alternation, cover and independence."""
+
+_JOIN_ROWS = {
+    "⊏": "⊏⊏#||##",
+    "⊐": "⊐#⊐⌣#⌣#",
+    "^": "^⌣|≡⊐⊏#",
+    "|": "|#|⊏#⊏#",
+    "⌣": "⌣⌣#⊐⊐##",
+}
+"""Rows of the join table for the non-trivial relations, columns in ``RELATIONS`` order, as
+``pynatlog/jointable.py`` (Djalali and Potts) gives them."""
+
+JOIN: dict[str, dict[str, str]] = {
+    "≡": {r: r for r in RELATIONS},
+    **{a: dict(zip(RELATIONS, row, strict=True)) for a, row in _JOIN_ROWS.items()},
+    "#": dict.fromkeys(RELATIONS, "#"),
+}
+"""``JOIN[a][b]``: the relation between x and z when x stands in ``a`` to y and y in ``b`` to z."""
+
+_JOIN_COLOURS = {"≡": K, "⊏": B, "⊐": B, "^": R, "|": R, "⌣": Y}
+
+
+def join_table(_ctx: FigureContext) -> Figure:
+    """Synthetic Logic and PyNatLog: the 7x7 join table of MacCartney's relations, independence blank."""
+    f = Fig(LEAD)
+    x0, y0, s = 24.0, 24.0, 10.0
+    f.text(16, 19, "⋈", 4.2, italic=False, fill=R)
+    for i, r in enumerate(RELATIONS):
+        f.text(x0 + i * s + s / 2, 19, r, 4, italic=False, dt=0.01)
+        f.text(16, y0 + i * s + s / 2 + 1.4, r, 4, italic=False, dt=0.01)
+    for i, a in enumerate(RELATIONS):
+        for j, b in enumerate(RELATIONS):
+            out = JOIN[a][b]
+            if out == "#":
+                continue
+            x, y = x0 + j * s, y0 + i * s
+            f.pop(rect(x + 0.4, y + 0.4, s - 0.8, s - 0.8, _JOIN_COLOURS[out]), dt=0.015)
+            f.text(x + s / 2, y + s / 2 + 1.3, out, 3.6, italic=False, fill=W, dt=0.0)
+    f.line((x0, y0 + 7 * s + 2), (x0 + 7 * s, y0 + 7 * s + 2), w=0.25)
+    return Figure(
+        f.svg(),
+        "The join table of MacCartney's seven natural-logic relations; independent joins are left blank",
+    )
+
+
 def comparative(_ctx: FigureContext) -> Figure:
     """Dissertation on comparatives: Kim is taller than Lee, two degrees on a scale."""
     f = Fig(LEAD)

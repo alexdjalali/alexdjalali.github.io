@@ -1,0 +1,15 @@
+{{ define "title" }}{{ .Title }} · {{ .Site.Title }}{{ end }}
+{{ define "content" }}
+{{- $r := hugo.Data.figures.research -}}
+<section class="page-hero research-hero">
+  <div class="research-hero__text">
+    <p class="kicker">{{ .Params.kicker }}</p>
+    <h1 class="display">{{ partial "rise.html" .Params.headline }}</h1>
+    <p class="lede">{{ $r.patents }} patents, {{ $r.patents_granted }} granted and {{ $r.patents_pending }} pending, in natural language interfaces for data visualization: the work behind Tableau's Ask Data.</p>
+  </div>
+  <div class="research-hero__fig frame">{{ partial "figure.html" (dict "kind" "pages" "key" "patent-output") }}</div>
+</section>
+<article class="research-content">
+  {{ .Content }}
+</article>
+{{ end }}

@@ -1,16 +1,17 @@
-"""Figures tied to one page: data-driven ones (research, lifeline, career lanes) and the constructions."""
+"""Figures tied to one page: data-driven ones (research, patents, lifeline, lanes) and the constructions."""
 
 from __future__ import annotations
 
 from figures import constructions as c
-from figures.bib import output_by_year
+from figures.bib import output_by_year, patent_pending
 from figures.constructions import LEAD
 from figures.data import HORIZON
-from figures.model import Figure, FigureContext
+from figures.model import BibEntry, Figure, FigureContext
 from figures.registry import FigureBuilder
 from figures.svg import PRIMARIES, B, Fig, R, Y, rect
 
-_KIND_COLOURS = (("paper", B), ("dissertation", Y), ("patent", R))
+_KIND_COLOURS = (("paper", B), ("dissertation", Y))
+_PATENT_COLOURS = (("granted", R), ("pending", Y))
 _LANES = {
     "education": (20, B, "Education"),
     "work": (44, R, "Work"),
@@ -18,33 +19,65 @@ _LANES = {
 }
 
 
-def research_output(ctx: FigureContext) -> Figure:
-    """Stack papers (blue), the dissertation (yellow) and patents (red) for each year."""
-    counts = output_by_year(ctx.bib)
-    if not counts:
-        raise ValueError("research_output: no bibliography entries (is static/bib empty?)")
+_LEGEND = {"paper": "papers"}
+"""Legend text for a kind whose plural differs from its key."""
+
+
+def _stacked_by_year(counts: dict[tuple[int, str], int], kinds: tuple[tuple[str, str], ...]) -> Fig:
+    """Draw one stacked bar per year of ``counts``, keyed ``(year, kind)``, plus a legend of ``kinds``."""
     years = list(range(min(y for y, _ in counts), max(y for y, _ in counts) + 1))
-    tallest = max(sum(counts.get((yr, k), 0) for k, _ in _KIND_COLOURS) for yr in years)
+    tallest = max(sum(counts.get((yr, k), 0) for k, _ in kinds) for yr in years)
     unit = min(9.0, 60.0 / tallest)
     bw, x0 = 80 / len(years), 12
     f = Fig(LEAD + 0.1).line((x0, 80), (92, 80), dt=0.1)
     for i, yr in enumerate(years):
         x, y = x0 + i * bw, 80.0
-        for kind, colour in _KIND_COLOURS:
+        for kind, colour in kinds:
             n = counts.get((yr, kind), 0)
             if n:
                 h = n * unit
                 f.grow(rect(x + 0.6, y - h, bw - 1.2, h, colour), vertical=True, dt=0.05)
                 y -= h
-        if yr % 4 == 3 or yr == years[-1]:
+        if len(years) <= 4 or yr % 4 == 3 or yr == years[-1]:
             f.text(x + bw / 2, 86, str(yr), 3, italic=False, dt=0.01)
-    for colour, name, lx in [(B, "papers", 14), (Y, "dissertation", 38), (R, "patents", 70)]:
-        f.pop(rect(lx, 9, 3.2, 3.2, colour)).text(lx + 4.5, 12, name, 3.2, "start")
-    first, last = years[0], years[-1]
+    for (kind, colour), lx in zip(kinds, (14, 38, 62), strict=False):
+        f.pop(rect(lx, 9, 3.2, 3.2, colour)).text(lx + 4.5, 12, _LEGEND.get(kind, kind), 3.2, "start")
+    return f
+
+
+def research_output(ctx: FigureContext) -> Figure:
+    """Stack papers (blue) and the dissertation (yellow) for each year; patents have their own figure."""
+    counts = {k: n for k, n in output_by_year(ctx.bib).items() if k[1] != "patent"}
+    if not counts:
+        raise ValueError("research_output: no bibliography entries (is static/bib empty?)")
+    years = sorted({y for y, _ in counts})
+    f = _stacked_by_year(counts, _KIND_COLOURS)
     return Figure(
         f.svg(),
-        f"Stacked bars of research output per year from {first} to {last}: "
-        "papers, the dissertation and patents",
+        f"Stacked bars of research output per year from {years[0]} to {years[-1]}: "
+        "papers and the dissertation",
+    )
+
+
+def _status(entry: BibEntry) -> str:
+    return "pending" if patent_pending(entry) else "granted"
+
+
+def patent_output(ctx: FigureContext) -> Figure:
+    """Stack granted patents (red) and pending applications (yellow) for each year."""
+    patents = [e for e in ctx.bib if e.kind == "patent"]
+    if not patents:
+        raise ValueError("patent_output: no patent entries (no static/bib/*patent*.bib files)")
+    counts: dict[tuple[int, str], int] = {}
+    for e in patents:
+        counts[(e.year, _status(e))] = counts.get((e.year, _status(e)), 0) + 1
+    years = sorted({y for y, _ in counts})
+    granted = sum(n for (_, k), n in counts.items() if k == "granted")
+    f = _stacked_by_year(counts, _PATENT_COLOURS)
+    return Figure(
+        f.svg(),
+        f"Stacked bars of patents per year from {years[0]} to {years[-1]}: "
+        f"{granted} granted and {len(patents) - granted} pending",
     )
 
 
@@ -94,6 +127,7 @@ def career_lanes(ctx: FigureContext) -> Figure:
 
 PAGE_FIGURES: dict[str, FigureBuilder] = {
     "pages/research-output": research_output,
+    "pages/patent-output": patent_output,
     "pages/lifeline": lifeline,
     "pages/career-lanes": career_lanes,
     "pages/ai-venn": c.ai_venn,
@@ -118,6 +152,7 @@ PAGE_FIGURES: dict[str, FigureBuilder] = {
     "projects/cleargraph-ask-data": c.nl_to_viz,
     "projects/poot": c.hasse,
     "projects/dissertation": c.comparative,
+    "projects/synthetic-logic": c.join_table,
 }
 """Page figures keyed ``<kind>/<key>``, the path of the partial under ``figures/``."""
 

@@ -6,11 +6,11 @@ Personal academic blog built with [Hugo](https://gohugo.io/) on an in-repo theme
 
 ```
 content/
-  about.md, cv.md, publications.md, presentations.md, projects.md, media.md, gear.md, ai-disclaimer.md
+  about.md, cv.md, publications.md, presentations.md, patents.md, projects.md, media.md, gear.md, ai-disclaimer.md
   posts/                    Blog posts (LaTeX math via KaTeX, collapsible code blocks)
   search/                   Site search index
 layouts/                    The whole theme: baseof, one folder per page type
-  _partials/                Head, header (four Books), footer, figure/numeral/glyph helpers, JSON-LD
+  _partials/                Head, header (five Books), footer, figure/numeral/glyph helpers, JSON-LD
   _partials/figures/        Generated SVG figures (committed; never hand-edited)
   _shortcodes/              construction (embeds a generated figure), mermaid
 assets/
@@ -31,7 +31,7 @@ hugo.toml                   Site configuration, Books menu, social links, KaTeX,
 ## Features
 
 - **Byrne's Euclid design**: five-colour palette (red, yellow, blue, black, white), thin IBM Plex, light only (no dark mode)
-- **Four Books**: I Writing, II Research (Talks), III Projects, IV About (Consulting, Resume, Media, Gear, AI disclosure)
+- **Five Books**: I Writing, II Research (Publications, Talks), III Patents, IV Projects (Systems, Courses), V About (Consulting, Resume, Media, Gear, AI disclosure); [ADR-0010](docs/adr/0010-patents-book.md)
 - **Propositions**: each post is numbered by chronological rank, its description is the "To prove:" line, and it ends with Q.E.D.
 - **Generated figures**: every post and data page has an SVG drawn from its own argument or data (see below)
 - **Motion**: figures draw themselves and headlines rise word by word as they scroll into view; `prefers-reduced-motion` and no-JS show everything fully drawn

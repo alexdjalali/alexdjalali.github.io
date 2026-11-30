@@ -6,8 +6,8 @@ type: "projects"
 description: "Systems built by AJ Djalali spanning distributed search, NLP pipelines, and large-scale data infrastructure."
 images:
   - "images/og/pages/projects.png"
-kicker: "Book III. · Systems"
-headline: "Systems: eight constructions, present and past."
+kicker: "Book IV. · Systems"
+headline: "Systems: nine constructions, present and past."
 card: "projects/knowledge-engine-toolkit"
 ---
 
@@ -203,5 +203,27 @@ card: "projects/knowledge-engine-toolkit"
   </p>
   <p>
     <a href="https://stacks.stanford.edu/file/druid:zd767rn6093/djalali_diss_final-augmented.pdf" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-file-pdf"></i> Read the dissertation</a>
+  </p>
+</div>
+
+<div class="project-card">
+  {{< construction "projects/synthetic-logic" >}}
+  <h2>Synthetic Logic &amp; PyNatLog</h2>
+  <div class="project-tech-list">
+    <span class="project-tech">Python</span>
+    <span class="project-tech">NLTK</span>
+    <span class="project-tech">WordNet</span>
+    <span class="project-tech">Natural Logic</span>
+    <span class="project-tech">Categorial Grammar</span>
+    <span class="project-tech">Proof Theory</span>
+  </div>
+  <p>
+    Synthetic logic and PyNatLog are one project seen from two sides (the proofs on one, the code that runs them on the other). MacCartney and Manning&rsquo;s NatLog decides whether one sentence follows from another by composing lexical relations (equivalence, forward and reverse entailment, negation, alternation, cover, independence) up the parse tree, with no translation into first-order logic. With <a href="https://web.stanford.edu/~cgpotts/" target="_blank" rel="noopener noreferrer">Christopher Potts</a> I recast it as a sequent calculus and proved it complete (<a href="https://web.stanford.edu/~icard/logic&language/djalali-potts-natlog.pdf" target="_blank" rel="noopener noreferrer">&ldquo;A Formal Proof System for Natural Logic,&rdquo;</a> 2011). <a href="https://aclanthology.org/2014.lilt-9.11/" target="_blank" rel="noopener noreferrer">&ldquo;Synthetic logic&rdquo;</a> (<em>Linguistic Issues in Language Technology</em>, 2014) then showed that the table of lexical relations has the form of a syllogistic fragment, so the whole system rests on a generalized transitive reasoning (the join table in the figure is that reasoning, written out).
+  </p>
+  <p>
+    <strong>PyNatLog</strong> is the Python implementation, written with Potts at Stanford. Sentences are categorial-grammar trees whose leaves pair a premise word with a hypothesis word (<code>dog/poodle</code>); interpretation is functional application, projecting each lexical relation through its functor&rsquo;s monotonicity and joining the results with the table above. Lexical relations come from a hand-built dictionary or are inferred from WordNet&rsquo;s synset structure, and an experiment harness scores the derived relation against gold labels on aligned question&ndash;answer pairs from CNN transcripts. The same logic carried into industry: at Nuance I built a natural language understanding prototype on it.
+  </p>
+  <p>
+    <a href="https://github.com/alexdjalali/pynatlog" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i> View on GitHub</a>
   </p>
 </div>

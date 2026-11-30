@@ -21,6 +21,7 @@ PAGES = (
     "gear",
     "media",
     "consulting",
+    "patents",
     "presentations",
     "projects",
     "publications",

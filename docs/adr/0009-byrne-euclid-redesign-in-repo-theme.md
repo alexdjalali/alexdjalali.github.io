@@ -37,7 +37,7 @@ Three things block implementing this on the current stack:
    - **Light only:** the colour-scheme toggle and every dark-mode branch are removed. The five-colour palette has no dark variant.
    - **Icons:** the Font Awesome CSS and fonts the site uses are vendored from Coder into `assets/css/fontawesome.css` and `static/fonts/`.
 3. **Information architecture.**
-   - The primary menu becomes four Books: I. Writing (`/posts/`), II. Research (`/publications/`, sub-nav Talks `/presentations/`), III. Projects (`/projects/`), IV. About (`/about/`, sub-nav Resume `/cv/`, Media `/media/`, Gear `/gear/`, AI disclosure `/ai-disclaimer/`). Existing URLs do not change, so no redirects are needed.
+   - The primary menu becomes four Books (a fifth, Patents, was added as Book III by [ADR-0010](0010-patents-book.md)): I. Writing (`/posts/`), II. Research (`/publications/`, sub-nav Talks `/presentations/`), III. Projects (`/projects/`), IV. About (`/about/`, sub-nav Resume `/cv/`, Media `/media/`, Gear `/gear/`, AI disclosure `/ai-disclaimer/`). Existing URLs do not change, so no redirects are needed.
    - Templates derive each post's proposition numeral from its chronological rank. A post's `description` renders as its "To prove:" line.
 4. **Generated figures.**
    - A Python package at `tools/figures/` (uv, ruff, basedpyright, pytest) holds a registry keyed by post slug. It writes one SVG partial per post under `layouts/_partials/figures/`.

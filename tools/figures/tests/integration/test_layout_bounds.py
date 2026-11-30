@@ -71,6 +71,44 @@ def test_display_headlines_are_capped_and_narrow_header_stays_compact(built_site
     assert ".books__num{display:none}" in narrow
 
 
+def test_about_article_spans_the_page_and_only_its_text_keeps_the_measure(built_site: Path) -> None:
+    """The About article is full width, so its rule and lifeline span the page; its text keeps the measure.
+
+    Why: ``.prose`` caps an element at ``--measure``; on About that cap landed on the whole article and
+    squeezed the page, its top rule and the lifeline into one narrow column.
+    What: the About article's own rule lifts the cap, its children keep it, and the timeline is uncapped.
+    """
+    css = site_stylesheet(built_site)
+    assert "about-content prose" in read_html(built_site, "about/index.html")
+    assert "max-width:none" in _rule(css, ".about-content.prose")
+    assert "max-width:var(--measure)" in _rule(css, ".about-content>*")
+    assert "max-width:none" in _rule(css, ".about-content #about-timeline")
+
+
+def test_projects_section_label_names_the_projects_book(built_site: Path) -> None:
+    """The Book label drawn before each Projects section heading matches the page's own kicker.
+
+    Why: the label is a CSS string, so renumbering the Books can leave it naming the wrong Book.
+    What: the ``::before`` content's numeral equals the numeral in the Projects kicker.
+    """
+    kicker = re.search(r'<p class="?kicker"?>(Book [IVX]+\.)', read_html(built_site, "projects/index.html"))
+    rule = _rule(site_stylesheet(built_site), ".projects-content>h2::before")
+    assert kicker and f'content:"{kicker.group(1)} "' in rule
+
+
+def test_narrow_books_wrap_instead_of_scrolling_off_screen(built_site: Path) -> None:
+    """Below 48rem the five Books wrap to a second row rather than hide past the edge in a scroller.
+
+    Why: the nav's scrollbar is hidden, so an off-screen Book (About, at 390px wide) looks absent.
+    What: the narrow ``.books`` rule wraps, and only the sub-nav keeps the horizontal scroller.
+    """
+    narrow = _media_blocks(site_stylesheet(built_site), "47.99rem")
+    books = re.findall(r"\.books\{([^}]*)\}", narrow)
+    assert books and any("flex-wrap:wrap" in b for b in books)
+    assert not any("overflow-x" in b for b in books)
+    assert "overflow-x:auto" in _rule(narrow, ".subnav__inner")
+
+
 def test_resume_technology_logos_are_icon_sized(built_site: Path) -> None:
     """The Resume's Technologies logos are capped at icon size, not drawn at the full prose width."""
     assert read_html(built_site, "cv/index.html").count("tech-icon") > 0

@@ -6,7 +6,7 @@ type: "media"
 description: "Books, music, and shows I'm currently into."
 images:
   - "images/og/pages/media.png"
-kicker: "Book IV. · Media"
+kicker: "Book V. · Media"
 headline: "Media: what I read, hear and watch."
 card: "definition"
 ---

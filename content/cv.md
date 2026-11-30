@@ -8,7 +8,7 @@ tagline: 'Research faculty at <a href="https://www.gatech.edu/" target="_blank" 
 description: "Resume of AJ Djalali — Research Faculty at Georgia Tech, Stanford PhD, 9 patents in NLP for data visualization, former CTO at PerceptivePanda (acquired by Zapier)."
 images:
   - "images/og/pages/cv.png"
-kicker: "Book IV. · Resume"
+kicker: "Book V. · Resume"
 headline: "Resume: a career in three lanes."
 card: "pages/career-lanes"
 ---
@@ -79,7 +79,7 @@ card: "pages/career-lanes"
   <li><span class="pub-authors"><strong>Djalali, AJ</strong>.</span> <span class="pub-title"><a href="https://link.springer.com/article/10.1007/s10849-017-9248-0" target="_blank" rel="noopener noreferrer">"A constructive solution to the ranking problem in Partial Order Optimality Theory."</a></span> <span class="pub-extra"><em>Journal of Logic, Language &amp; Information</em>. 2017.</span></li>
   <li><span class="pub-authors"><strong>Djalali, AJ</strong>.</span> <span class="pub-title"><a href="https://aclanthology.org/2014.lilt-9.11/" target="_blank" rel="noopener noreferrer">"Synthetic logic."</a></span> <span class="pub-extra"><em>Linguistic Issues in Language Technology</em>. 2014.</span></li>
 </ul>
-<p class="cv-list-more"><a href="/publications/">View all publications &amp; patents &rarr;</a></p>
+<p class="cv-list-more"><a href="/publications/">View all publications &rarr;</a> &nbsp; <a href="/patents/">View all patents &rarr;</a></p>
 </div>
 
 {{< technologies >}}

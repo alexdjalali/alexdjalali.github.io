@@ -6,7 +6,7 @@ type: "consulting"
 description: "AI product and engineering, enterprise AI transformation, and board and executive advisory, from someone who has built AI products from the research lab to acquisition."
 images:
   - "images/og/pages/consulting.png"
-kicker: "Book IV. · Consulting"
+kicker: "Book V. · Consulting"
 headline: "Consulting: from the research lab to acquisition."
 card: "definition"
 ---

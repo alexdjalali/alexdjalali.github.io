@@ -6,7 +6,7 @@ from pathlib import Path
 
 import pytest
 
-from figures.bib import load_entries, output_by_year, research_summary
+from figures.bib import load_entries, output_by_year, patent_pending, research_summary
 
 pytestmark = pytest.mark.unit
 
@@ -44,6 +44,15 @@ def test_summary_totals_equal_the_entry_count(entries) -> None:
     assert s["papers"] + s["patents"] + s["dissertation"] == s["total"] == len(entries)
     assert sum(n for kinds in s["by_year"].values() for n in kinds.values()) == len(entries)
     assert sum(output_by_year(entries).values()) == len(entries)
+
+
+def test_summary_splits_patents_into_granted_and_pending(entries) -> None:
+    """Granted plus pending patents equal the patent total; an application note marks one pending."""
+    s = research_summary(entries)
+    pending = [e for e in entries if patent_pending(e)]
+    assert pending and all(e.kind == "patent" and "Application" in e.venue for e in pending)
+    assert s["patents_pending"] == len(pending)
+    assert s["patents_granted"] + s["patents_pending"] == s["patents"]
 
 
 def _write_bib(tmp_path: Path, body: str) -> Path:

@@ -9,16 +9,17 @@ from pathlib import Path
 
 import pytest
 
-from figures.bib import load_entries
+from figures.bib import load_entries, patent_pending
 from figures.constructions import SCALEUPS, TIYA_DAYS, cohort, days_two_three
 from figures.data import load_locations, load_timeline
 from figures.model import Figure, FigureContext
-from figures.pages import PAGE_FIGURES, career_lanes, lifeline, research_output
+from figures.pages import PAGE_FIGURES, career_lanes, lifeline, patent_output, research_output
 
 pytestmark = pytest.mark.unit
 
 EXPECTED_KEYS = {
     "pages/research-output",
+    "pages/patent-output",
     "pages/lifeline",
     "pages/career-lanes",
     "pages/ai-venn",
@@ -43,6 +44,7 @@ EXPECTED_KEYS = {
     "projects/cleargraph-ask-data",
     "projects/poot",
     "projects/dissertation",
+    "projects/synthetic-logic",
 }
 
 
@@ -77,9 +79,28 @@ def test_career_lanes_has_one_bar_per_entry(ctx: FigureContext) -> None:
 
 
 def test_research_output_has_a_bar_segment_per_year_and_kind(ctx: FigureContext) -> None:
-    """One stacked segment for each (year, kind) pair present in the bibliography."""
-    pairs = {(e.year, e.kind) for e in ctx.bib}
-    assert _bars(research_output(ctx).svg) == len(pairs)
+    """One stacked segment per (year, kind) of papers and the dissertation; patents have their own Book."""
+    pairs = {(e.year, e.kind) for e in ctx.bib if e.kind != "patent"}
+    svg = research_output(ctx).svg
+    assert _bars(svg) == len(pairs)
+    assert ">patents<" not in svg
+
+
+def test_patent_output_has_a_bar_segment_per_year_and_status(ctx: FigureContext) -> None:
+    """One stacked segment per (year, granted-or-pending) pair among the patents, and both legends."""
+    pairs = {(e.year, patent_pending(e)) for e in ctx.bib if e.kind == "patent"}
+    svg = patent_output(ctx).svg
+    assert {p for _, p in pairs} == {True, False}
+    assert _bars(svg) == len(pairs)
+    assert ">granted<" in svg and ">pending<" in svg
+
+
+def test_patent_output_with_no_patents_names_the_cause(ctx: FigureContext) -> None:
+    """A bibliography without patents raises a message naming the cause."""
+    papers = tuple(e for e in ctx.bib if e.kind != "patent")
+    no_patents = FigureContext(slug="page", bib=papers, locations=(), timeline=())
+    with pytest.raises(ValueError, match="no patent entries"):
+        patent_output(no_patents)
 
 
 def test_cohort_draws_ten_scaleups_around_one_campus(ctx: FigureContext) -> None:
@@ -147,6 +168,27 @@ def test_toolkit_draws_eight_layers_in_go_and_python(ctx: FigureContext) -> None
     for layer in TOOLKIT_LAYERS:
         assert f">{layer}<" in svg
     assert ">Go<" in svg and ">Python<" in svg
+
+
+def test_join_table_draws_maccartneys_seven_relations_and_their_joins(ctx: FigureContext) -> None:
+    """Synthetic Logic and PyNatLog: the 7x7 join table, one cell per pair, independence left blank.
+
+    Why: the figure must encode the join table pynatlog's ``JoinTable`` implements, not a decoration.
+    What: the table's landmark joins hold, every relation heads a row and a column, and exactly the
+    non-independent joins are drawn as cells.
+    """
+    from figures.constructions import JOIN, RELATIONS, join_table
+
+    assert RELATIONS == ("≡", "⊏", "⊐", "^", "|", "⌣", "#")
+    assert JOIN["^"]["^"] == "≡"  # double negation
+    assert JOIN["⊏"]["⊏"] == "⊏"  # forward entailment is transitive
+    assert JOIN["⊏"]["^"] == "|" and JOIN["⊐"]["^"] == "⌣"
+    assert all(JOIN["≡"][r] == r and JOIN["#"][r] == "#" for r in RELATIONS)
+    svg = join_table(ctx).svg
+    cells = re.findall(r'<g class="an-pop"[^>]*><rect', svg)
+    assert len(cells) == sum(JOIN[a][b] != "#" for a in RELATIONS for b in RELATIONS)
+    for r in RELATIONS:
+        assert svg.count(f">{r}<") >= 2  # a row head and a column head
 
 
 def test_semester_draws_fifteen_week_cells_in_seven_pillar_groups(ctx: FigureContext) -> None:

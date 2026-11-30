@@ -88,6 +88,11 @@ def load_entries(bib_dir: Path) -> list[BibEntry]:
     return sorted(entries, key=lambda e: (e.year, e.key))
 
 
+def patent_pending(entry: BibEntry) -> bool:
+    """Return whether ``entry`` is a patent application not yet granted (its note names an Application)."""
+    return entry.kind == "patent" and "Application" in entry.venue
+
+
 def output_by_year(entries: list[BibEntry] | tuple[BibEntry, ...]) -> dict[tuple[int, str], int]:
     """Return how many entries of each kind were published in each year."""
     return dict(Counter((e.year, e.kind) for e in entries))
@@ -102,6 +107,8 @@ def research_summary(entries: list[BibEntry] | tuple[BibEntry, ...]) -> dict[str
     return {
         "papers": kinds["paper"],
         "patents": kinds["patent"],
+        "patents_granted": kinds["patent"] - sum(patent_pending(e) for e in entries),
+        "patents_pending": sum(patent_pending(e) for e in entries),
         "dissertation": kinds["dissertation"],
         "total": len(entries),
         "by_year": by_year,

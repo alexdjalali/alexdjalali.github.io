@@ -6,7 +6,7 @@ type: "about"
 description: "Research Faculty at Georgia Tech, Stanford PhD in Linguistics, and former CTO of PerceptivePanda (acquired by Zapier). NLP, AI, and software engineering."
 images:
   - "images/og/pages/about.png"
-kicker: "Book IV."
+kicker: "Book V."
 headline: "About: {homes} homes, a few obsessions, one author."
 card: "definition"
 ---

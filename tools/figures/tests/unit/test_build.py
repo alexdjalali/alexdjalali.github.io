@@ -18,11 +18,14 @@ from figures.registry import registered
 pytestmark = pytest.mark.unit
 
 BIB = "@article{a2020x,\n  title = {T},\n  author = {A},\n  journal = {J},\n  year = {2020}\n}\n"
+PATENT_BIB = (
+    "@misc{a2021patent1,\n  title = {P},\n  author = {A},\n  note = {US Patent 1},\n  year = {2021}\n}\n"
+)
 
 
 @pytest.fixture
 def repo(tmp_path: Path) -> Path:
-    """Build a minimal repo skeleton: posts (one a draft), one bib file, and the data files."""
+    """Build a minimal repo skeleton: posts (one a draft), a paper and a patent bib, and the data files."""
     (tmp_path / "hugo.toml").write_text(
         'baseURL = "https://example.org/"\ntitle = "site"\n[params]\ndefinition = "A test site."\n'
         'definitionLabel = "Definition 1."\n'
@@ -38,6 +41,7 @@ def repo(tmp_path: Path) -> Path:
         (posts / f"{slug}.md").write_text("---\ntitle: R\n---\nx\n", encoding="utf-8")
     (tmp_path / "static" / "bib").mkdir(parents=True)
     (tmp_path / "static" / "bib" / "a2020x.bib").write_text(BIB, encoding="utf-8")
+    (tmp_path / "static" / "bib" / "a2021patent1.bib").write_text(PATENT_BIB, encoding="utf-8")
     (tmp_path / "data").mkdir()
     (tmp_path / "data" / "locations.json").write_text(
         json.dumps([{"startdate": "1990-01-01", "enddate": "", "title": "X", "shorttitle": "X"}]),

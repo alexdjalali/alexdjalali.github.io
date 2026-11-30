@@ -7,7 +7,7 @@ layout: "page-avatar"
 description: "Transparency about AI usage on this site."
 images:
   - "images/og/pages/ai-disclaimer.png"
-kicker: "Book IV. · AI disclosure"
+kicker: "Book V. · AI disclosure"
 headline: "AI disclosure: the author and Claude overlap."
 card: "pages/ai-venn"
 ---
@@ -30,7 +30,7 @@ The site itself — layout, styling, JavaScript, and infrastructure — was also
 
 ### A note on publications
 
-All errors on this site are my own. Author ordering on the [publications](/publications/) page does not reflect the order of authorship in the original print versions — I list myself first for navigability. Consult the linked source or BibTeX entry for canonical citation order.
+All errors on this site are my own. Author ordering on the [publications](/publications/) and [patents](/patents/) pages does not reflect the order of authorship in the original print versions — I list myself first for navigability. Consult the linked source or BibTeX entry for canonical citation order.
 
 ### Why disclose this
 

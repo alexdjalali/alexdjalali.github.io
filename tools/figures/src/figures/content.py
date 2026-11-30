@@ -81,7 +81,7 @@ class PageCard:
     """A Book page's social card: the same kicker and headline its hero shows, over one page figure."""
 
     kicker: str
-    """The label above the headline, e.g. ``Book III. · Systems``."""
+    """The label above the headline, e.g. ``Book IV. · Systems``."""
 
     headline: str
     """The hero headline; ``{homes}`` stands for the number of locations, filled in by the caller."""
