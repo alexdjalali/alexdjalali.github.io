@@ -1,4 +1,4 @@
-/* About: hero with the portrait on a yellow disc, then the prose column. */
+/* About: hero with the portrait on a yellow disc, then the prose at the full container width. */
 
 .about-hero-section { display: flex; flex-wrap: wrap; align-items: center; gap: 2.5rem 4rem; }
 .about-hero-section__text { flex: 1 1 26rem; min-width: 0; }
@@ -7,9 +7,8 @@
 .about-portrait img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 12%; mix-blend-mode: multiply; filter: grayscale(1) contrast(1.45); }
 
 .about-content { padding: 2rem 0 4rem; border-top: 1px solid var(--black); }
-/* The article is full width (its rule and the lifeline span the page); only its children keep the measure. */
+/* Lift the .prose measure: the article and its text span the container, like the Research and Projects pages. */
 .about-content.prose { max-width: none; }
-.about-content > * { max-width: var(--measure); }
 .about-content h3 { margin: 3rem 0 1rem; font-size: 2rem; font-weight: 300; }
 .about-content a { color: var(--black); border-bottom: 1px solid var(--red); }
 .about-content a:hover { color: var(--red); }

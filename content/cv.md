@@ -8,7 +8,7 @@ tagline: 'Research faculty at <a href="https://www.gatech.edu/" target="_blank" 
 description: "Resume of AJ Djalali — Research Faculty at Georgia Tech, Stanford PhD, 9 patents in NLP for data visualization, former CTO at PerceptivePanda (acquired by Zapier)."
 images:
   - "images/og/pages/cv.png"
-kicker: "Book V. · Resume"
+kicker: "Book IV. · Resume"
 headline: "Resume: a career in three lanes."
 card: "pages/career-lanes"
 ---

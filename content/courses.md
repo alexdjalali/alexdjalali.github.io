@@ -6,7 +6,7 @@ type: "courses"
 description: "Courses by AJ Djalali: applied AI with Microsoft Copilot, and a graduate course in software engineering for AI and distributed systems."
 images:
   - "images/og/pages/courses.png"
-kicker: "Book IV. · Courses"
+kicker: "Book III. · Courses"
 headline: "Courses: the same tools, taught hands-on."
 card: "courses/tiya-applied-ai"
 ---

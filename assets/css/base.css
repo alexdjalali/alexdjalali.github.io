@@ -100,7 +100,7 @@ main.container { padding-bottom: 4rem; }
 .subnav a { padding: 0.75rem 0; }
 .subnav a.on { color: var(--red); }
 
-/* Narrow screens: mark and search share the first row. The five Books sit on one row, tracked tighter,
+/* Narrow screens: mark and search share the first row. The Books sit on one row, tracked tighter,
    and wrap to a second on the smallest phones (a hidden scrollbar would hide a Book); the sub-nav scrolls. */
 @media (max-width: 47.99rem) {
   .site-header__bar { gap: 0 1rem; padding-top: 1rem; padding-bottom: 0.25rem; }

@@ -1,4 +1,4 @@
-"""Story 1 truths: the in-repo theme builds, keeps every URL, and exposes five Books."""
+"""Story 1 truths: the in-repo theme builds, keeps every URL, and exposes four Books."""
 
 from __future__ import annotations
 
@@ -52,18 +52,19 @@ def test_every_pre_redesign_url_still_renders(built_site: Path, repo_root: Path)
         assert path.is_file() and path.stat().st_size > 0, rel
 
 
-def test_primary_nav_has_five_books(built_site: Path) -> None:
-    """The primary nav lists exactly Writing, Research, Patents, Projects, About, in order."""
+def test_primary_nav_has_four_books(built_site: Path) -> None:
+    """The primary nav lists exactly Writing, Research, Projects, About, in order."""
     links = nav_links(read_html(built_site, "index.html"))["Primary"]
     names = [re.sub(r"^[IVX]+\.\s*", "", t) for t in links]
-    assert names == ["Writing", "Research", "Patents", "Projects", "About"]
+    assert names == ["Writing", "Research", "Projects", "About"]
 
 
 @pytest.mark.parametrize(
     ("page", "label", "expected"),
     [
-        ("publications/index.html", "Research sections", ["Publications", "Talks"]),
-        ("presentations/index.html", "Research sections", ["Publications", "Talks"]),
+        ("publications/index.html", "Research sections", ["Publications", "Talks", "Patents"]),
+        ("presentations/index.html", "Research sections", ["Publications", "Talks", "Patents"]),
+        ("patents/index.html", "Research sections", ["Publications", "Talks", "Patents"]),
         ("projects/index.html", "Projects sections", ["Systems", "Courses"]),
         ("courses/index.html", "Projects sections", ["Systems", "Courses"]),
         (

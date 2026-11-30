@@ -81,7 +81,7 @@ categories:
       - "**[Raycast](https://www.raycast.com/)**: Spotlight replacement with 28 custom script commands"
       - "**[Rectangle](https://rectangleapp.com/)**: Keyboard-driven window tiling"
       - "**[1Password](https://1password.com/)**: Password manager"
-kicker: "Book V. · Gear"
+kicker: "Book IV. · Gear"
 headline: "Gear: the instruments of the work."
 card: "pages/scout"
 ---

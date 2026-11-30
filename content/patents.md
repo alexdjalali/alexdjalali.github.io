@@ -6,7 +6,7 @@ type: "patents"
 description: "Patents by AJ Djalali in natural language interfaces for data visualization: underspecified utterances, intent inference, cascading edits, levels of detail and table calculations."
 images:
   - "images/og/pages/patents.png"
-kicker: "Book III."
+kicker: "Book II. · Patents"
 headline: "Patents: teaching a chart to answer a question."
 card: "pages/patent-output"
 ---

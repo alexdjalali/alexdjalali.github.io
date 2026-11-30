@@ -88,7 +88,7 @@ connectsrc = ["'self'", "https://www.google-analytics.com", "https://www.googlet
 [languages.en]
 languageName = "English"
 
-# Primary navigation: five Books; `match` lists the URL prefixes that mark a Book active.
+# Primary navigation: four Books; `match` lists the URL prefixes that mark a Book active.
 
 [[languages.en.menu.main]]
 identifier = "writing"
@@ -104,20 +104,12 @@ name = "Research"
 weight = 2
 url = "publications/"
 [languages.en.menu.main.params]
-match = ["/publications/", "/presentations/"]
-
-[[languages.en.menu.main]]
-identifier = "patents"
-name = "Patents"
-weight = 3
-url = "patents/"
-[languages.en.menu.main.params]
-match = ["/patents/"]
+match = ["/publications/", "/presentations/", "/patents/"]
 
 [[languages.en.menu.main]]
 identifier = "projects"
 name = "Projects"
-weight = 4
+weight = 3
 url = "projects/"
 [languages.en.menu.main.params]
 match = ["/projects/", "/courses/"]
@@ -125,7 +117,7 @@ match = ["/projects/", "/courses/"]
 [[languages.en.menu.main]]
 identifier = "about"
 name = "About"
-weight = 5
+weight = 4
 url = "about/"
 [languages.en.menu.main.params]
 match = ["/about/", "/consulting/", "/cv/", "/media/", "/gear/", "/ai-disclaimer/"]
@@ -143,6 +135,13 @@ parent = "research"
 name = "Talks"
 weight = 2
 url = "presentations/"
+
+[[languages.en.menu.main]]
+identifier = "patents"
+parent = "research"
+name = "Patents"
+weight = 3
+url = "patents/"
 
 [[languages.en.menu.main]]
 identifier = "systems"

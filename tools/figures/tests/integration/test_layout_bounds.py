@@ -71,18 +71,17 @@ def test_display_headlines_are_capped_and_narrow_header_stays_compact(built_site
     assert ".books__num{display:none}" in narrow
 
 
-def test_about_article_spans_the_page_and_only_its_text_keeps_the_measure(built_site: Path) -> None:
-    """The About article is full width, so its rule and lifeline span the page; its text keeps the measure.
+def test_about_article_and_its_text_span_the_page(built_site: Path) -> None:
+    """The About article and its text run the full container width, like the Research and Projects pages.
 
-    Why: ``.prose`` caps an element at ``--measure``; on About that cap landed on the whole article and
-    squeezed the page, its top rule and the lifeline into one narrow column.
-    What: the About article's own rule lifts the cap, its children keep it, and the timeline is uncapped.
+    Why: ``.prose`` caps an element at ``--measure``; on About that cap (on the article, then on its
+    paragraphs) read as one narrow column with the rest of the page left empty.
+    What: neither the About article nor its children are capped at the measure.
     """
     css = site_stylesheet(built_site)
     assert "about-content prose" in read_html(built_site, "about/index.html")
     assert "max-width:none" in _rule(css, ".about-content.prose")
-    assert "max-width:var(--measure)" in _rule(css, ".about-content>*")
-    assert "max-width:none" in _rule(css, ".about-content #about-timeline")
+    assert "--measure" not in "".join(re.findall(r"\.about-content[^{]*\{([^}]*)\}", css))
 
 
 def test_projects_section_label_names_the_projects_book(built_site: Path) -> None:
@@ -97,7 +96,7 @@ def test_projects_section_label_names_the_projects_book(built_site: Path) -> Non
 
 
 def test_narrow_books_wrap_instead_of_scrolling_off_screen(built_site: Path) -> None:
-    """Below 48rem the five Books wrap to a second row rather than hide past the edge in a scroller.
+    """Below 48rem the Books wrap to a second row rather than hide past the edge in a scroller.
 
     Why: the nav's scrollbar is hidden, so an off-screen Book (About, at 390px wide) looks absent.
     What: the narrow ``.books`` rule wraps, and only the sub-nav keeps the horizontal scroller.

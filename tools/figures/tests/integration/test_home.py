@@ -42,11 +42,10 @@ def test_home_contains_definition_figures_cta_and_logos(built_site: Path, repo_r
 
 
 def test_home_counts_come_from_generated_data(built_site: Path, repo_root: Path) -> None:
-    """The Research and Patents corollaries quote the generated research.json totals."""
+    """The Research corollary quotes the generated research.json totals."""
     research = json.loads((repo_root / "data" / "figures" / "research.json").read_text(encoding="utf-8"))
     html = read_html(built_site, "index.html")
-    assert f"{research['papers']} papers, a dissertation, and talks" in html
-    assert f"{research['patents']} patents in natural language interfaces" in html
+    assert f"{research['papers']} papers, a dissertation, {research['patents']} patents" in html
 
 
 def test_home_kicker_is_the_definition_label(built_site: Path, repo_root: Path) -> None:
