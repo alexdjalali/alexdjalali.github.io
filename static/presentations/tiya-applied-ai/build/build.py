@@ -26,6 +26,7 @@ PAGES = [
     "assessment-kit-day2",
     "assessment-kit-day3",
     "day2-sops",
+    "day2-prompt-agent-tips",
     "day3-sops",
     "day2-outline",
     "day3-outline",

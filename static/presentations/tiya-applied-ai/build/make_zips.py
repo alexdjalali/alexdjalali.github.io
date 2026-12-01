@@ -30,6 +30,7 @@ def day_files(key: str) -> list[str]:
         f"downloads/assessment-kit-{key}.pdf",
         f"participants-{key}.html",
         *[p for _, _, page, pdf in k.extra_docs for p in (page, pdf)],
+        *[p for _, _, page, pdf in k.handouts for p in (page, pdf)],
         *([f"{key}-sops.html"] if k.sops_page else []),
         *[f.path for f in k.files],
         *SHARED,

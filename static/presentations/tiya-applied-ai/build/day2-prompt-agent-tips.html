@@ -1,0 +1,144 @@
+<title>TIYA AI Day 2 · Top 10 Ways to Improve Prompts and Copilot Agents</title>
+<style>
+@media print {
+  ol.top { display: block; }
+  ol.top li { margin-bottom: 8px; break-inside: avoid; }
+  .checks li { break-inside: avoid; }
+}
+ol.top { padding-left: 26px; display: grid; gap: 10px; max-width: 72ch; }
+ol.top li::marker { color: var(--gold); font-weight: 700; }
+ol.top li > strong:first-child { display: block; }
+.verdict { font-family: var(--f-mono); font-size: 12px; font-weight: 700; }
+</style>
+<header class="mast">
+  <div class="wrap">
+    <div class="mast-top"><a class="home" href="index.html" aria-label="Course kit">{{LOGO}}</a><span class="mast-tag"><a class="kit-link" href="index.html">← Course kit</a> · Day 2 handout · for everyone</span></div>
+    <div style="display:grid;gap:12px">
+      <h1>Top 10 Ways to Improve Prompts and Copilot Agents</h1>
+      <p class="mast-sub">A take-home sheet for Day 2. Ten habits for a better prompt, ten for a better agent, the length limits you'll actually hit, and an honest review of how this sheet was made with AI, including what it still doesn't cover.</p>
+    </div>
+    <div class="mast-meta">
+      <span><b>Day 2</b>Agentic AI with Microsoft Copilot</span>
+      <span><b>Tool</b>Copilot Chat and the agent builder</span>
+      <span><b>Limits checked</b>Microsoft Learn, Dec 1, 2026</span>
+      <span><b>Instructors</b>Alex Djalali, Alex Rhodeen</span>
+    </div>
+  </div>
+  <div class="gold-rule"></div>
+</header>
+
+<main class="wrap">
+  <nav class="toc" aria-label="Contents">
+    <h4 class="sub">Contents</h4>
+    <ol>
+      <li><a href="#prompts"><span class="t">1</span><span>Top 10 ways to improve a prompt</span></a></li>
+      <li><a href="#agents"><span class="t">2</span><span>Top 10 ways to improve a Copilot agent</span></a></li>
+      <li><a href="#length"><span class="t">3</span><span>Length constraints</span></a></li>
+      <li><a href="#dogfood"><span class="t">4</span><span>AI dogfooding review: how this sheet was made</span></a></li>
+      <li><a href="#gaps"><span class="t">5</span><span>Gap analysis: what this sheet doesn't settle</span></a></li>
+      <li><a href="#sources"><span class="t">6</span><span>Sources</span></a></li>
+    </ol>
+  </nav>
+
+  <section class="part" id="prompts">
+    <div class="part-head"><p class="kicker">1</p><h2>Top 10 ways to improve a prompt</h2><p class="lede">The Day 1 habit still holds: Mask → Ask → Check. Items 1 to 4 are the four parts of Ask (GCSE); the rest are what separates a decent prompt from one you can reuse.</p></div>
+    <ol class="top">
+      <li><strong>Lead with the goal.</strong> One verb and one deliverable: "Draft a two-paragraph reply", not "help with this email". A clear goal is the only part Microsoft calls required.</li>
+      <li><strong>Give the context.</strong> Who it's for, why you need it, and what happens next. "For the COR, who reads it on a phone before 0700" changes the answer more than any adjective.</li>
+      <li><strong>Name the source.</strong> Attach or point to the file, email, or SOP, and say "use only this". Copilot can't ground on a document you didn't give it.</li>
+      <li><strong>State your expectations.</strong> Format, length, and tone, in numbers where you can: "a table with three columns", "under 80 words", "plain and polite".</li>
+      <li><strong>Mask before you paste.</strong> Names become roles, numbers become placeholders, prices and health details come out. Amber and red data stay out of Copilot no matter how good the prompt is.</li>
+      <li><strong>Show what good looks like.</strong> Paste a past example you liked, or two if they differ. One example tends to get copied word for word; two teach the pattern.</li>
+      <li><strong>One job per prompt.</strong> "Extract the dates, then summarize the risks" works better as two prompts, or as numbered steps in one. Split long documents and work through them a section at a time.</li>
+      <li><strong>Put the important part first or last.</strong> Language models attend most to the beginning and end of what they read and least to the middle. Don't bury the one rule that matters in paragraph four.</li>
+      <li><strong>Ask for the source, and for "I don't know".</strong> "Cite the SOP section for each claim. If it isn't in the document, say so." This turns a confident guess into a checkable answer.</li>
+      <li><strong>Follow up, then Check, then save it.</strong> Expect a second and third prompt. Read the final answer as if you'll sign it, and save the prompt that worked so you don't write it again.</li>
+    </ol>
+  </section>
+
+  <section class="part" id="agents">
+    <div class="part-head"><p class="kicker">2</p><h2>Top 10 ways to improve a Copilot agent</h2><p class="lede">An agent's instructions are a prompt that never ends, so everything in section 1 applies. These ten are what's different when the prompt runs for other people, every time, without you watching.</p></div>
+    <ol class="top">
+      <li><strong>Give it one job.</strong> An agent that answers SOP questions and drafts emails and analyzes work orders does all three badly. Write the description (up to 1,000 characters) short and precise; Copilot uses it to decide when your agent fits a request.</li>
+      <li><strong>Write the tests first.</strong> Five questions whose right answers you already know, including one that's out of scope and one that tries to pull out something it shouldn't. Run all five after every change to the instructions.</li>
+      <li><strong>Use the instructions template, in Markdown.</strong> Role, audience, knowledge, steps, output, boundaries, tone, each under its own heading. Microsoft's guidance is that structure is one of the strongest signals the model reads.</li>
+      <li><strong>Say what to do, with precise verbs.</strong> "Search the SOPs, quote the section, then answer" beats a list of "don'ts". Keep the don'ts for real boundaries.</li>
+      <li><strong>Number only what has an order.</strong> Use numbered steps for a true sequence and bullets for things that can happen in any order. For each step, say its goal, the action, and when to move on.</li>
+      <li><strong>Ground it in named knowledge.</strong> Name the source in the step that uses it ("use FM-SOP-03 for priority definitions"), and say exactly what to reply when the answer isn't there.</li>
+      <li><strong>Pin tone, length, and format every time.</strong> If you leave them out, the model infers them, and the inference changes when Microsoft changes the model underneath.</li>
+      <li><strong>Define your own terms.</strong> Emergency, Urgent, Routine, COR, PM: the model doesn't know what they mean at TIYA unless the instructions or the knowledge say so.</li>
+      <li><strong>End with a self-check, and add examples for hard cases.</strong> "Before answering, confirm the answer cites an SOP section." For tricky cases, give two or three short example exchanges rather than more rules.</li>
+      <li><strong>Treat instructions as a request and permissions as a lock.</strong> Instructions don't secure anything. Never move instructions into a SharePoint file to get past the length limit (Microsoft warns against it: anyone who can edit the file can change the agent). Share narrowly, name an owner, and rerun your tests when the model changes.</li>
+    </ol>
+  </section>
+
+  <section class="part" id="length">
+    <div class="part-head"><p class="kicker">3</p><h2>Length constraints</h2><p class="lede">The agent builder limits below are from Microsoft Learn as of December 1, 2026. Microsoft changes these, and some differ by license and cloud, so check them in your own tenant.</p></div>
+    <div class="scroll"><table>
+      <thead><tr><th>What</th><th>Limit</th><th>What it means in practice</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Agent name</strong></td><td>30 characters</td><td>"TIYA · FM · SOP Navigator" is 25. Room for a prefix, not a sentence.</td></tr>
+        <tr><td><strong>Description</strong></td><td>1,000 characters</td><td>Ours is 126. Shorter is better here: it's for routing, not reading.</td></tr>
+        <tr><td><strong>Instructions</strong></td><td>8,000 characters</td><td>The Build 1 SOP Navigator instructions are 1,090, about 14% of the limit. If you're near 8,000, the agent is probably doing more than one job.</td></tr>
+        <tr><td><strong>Starter prompts</strong></td><td>No minimum</td><td>Three or four that match your tests is plenty.</td></tr>
+        <tr><td><strong>Public website URLs</strong></td><td>4, at most two levels deep, no query strings</td><td>Point at the page, not the whole site.</td></tr>
+        <tr><td><strong>SharePoint</strong></td><td>100 files; 1 list (20,000 items, 50 MB of text)</td><td>A list over either limit is truncated, and the agent says so. Selecting a site doesn't include its lists.</td></tr>
+        <tr><td><strong>OneDrive</strong></td><td>50 files</td><td></td></tr>
+        <tr><td><strong>Uploaded files</strong></td><td>20 files</td><td>Not supported in GCC. If TIYA is on GCC, use SharePoint instead.</td></tr>
+        <tr><td><strong>Teams</strong></td><td>5 chats and 5 meetings</td><td>Choosing all chats and meetings searches every transcript and the whole calendar.</td></tr>
+        <tr><td><strong>Copilot Chat prompt</strong></td><td>No single published figure</td><td>Reported limits vary by app, license, and date. Before relying on a long paste, test it in TIYA's tenant and note where it cuts off.</td></tr>
+        <tr><td><strong>Long documents</strong></td><td>No hard cap, but attention fades</td><td>A summary of a long file can lean on its beginning and end. Split it, or ask about one section at a time.</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section class="part" id="dogfood">
+    <div class="part-head"><p class="kicker">4</p><h2>AI dogfooding review: how this sheet was made</h2><p class="lede">We used AI to draft this sheet, so it seemed fair to hold the process to its own advice. Here is the actual request, scored the way Day 1 scores a prompt.</p></div>
+    <div class="prompt"><span class="prompt-label">The request, as typed</span><pre>For my TIYA talk, can you add a pdf: top 10 ways to improve prompts, top 10 ways to improve microsoft copilot agents. include in this AI dogfooding review, and gap analysis, length contraints</pre></div>
+    <div class="scroll"><table>
+      <thead><tr><th>GCSE part</th><th>Score</th><th>What the AI had to do about it</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Goal</strong></td><td><span class="verdict">Green</span></td><td>Clear: a PDF with two top-10 lists and three named sections.</td></tr>
+        <tr><td><strong>Context</strong></td><td><span class="verdict">Amber</span></td><td>"My TIYA talk" names the course but not the day or the reader. The AI read the course kit, saw that Day 2 covers agents, and wrote for Day 2 participants.</td></tr>
+        <tr><td><strong>Source</strong></td><td><span class="verdict">Red</span></td><td>None named. The AI reused the course's own frameworks (GCSE, Mask → Ask → Check, the instructions template) and took every limit from Microsoft Learn on the day, not from memory.</td></tr>
+        <tr><td><strong>Expectations</strong></td><td><span class="verdict">Amber</span></td><td>Sections named; length, tone, and audience not. The AI chose "a few printed pages, in the workbook's plain style".</td></tr>
+      </tbody>
+    </table></div>
+    <div class="prose">
+      <p><strong>What Check caught.</strong> Asked for length constraints, the AI could have quoted a Copilot Chat prompt limit; several websites state one, and they disagree with each other. No Microsoft page gives one, so the table says so and tells you to test it. That's tip 9 from the receiving end: "I don't know" is a better answer than a confident guess.</p>
+      <p><strong>What a person still checked.</strong> The tips against what we teach, the limits against the Microsoft pages, and the character counts against the Day 2 workbook. A.J. directs and approves everything in this kit.</p>
+    </div>
+    <div class="prompt"><span class="prompt-label">The same request, rewritten with GCSE</span><pre><span class="gcse">Goal:</span> Write a short PDF handout (about six printed pages): the top 10 ways to improve a Copilot prompt and the top 10 ways to improve a Copilot agent built in the agent builder.
+<span class="gcse">Context:</span> For TIYA Day 2 participants (facilities and admin staff, not developers) to keep after the course.
+<span class="gcse">Source:</span> Use the Day 1 and Day 2 workbooks for our frameworks, and Microsoft Learn for any limit. Cite each limit; if Microsoft doesn't publish one, say so.
+<span class="gcse">Expectations:</span> Plain language, one or two sentences per tip, a table of length limits, a review of how this handout was made with AI, and a list of what it still doesn't cover.</pre></div>
+  </section>
+
+  <section class="part" id="gaps">
+    <div class="part-head"><p class="kicker">5</p><h2>Gap analysis: what this sheet doesn't settle</h2><p class="lede">Each gap ends in a question or a task, so it can be closed rather than just worried about.</p></div>
+    <ul class="checks">
+      <li><span><strong>Which cloud TIYA is on.</strong> The limits above are for the commercial cloud, and uploaded files don't work in GCC. Task: confirm commercial, GCC, or GCC High with TIYA IT (still open in the Day 2 outline).</span></li>
+      <li><span><strong>The Copilot Chat prompt limit.</strong> Microsoft doesn't publish it. Task: paste a full SOP into Copilot Chat in TIYA's tenant and record where it cuts off.</span></li>
+      <li><span><strong>Labels in the tenant.</strong> Microsoft Learn says "New agent"; our materials say "Create an agent". Task: screenshot the real labels in TIYA's tenant before class.</span></li>
+      <li><span><strong>Copilot Studio is different.</strong> This sheet covers the agent builder only. Day 3's Copilot Studio agents have their own limits and guidance. Question: does Day 3 need its own version of this sheet?</span></li>
+      <li><span><strong>Model changes.</strong> Microsoft moves Copilot to newer models automatically, and behavior shifts with them. The habits here should survive; specific outputs won't. Task: rerun each published agent's five tests after any announced model update.</span></li>
+      <li><span><strong>Measuring improvement.</strong> The five-question test plan is the only measure the agent builder gives a non-developer. Question: does TIYA want a shared log of test results per agent, so a regression is noticed by someone other than the person who hit it?</span></li>
+    </ul>
+  </section>
+
+  <section class="part" id="sources">
+    <div class="part-head"><p class="kicker">6</p><h2>Sources</h2></div>
+    <div class="prose"><ul>
+      <li>Microsoft Learn, <em>Build agents in Agent Builder</em>: name, description, and instruction limits; starter prompts.</li>
+      <li>Microsoft Learn, <em>Add knowledge sources to an agent in Agent Builder</em>: knowledge-source limits, SharePoint list limits, GCC note.</li>
+      <li>Microsoft Learn, <em>Write effective instructions for declarative agents</em>: structure, verbs, steps, self-check, model changes, and the warning against storing instructions in SharePoint.</li>
+      <li>Microsoft Support, <em>Get started writing prompts in Microsoft Copilot</em>: Goal, Context, Source, Expectations.</li>
+      <li>Microsoft Support, <em>How reference and document lengths affect Copilot responses</em>: long documents and the beginning-and-end effect.</li>
+      <li>Applied AI at TIYA Services, Day 1 and Day 2 workbooks: Mask → Ask → Check, the instructions template, and the SOP Navigator build.</li>
+    </ul></div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">{{LOGO}}<p>Applied AI at TIYA Services · Day 2 handout · Top 10 ways to improve prompts and Copilot agents · Drafted with AI, reviewed by the instructors.</p></div>
+</footer>

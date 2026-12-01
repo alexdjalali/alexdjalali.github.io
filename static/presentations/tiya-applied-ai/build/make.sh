@@ -28,6 +28,7 @@ done
 pdf facilitator-guide.html facilitator-guide.pdf
 pdf day2-outline.html day2-outline.pdf
 pdf day3-outline.html day3-outline.pdf
+pdf day2-prompt-agent-tips.html day2-prompt-agent-tips.pdf
 # Approval packet: the two outlines back to back, each still its own document.
 uv run --quiet --with pypdf python -c "
 from pypdf import PdfWriter

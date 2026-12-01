@@ -33,6 +33,8 @@ class KitDay(NamedTuple):
     files: list[File]
     extra_docs: list[tuple[str, str, str, str]]
     """Instructor documents beyond the agenda, workbook, and assessment kit: (title, blurb, page, pdf)."""
+    handouts: list[tuple[str, str, str, str]]
+    """Take-home handouts for everyone, listed on the participant page and the index: (title, blurb, page, pdf)."""
 
 
 SOP03 = "materials/sandbox-sops/FM-SOP-03.docx"
@@ -61,6 +63,7 @@ KIT: dict[str, KitDay] = {
             ),
         ],
         extra_docs=[],
+        handouts=[],
     ),
     "day2": KitDay(
         workbook="A one-page Day 1 review, then the agent designs, builds, test plans, and governance worksheets.",
@@ -108,6 +111,14 @@ KIT: dict[str, KitDay] = {
                 "The program owner's outline: audience, outcomes, the 8:30–4:30 plan block by block, environment requirements, and open decisions.",
                 "day2-outline.html",
                 "downloads/day2-outline.pdf",
+            ),
+        ],
+        handouts=[
+            (
+                "Top 10: prompts and Copilot agents",
+                "Ten ways to improve a prompt, ten to improve an agent, the length limits you'll hit, an AI dogfooding review, and a gap analysis.",
+                "day2-prompt-agent-tips.html",
+                "downloads/day2-prompt-agent-tips.pdf",
             ),
         ],
     ),
@@ -166,6 +177,7 @@ KIT: dict[str, KitDay] = {
                 "downloads/day3-outline.pdf",
             ),
         ],
+        handouts=[],
     ),
 }
 
@@ -268,6 +280,7 @@ def participants_day(key: str) -> str:
     """One day's participant page."""
     d, k = DAYS[key], KIT[key]
     n = len(k.files)
+    handouts = "".join("\n" + doc(t, b, p, f) for t, b, p, f in k.handouts)
     return f"""<title>TIYA AI {d.label} · Participant Materials</title>
 {HEADER}<header class="mast kit-mast">
   <div class="wrap">
@@ -287,10 +300,10 @@ def participants_day(key: str) -> str:
 
 <main class="wrap kit" style="padding-block:40px 72px;display:grid;gap:56px">
   <section class="part" aria-labelledby="docs-h">
-    <div class="part-head"><p class="kicker">Start here</p><h2 id="docs-h">Workbook and agenda</h2></div>
+    <div class="part-head"><p class="kicker">Start here</p><h2 id="docs-h">{"Workbook, agenda, and handouts" if k.handouts else "Workbook and agenda"}</h2></div>
     <div class="docs">
 {doc(f"{d.label} workbook", k.workbook, f"participant-workbook-{key}.html", f"downloads/participant-workbook-{key}.pdf")}
-{doc(f"{d.label} agenda", "The schedule, learning outcomes, and logistics.", f"agenda-{key}.html", f"downloads/agenda-{key}.pdf")}
+{doc(f"{d.label} agenda", "The schedule, learning outcomes, and logistics.", f"agenda-{key}.html", f"downloads/agenda-{key}.pdf")}{handouts}
     </div>
   </section>
 
@@ -355,7 +368,10 @@ def participants_chooser() -> str:
 def index_day(key: str) -> str:
     """One day's section of the instructor index."""
     d, k = DAYS[key], KIT[key]
-    extras = "\n".join(doc(t, b, p, f, "inst") for t, b, p, f in k.extra_docs)
+    extras = "\n".join(
+        [doc(t, b, p, f, "all") for t, b, p, f in k.handouts]
+        + [doc(t, b, p, f, "inst") for t, b, p, f in k.extra_docs]
+    )
     return f"""  <section class="part day" id="{key}" aria-labelledby="{key}-h">
     <div class="part-head"><p class="kicker">{d.label} · {d.date} · {d.hours}</p><h2 id="{key}-h">{d.title}</h2>
       <p class="lede">Built on {d.tool}. Prerequisite: {d.prerequisite}</p></div>
