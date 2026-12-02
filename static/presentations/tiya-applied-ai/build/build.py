@@ -30,6 +30,7 @@ PAGES = [
     "day3-sops",
     "day2-outline",
     "day3-outline",
+    "day3-demo-script",
 ]
 
 

@@ -176,6 +176,12 @@ KIT: dict[str, KitDay] = {
                 "day3-outline.html",
                 "downloads/day3-outline.pdf",
             ),
+            (
+                "Day 3 demo script",
+                "For the instructors: pre-flight checks, then what to click, say and expect for each build's live demo, with a backup for each and the end-of-day shutdown.",
+                "day3-demo-script.html",
+                "downloads/day3-demo-script.pdf",
+            ),
         ],
         handouts=[],
     ),
