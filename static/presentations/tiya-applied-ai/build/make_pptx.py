@@ -8,10 +8,13 @@ import re
 
 from pptx import Presentation
 from pptx.dml.color import RGBColor
-from pptx.enum.shapes import MSO_SHAPE
+from pptx.enum.dml import MSO_LINE_DASH_STYLE
+from pptx.enum.shapes import MSO_CONNECTOR, MSO_SHAPE
 from pptx.enum.text import MSO_ANCHOR
+from pptx.oxml.ns import qn
 from pptx.util import Emu, Inches, Pt
 
+import diagram
 from slides_data import DECKS, SLIDES, Slide
 
 HERE = pathlib.Path(__file__).parent
@@ -133,6 +136,59 @@ def tag(slide, label: str, color: RGBColor) -> None:
     r.font.color.rgb = WHITE
 
 
+def hex_rgb(h: str) -> RGBColor:
+    """Turn '#RRGGBB' into an RGBColor."""
+    return RGBColor.from_string(h.lstrip("#"))
+
+
+def draw_diagram(slide, bullets: list[str], top) -> None:
+    """Draw a diagram slide's boxes and arrows (layout from diagram.py) below the title."""
+    scale = WIDTH / diagram.CANVAS_W
+    boxes, edges = diagram.layout(bullets)
+
+    def at(x: float, y: float) -> tuple[Emu, Emu]:
+        return Emu(int(LEFT + x * scale)), Emu(int(top + y * scale))
+
+    for ed in edges:
+        a, b = ed.src, ed.dst
+        x1, y1 = at(a.x + a.w, a.y + a.h / 2)
+        x2, y2 = at(b.x, b.y + b.h / 2)
+        conn = slide.shapes.add_connector(MSO_CONNECTOR.STRAIGHT, x1, y1, x2, y2)
+        conn.line.color.rgb = hex_rgb(ed.color)
+        conn.line.width = Pt(1.75)
+        if ed.dashed:
+            conn.line.dash_style = MSO_LINE_DASH_STYLE.DASH
+        ln = conn.line._get_or_add_ln()  # python-pptx has no arrowhead API
+        ln.append(ln.makeelement(qn("a:tailEnd"), {"type": "triangle"}))
+    for b in boxes:
+        st = diagram.BOX_STYLE[b.kind]
+        x, y = at(b.x, b.y)
+        shape = slide.shapes.add_shape(
+            MSO_SHAPE.ROUNDED_RECTANGLE, x, y, Emu(int(b.w * scale)), Emu(int(b.h * scale))
+        )
+        shape.adjustments[0] = 0.1
+        shape.fill.solid()
+        shape.fill.fore_color.rgb = hex_rgb(st.fill)
+        shape.line.color.rgb = hex_rgb(st.line)
+        shape.line.width = Pt(1.75)
+        if st.dashed:
+            shape.line.dash_style = MSO_LINE_DASH_STYLE.DASH
+        tf = shape.text_frame
+        tf.word_wrap = True
+        tf.vertical_anchor = MSO_ANCHOR.MIDDLE
+        tf.margin_left = tf.margin_right = Emu(int(diagram.PAD_X * scale))
+        tf.margin_top = tf.margin_bottom = Emu(int(diagram.PAD_Y * scale / 2))
+        lines = [(" ".join(b.title_lines), True)] + [(t, False) for t in b.subtitle]
+        for i, (t, is_title) in enumerate(lines):
+            p = tf.paragraphs[0] if i == 0 else tf.add_paragraph()
+            p.alignment = 1  # left
+            r = p.add_run()
+            r.text = t
+            r.font.name, r.font.bold = SANS, is_title
+            r.font.size = Pt(15 if is_title else 12)
+            r.font.color.rgb = hex_rgb(st.title if is_title else st.sub)
+
+
 def render(prs, s: Slide, n: int, total: int, label: str) -> None:
     """Add one slide to the presentation."""
     ty, title, bullets, note = s
@@ -194,7 +250,9 @@ def render(prs, s: Slide, n: int, total: int, label: str) -> None:
             top = Inches(1.35)
         text(sl, LEFT, top, WIDTH, Inches(1.0), [title], 36, NAVY, SLAB, True)
         body_top = top + Inches(1.15)
-        if ty == "columns":
+        if ty == "diagram":
+            draw_diagram(sl, bullets, body_top)
+        elif ty == "columns":
             n_cols, gap = len(bullets), Inches(0.3)
             cw = Emu(int((WIDTH - gap * (n_cols - 1)) / n_cols))
             small = n_cols >= 5

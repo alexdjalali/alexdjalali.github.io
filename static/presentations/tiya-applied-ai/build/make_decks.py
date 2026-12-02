@@ -4,6 +4,7 @@ import html
 import pathlib
 import re
 
+import diagram
 from slides_data import DECKS, SLIDES, Slide
 
 HERE = pathlib.Path(__file__).parent
@@ -64,6 +65,9 @@ li::marker { color: var(--gold); }
 .col.amber { border-color: var(--amber); } .col.amber b { color: var(--amber); }
 .col.green { border-color: var(--green); } .col.green b { color: var(--green); }
 .cols[style*="--n:5"] .col b { font-size: 2.1cqw; min-height: 2.3em; } .cols[style*="--n:5"] .col span { font-size: 1.75cqw; }
+.diagram .in { gap: 1.6cqw; }
+.flow { width: 100%; height: auto; font-family: var(--f-body); }
+.flow .t { font-weight: 700; }
 
 .bar { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; justify-content: center; font-size: 14px; }
 .bar button, .bar a { font: inherit; color: var(--bar-ink); background: transparent; border: 1px solid #1C3A5C; border-radius: 4px; padding: 6px 12px; cursor: pointer; text-decoration: none; }
@@ -154,6 +158,52 @@ def column(b: str) -> str:
     return f'<div class="col {tone}"><b>{e(head)}</b><span>{e(body)}</span></div>'
 
 
+def svg_line(edge: diagram.Edge, uid: str) -> str:
+    """Render one diagram arrow, dashed red when it points at a switched-off box."""
+    a, b = edge.src, edge.dst
+    color = edge.color
+    dash = ' stroke-dasharray="8 6"' if edge.dashed else ""
+    marker = f"{uid}-{'ar' if color == diagram.RED else 'an'}"
+    x1, y1, x2, y2 = a.x + a.w, a.y + a.h / 2, b.x - 4, b.y + b.h / 2
+    return f'<line x1="{x1:.1f}" y1="{y1:.1f}" x2="{x2:.1f}" y2="{y2:.1f}" stroke="{color}" stroke-width="2.5"{dash} marker-end="url(#{marker})"/>'
+
+
+def svg_box(b: diagram.Box) -> str:
+    """Render one diagram box: rounded rectangle, bold title lines, subtitle lines."""
+    st = diagram.BOX_STYLE[b.kind]
+    dash = ' stroke-dasharray="8 6"' if st.dashed else ""
+    parts = [
+        f'<rect x="{b.x:.1f}" y="{b.y:.1f}" width="{b.w:.1f}" height="{b.h:.1f}" rx="10" fill="{st.fill}" stroke="{st.line}" stroke-width="2.5"{dash}/>'
+    ]
+    x = b.x + diagram.PAD_X
+    for text, baseline, is_title in diagram.text_rows(b):
+        if is_title:
+            parts.append(
+                f'<text class="t" x="{x:.1f}" y="{baseline:.1f}" font-size="{diagram.TITLE_PX}" fill="{st.title}">{e(text)}</text>'
+            )
+        else:
+            parts.append(
+                f'<text x="{x:.1f}" y="{baseline:.1f}" font-size="{diagram.SUB_PX}" fill="{st.sub}">{e(text)}</text>'
+            )
+    return "".join(parts)
+
+
+def flow_svg(bullets: list[str], title: str, uid: str) -> str:
+    """Render a diagram slide's bullets as an inline SVG (see diagram.py for the format).
+
+    ``uid`` prefixes the arrow-marker ids: every slide sits in one document, and a
+    marker id shared with a hidden slide would draw no arrowheads.
+    """
+    boxes, edges = diagram.layout(bullets)
+    markers = "".join(
+        f'<marker id="{uid}-{i}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="{c}"/></marker>'
+        for i, c in (("an", diagram.ARROW), ("ar", diagram.RED))
+    )
+    body = "".join(svg_line(ed, uid) for ed in edges) + "".join(svg_box(b) for b in boxes)
+    box = f"-4 -4 {diagram.CANVAS_W + 8} {diagram.CANVAS_H + 8}"
+    return f'<svg class="flow" viewBox="{box}" role="img" aria-label="Diagram: {e(title)}"><defs>{markers}</defs>{body}</svg>'
+
+
 def render(s: Slide, n: int, total: int, label: str) -> str:
     """Render one slide."""
     ty, title, bullets, note = s
@@ -166,6 +216,10 @@ def render(s: Slide, n: int, total: int, label: str) -> str:
         name, _, when = title.partition(" · ")
         meta = "".join(f"<span>{e(b)}</span>" for b in bullets)
         inner = f'<div class="in"><span class="eyebrow">{e(when or label)}</span><h1>{e(name)}</h1><div class="meta">{meta}</div></div>'
+    elif ty == "diagram":
+        inner = (
+            f'<div class="in"><h2>{e(title)}</h2>{flow_svg(bullets, title, f"s{n}")}</div>{foot}'
+        )
     elif ty == "columns":
         cols = "".join(column(b) for b in bullets)
         inner = f'<div class="in"><h2>{e(title)}</h2><div class="cols" style="--n:{len(bullets)}">{cols}</div></div>{foot}'

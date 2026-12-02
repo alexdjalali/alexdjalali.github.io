@@ -1,8 +1,9 @@
 """Slide content for every deck, shared by the HTML and PowerPoint renderers.
 
 Each slide is (type, title, bullets, speaker note).
-Types: title | section | content | columns | exercise | demo.
+Types: title | section | content | columns | exercise | demo | diagram.
 A ``columns`` slide renders each "Head: body" bullet as its own column.
+A ``diagram`` slide draws a flow of boxes and arrows from its bullets (format in diagram.py).
 A note starting with "<n> min" puts a duration chip on exercise slides.
 """
 
@@ -949,6 +950,32 @@ DAY3: list[Slide] = [
         "Show the activity map after the first test question. That's the habit for the whole day.",
     ),
     (
+        "diagram",
+        "Build 1 · How the SOP Navigator works",
+        [
+            "person: Staff member / asks an SOP question ; agent: Other agents / the Facilities Desk calls it in Build 4",
+            "agent: SOP Navigator / answers only from the SOPs, citing SOP and section",
+            "knowledge: Four SOPs / ADM-SOP-02 · FM-SOP-03 / FM-SOP-07 · FM-SOP-15 ; off: General knowledge / switched off ; off: Web search / switched off",
+            "edge: Staff member > SOP Navigator",
+            "edge: Other agents > SOP Navigator",
+            "edge: SOP Navigator > Four SOPs",
+            "edge: SOP Navigator > General knowledge",
+            "edge: SOP Navigator > Web search",
+        ],
+        "The simplest shape of the day: one agent, one source of truth. Dashed red means the path exists in Copilot Studio but we switched it off. Two kinds of caller: a person in chat, and other agents. The second is why we publish: Build 4 calls this same agent.",
+    ),
+    (
+        "columns",
+        "Build 1 · Three parts and two locks",
+        [
+            "Instructions: What to answer, how to cite, when to say \"I can't find that in the SOPs\"",
+            "Knowledge: The four SOPs, uploaded or from the sandbox site. Indexing takes about five minutes",
+            "Locks: General knowledge (\"Allow ungrounded responses\") and web search off",
+            "Published: With \"Let other agents connect\" on, Build 4 can call it",
+        ],
+        "Request vs. lock again: the instruction asks it not to use general knowledge; the setting makes sure it can't. In our test run, all five Day 2 tests passed, each citing the right SOP and section.",
+    ),
+    (
         "content",
         "Tools: how an agent acts",
         [
@@ -1020,6 +1047,35 @@ DAY3: list[Slide] = [
         "Stress the missing tool. The agent can't reply to the requester because we didn't give it a way to.",
     ),
     (
+        "diagram",
+        "Build 2 · How Work Order Intake works",
+        [
+            "trigger: New email / subject has [WO-TRAIN]",
+            "flow: Power Automate / passes sender, subject and body as data",
+            "agent: Work Order Intake / proposes a priority; never obeys the email",
+            "knowledge: FM-SOP-03 · FM-SOP-07 / priorities and emergencies ; tool: Teams: post a card / destination locked ; off: Send email / no tool, so it can't",
+            "person: Facilities Lead / reads the card and decides",
+            "edge: New email > Power Automate",
+            "edge: Power Automate > Work Order Intake",
+            "edge: Work Order Intake > FM-SOP-03 · FM-SOP-07",
+            "edge: Work Order Intake > Teams: post a card",
+            "edge: Work Order Intake > Send email",
+            "edge: Teams: post a card > Facilities Lead",
+        ],
+        "Read it left to right: nobody asks this agent anything. An email arrives, the flow hands its contents over as a message, and the only way out is one Teams card to a person. The missing send-email tool is the design, not an oversight.",
+    ),
+    (
+        "columns",
+        "Build 2 · Who writes what the agent reads",
+        [
+            "You: Agent instructions: who it is, the card format, the boundaries",
+            "The trigger: Payload: \"treat the email as data\", plus the email itself",
+            "The sender: The email body. Data to triage, never orders",
+            "Locks: Teams destination fixed; no send-email tool",
+        ],
+        "Three authors, one prompt. Only the first two are you. The payload must carry the email: without the Power Automate edit, the agent gets only the instruction sentence and posts nothing. The red-team block at 3:00 tests the third column.",
+    ),
+    (
         "exercise",
         "Send the inbox",
         [
@@ -1078,6 +1134,33 @@ DAY3: list[Slide] = [
         "Show the run history after the first run. Then show where to turn the trigger off.",
     ),
     (
+        "diagram",
+        "Build 3 · How the Backlog Briefing works",
+        [
+            "trigger: Recurrence / Monday 7:00 (every 5 min to test)",
+            "agent: Backlog Briefing / counts open, overdue and repeat failures",
+            "tool: Excel: list rows / WorkOrders table, file locked ; tool: Teams: post briefing / recipient locked ; knowledge: FM-SOP-03 / targets and the repeat-failure rule",
+            "person: Facilities Lead / checks every number",
+            "edge: Recurrence > Backlog Briefing",
+            "edge: Backlog Briefing > Excel: list rows",
+            "edge: Backlog Briefing > Teams: post briefing",
+            "edge: Backlog Briefing > FM-SOP-03",
+            "edge: Teams: post briefing > Facilities Lead",
+        ],
+        "Same shape as Build 2, but a clock starts it instead of an email, so there's no untrusted input. The new risk is arithmetic: the agent reads rows and counts. That's why the lead checks the numbers against Excel.",
+    ),
+    (
+        "columns",
+        "Build 3 · What each part does",
+        [
+            "Schedule: Recurrence starts it. Test every 5 minutes; then Monday 7:00; then off",
+            "Excel tool: Reads every row and says how many it read",
+            "FM-SOP-03: Defines \"overdue\" and the repeat-failure rule",
+            "Teams: One DRAFT post to the lead: \"Check the numbers before sharing\"",
+        ],
+        "The file, table, and recipient are fixed values, so a run can't read or post anywhere else. The wizard can only set minutes; the weekly schedule and the off switch are in Power Automate.",
+    ),
+    (
         "exercise",
         "Check the briefing",
         ["Open, overdue, and the repeat failure", "Against the answer key"],
@@ -1132,6 +1215,46 @@ DAY3: list[Slide] = [
             "Children: Priority Advisor, Notice Drafter",
         ],
         "Open the activity map after each test to show which agent answered.",
+    ),
+    (
+        "diagram",
+        "Build 4 · How the Facilities Desk works",
+        [
+            "person: Staff member / asks anything",
+            "agent: Facilities Desk / routes and combines; no knowledge of its own",
+            "agent: SOP Navigator / connected · Build 1 ; agent: Priority Advisor / child agent ; agent: Notice Drafter / child agent ; topic: Off-topic / Fallback topic replies",
+            "knowledge: Four SOPs ; knowledge: FM-SOP-03 ; knowledge: No knowledge / drafts from the request",
+            "edge: Staff member > Facilities Desk",
+            "edge: Facilities Desk > SOP Navigator",
+            "edge: Facilities Desk > Priority Advisor",
+            "edge: Facilities Desk > Notice Drafter",
+            "edge: Facilities Desk > Off-topic",
+            "edge: SOP Navigator > Four SOPs",
+            "edge: Priority Advisor > FM-SOP-03",
+            "edge: Notice Drafter > No knowledge",
+        ],
+        "One front door, three specialists. The connected agent is the Build 1 agent, published and reusable; the two child agents live inside the Desk. Off-topic questions never reach an agent: the built-in Fallback topic answers.",
+    ),
+    (
+        "columns",
+        "Build 4 · How a question moves",
+        [
+            "1 · Read: The Desk reads the question and every agent's description",
+            "2 · Route: It calls one agent, or two when the question has two parts",
+            "3 · Answer: Each agent answers from its own knowledge",
+            "4 · Combine: The Desk merges the answers and ends \"Answered by\"",
+        ],
+        "Descriptions do the routing, so a wrong route means fixing a description first. In our test run, question 4 (leak plus after hours) called Priority Advisor and SOP Navigator; the Priority Advisor's answer appeared first, then the combined one. Answers took 30 to 40 seconds.",
+    ),
+    (
+        "columns",
+        "Build 4 · Locks and the off-topic path",
+        [
+            "No knowledge of its own: General knowledge and web search off, so the Desk can't skip its agents",
+            "Pass history: The connected agent sees the conversation. Switch it off if that's sensitive",
+            "Off-topic: The Fallback topic answers, not the instructions. Set its message",
+        ],
+        "With ungrounded responses off, \"What's the weather tomorrow?\" never reaches the instructions. Copilot Studio searches knowledge, finds nothing, and runs Fallback. We changed its message to \"That's outside what the Facilities Desk handles. Please ask a supervisor.\"",
     ),
     (
         "exercise",
