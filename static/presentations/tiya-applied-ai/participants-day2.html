@@ -217,8 +217,8 @@ td ul { padding-left: 18px; display: grid; gap: 2px; }
 .lines { display: grid; gap: 0; }
 .lines span { display: block; height: 30px; border-bottom: 1px solid var(--rule); }
 .checks { list-style: none; padding: 0; display: grid; gap: 8px; }
-.checks li { display: grid; grid-template-columns: 18px minmax(0, 1fr); gap: 10px; }
-.checks li::before { content: ""; width: 14px; height: 14px; border: 1.5px solid var(--ink-soft); border-radius: 2px; margin-top: 4px; }
+.checks li { position: relative; padding-left: 28px; } /* block, not grid: inline <strong>/<code> stay in the line */
+.checks li::before { content: ""; position: absolute; left: 0; top: 4px; width: 14px; height: 14px; border: 1.5px solid var(--ink-soft); border-radius: 2px; }
 .canvas { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 0; border: 1px solid var(--rule); }
 .canvas > div { padding: 12px 14px; min-height: 120px; border: 1px solid var(--rule); margin: -1px 0 0 -1px; display: grid; gap: 4px; align-content: start; }
 .canvas b { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
@@ -344,7 +344,7 @@ kbd { font-family: var(--f-mono); font-size: 12px; border: 1px solid var(--rule)
     <div class="docs">
       <div class="doc">
         <div><h3>Day 2 workbook</h3><p>A one-page Day 1 review, then the agent designs, builds, test plans, and governance worksheets.</p></div>
-        <div class="btns"><a class="btn primary" href="participant-workbook-day2.html">View</a><a class="btn" href="downloads/participant-workbook-day2.pdf" download>PDF <small>510 KB</small></a></div>
+        <div class="btns"><a class="btn primary" href="participant-workbook-day2.html">View</a><a class="btn" href="downloads/participant-workbook-day2.pdf" download>PDF <small>509 KB</small></a></div>
       </div>
       <div class="doc">
         <div><h3>Day 2 agenda</h3><p>The schedule, learning outcomes, and logistics.</p></div>

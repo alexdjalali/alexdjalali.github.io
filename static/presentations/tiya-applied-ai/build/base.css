@@ -210,8 +210,8 @@ td ul { padding-left: 18px; display: grid; gap: 2px; }
 .lines { display: grid; gap: 0; }
 .lines span { display: block; height: 30px; border-bottom: 1px solid var(--rule); }
 .checks { list-style: none; padding: 0; display: grid; gap: 8px; }
-.checks li { display: grid; grid-template-columns: 18px minmax(0, 1fr); gap: 10px; }
-.checks li::before { content: ""; width: 14px; height: 14px; border: 1.5px solid var(--ink-soft); border-radius: 2px; margin-top: 4px; }
+.checks li { position: relative; padding-left: 28px; } /* block, not grid: inline <strong>/<code> stay in the line */
+.checks li::before { content: ""; position: absolute; left: 0; top: 4px; width: 14px; height: 14px; border: 1.5px solid var(--ink-soft); border-radius: 2px; }
 .canvas { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 0; border: 1px solid var(--rule); }
 .canvas > div { padding: 12px 14px; min-height: 120px; border: 1px solid var(--rule); margin: -1px 0 0 -1px; display: grid; gap: 4px; align-content: start; }
 .canvas b { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }

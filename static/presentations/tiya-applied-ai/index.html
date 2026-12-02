@@ -217,8 +217,8 @@ td ul { padding-left: 18px; display: grid; gap: 2px; }
 .lines { display: grid; gap: 0; }
 .lines span { display: block; height: 30px; border-bottom: 1px solid var(--rule); }
 .checks { list-style: none; padding: 0; display: grid; gap: 8px; }
-.checks li { display: grid; grid-template-columns: 18px minmax(0, 1fr); gap: 10px; }
-.checks li::before { content: ""; width: 14px; height: 14px; border: 1.5px solid var(--ink-soft); border-radius: 2px; margin-top: 4px; }
+.checks li { position: relative; padding-left: 28px; } /* block, not grid: inline <strong>/<code> stay in the line */
+.checks li::before { content: ""; position: absolute; left: 0; top: 4px; width: 14px; height: 14px; border: 1.5px solid var(--ink-soft); border-radius: 2px; }
 .canvas { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 0; border: 1px solid var(--rule); }
 .canvas > div { padding: 12px 14px; min-height: 120px; border: 1px solid var(--rule); margin: -1px 0 0 -1px; display: grid; gap: 4px; align-content: start; }
 .canvas b { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
@@ -436,11 +436,11 @@ kbd { font-family: var(--f-mono); font-size: 12px; border: 1px solid var(--rule)
       </div>
       <div class="doc">
         <div><span class="who part">Participants</span><h3>Day 2 workbook</h3><p>A one-page Day 1 review, then the agent designs, builds, test plans, and governance worksheets. Print one per Day 2 participant.</p></div>
-        <div class="btns"><a class="btn" href="participant-workbook-day2.html">View</a><a class="btn" href="downloads/participant-workbook-day2.pdf" download>PDF <small>510 KB</small></a></div>
+        <div class="btns"><a class="btn" href="participant-workbook-day2.html">View</a><a class="btn" href="downloads/participant-workbook-day2.pdf" download>PDF <small>509 KB</small></a></div>
       </div>
       <div class="doc">
         <div><span class="who inst">Instructors</span><h3>Day 2 assessment kit</h3><p>Certificate criteria, knowledge check, exit task or checklist, answer keys, and the evaluation form. Contains answers: don't share with participants.</p></div>
-        <div class="btns"><a class="btn" href="assessment-kit-day2.html">View</a><a class="btn" href="downloads/assessment-kit-day2.pdf" download>PDF <small>337 KB</small></a></div>
+        <div class="btns"><a class="btn" href="assessment-kit-day2.html">View</a><a class="btn" href="downloads/assessment-kit-day2.pdf" download>PDF <small>336 KB</small></a></div>
       </div>
       <div class="doc">
         <div><span class="who all">Everyone</span><h3>Top 10: prompts and Copilot agents</h3><p>Ten ways to improve a prompt, ten to improve an agent, the length limits you'll hit, an AI dogfooding review, and a gap analysis.</p></div>
@@ -510,7 +510,7 @@ kbd { font-family: var(--f-mono); font-size: 12px; border: 1px solid var(--rule)
       </div>
       <div class="doc">
         <div><span class="who inst">Instructors</span><h3>Day 3 demo script</h3><p>For the instructors: pre-flight checks, then what to click, say and expect for each build's live demo, with a backup for each and the end-of-day shutdown.</p></div>
-        <div class="btns"><a class="btn" href="day3-demo-script.html">View</a><a class="btn" href="downloads/day3-demo-script.pdf" download>PDF <small>530 KB</small></a></div>
+        <div class="btns"><a class="btn" href="day3-demo-script.html">View</a><a class="btn" href="downloads/day3-demo-script.pdf" download>PDF <small>529 KB</small></a></div>
       </div>
     </div>
     <h3 class="sec">Exercise files</h3>
