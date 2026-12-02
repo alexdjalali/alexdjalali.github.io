@@ -15,8 +15,11 @@ python3 make_pages.py
 python3 build.py > /dev/null
 
 pdf() { # $1 = page in kit root, $2 = pdf name in downloads/
+  # Chrome can exit nonzero on teardown after writing the PDF, so success is the file itself.
+  rm -f "$KIT/downloads/$2"
   "$CHROME" --headless=new --disable-gpu --no-pdf-header-footer --virtual-time-budget=10000 \
-    --print-to-pdf="$PWD/$KIT/downloads/$2" "file://$(cd $KIT && pwd)/$1" 2>/dev/null
+    --print-to-pdf="$PWD/$KIT/downloads/$2" "file://$(cd $KIT && pwd)/$1" 2>/dev/null || true
+  test -s "$KIT/downloads/$2" || { echo "pdf: $2 not written" >&2; exit 1; }
   echo "downloads/$2  $(du -h "$KIT/downloads/$2" | cut -f1)"
 }
 for d in $DAYS; do

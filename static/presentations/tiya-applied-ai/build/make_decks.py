@@ -165,7 +165,7 @@ def svg_line(edge: diagram.Edge, uid: str) -> str:
     dash = ' stroke-dasharray="8 6"' if edge.dashed else ""
     marker = f"{uid}-{'ar' if color == diagram.RED else 'an'}"
     x1, y1, x2, y2 = a.x + a.w, a.y + a.h / 2, b.x - 4, b.y + b.h / 2
-    return f'<line x1="{x1:.1f}" y1="{y1:.1f}" x2="{x2:.1f}" y2="{y2:.1f}" stroke="{color}" stroke-width="2.5"{dash} marker-end="url(#{marker})"/>'
+    return f'<line x1="{x1:.1f}" y1="{y1:.1f}" x2="{x2:.1f}" y2="{y2:.1f}" stroke="{color}" stroke-width="3"{dash} marker-end="url(#{marker})"/>'
 
 
 def svg_box(b: diagram.Box) -> str:
@@ -173,7 +173,7 @@ def svg_box(b: diagram.Box) -> str:
     st = diagram.BOX_STYLE[b.kind]
     dash = ' stroke-dasharray="8 6"' if st.dashed else ""
     parts = [
-        f'<rect x="{b.x:.1f}" y="{b.y:.1f}" width="{b.w:.1f}" height="{b.h:.1f}" rx="10" fill="{st.fill}" stroke="{st.line}" stroke-width="2.5"{dash}/>'
+        f'<rect x="{b.x:.1f}" y="{b.y:.1f}" width="{b.w:.1f}" height="{b.h:.1f}" rx="10" fill="{st.fill}" stroke="{st.line}" stroke-width="3"{dash}/>'
     ]
     x = b.x + diagram.PAD_X
     for text, baseline, is_title in diagram.text_rows(b):
@@ -200,7 +200,9 @@ def flow_svg(bullets: list[str], title: str, uid: str) -> str:
         for i, c in (("an", diagram.ARROW), ("ar", diagram.RED))
     )
     body = "".join(svg_line(ed, uid) for ed in edges) + "".join(svg_box(b) for b in boxes)
-    box = f"-4 -4 {diagram.CANVAS_W + 8} {diagram.CANVAS_H + 8}"
+    top = min(0.0, *(b.y for b in boxes))
+    bottom = max(float(diagram.CANVAS_H), *(b.y + b.h for b in boxes))
+    box = f"-4 {top - 4:.0f} {diagram.CANVAS_W + 8} {bottom - top + 8:.0f}"  # grow to fit a tall stage
     return f'<svg class="flow" viewBox="{box}" role="img" aria-label="Diagram: {e(title)}"><defs>{markers}</defs>{body}</svg>'
 
 

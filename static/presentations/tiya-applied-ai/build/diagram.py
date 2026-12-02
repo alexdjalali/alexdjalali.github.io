@@ -13,10 +13,10 @@ Coordinates are abstract units on a CANVAS_W x CANVAS_H canvas; renderers scale 
 
 from dataclasses import dataclass, field
 
-CANVAS_W, CANVAS_H = 1376, 480
-STAGE_GAP, BOX_GAP = 64, 22
+CANVAS_W, CANVAS_H = 1376, 540
+STAGE_GAP, BOX_GAP = 56, 20
 PAD_X, PAD_Y, MIN_H = 18, 14, 92
-TITLE_PX, SUB_PX = 26, 20
+TITLE_PX, SUB_PX = 31, 25
 TITLE_LH, SUB_LH = 1.2, 1.3
 CHAR_W = 0.53  # average Roboto glyph width as a fraction of font size
 
@@ -36,14 +36,14 @@ class Style:
 
 
 BOX_STYLE: dict[str, Style] = {
-    "person": Style("#FFFFFF", "#051E39", "#051E39", "#3A4A5C"),
+    "person": Style("#FFFFFF", "#051E39", "#051E39", "#051E39"),
     "trigger": Style("#DEBD88", "#8F713D", "#051E39", "#051E39"),
-    "flow": Style("#F9F6E5", "#B39051", "#051E39", "#3A4A5C"),
-    "agent": Style("#051E39", "#051E39", "#FFFFFF", "#D4D9DF"),
-    "knowledge": Style("#F9F6E5", "#8F713D", "#8F713D", "#3A4A5C"),
-    "tool": Style("#FFFFFF", "#004C97", "#004C97", "#3A4A5C"),
+    "flow": Style("#F9F6E5", "#8F713D", "#051E39", "#051E39"),
+    "agent": Style("#051E39", "#051E39", "#FFFFFF", "#FFFFFF"),
+    "knowledge": Style("#F9F6E5", "#8F713D", "#051E39", "#051E39"),
+    "tool": Style("#FFFFFF", "#004C97", "#004C97", "#051E39"),
     "off": Style("#FFFFFF", RED, RED, RED, dashed=True),
-    "topic": Style("#FFFFFF", "#3A4A5C", "#3A4A5C", "#3A4A5C", dashed=True),
+    "topic": Style("#FFFFFF", "#3A4A5C", "#051E39", "#051E39", dashed=True),
 }
 """Box kinds and their look: a person, a trigger, a flow step, an agent, knowledge,
 a tool, something deliberately switched off, and a built-in topic."""
