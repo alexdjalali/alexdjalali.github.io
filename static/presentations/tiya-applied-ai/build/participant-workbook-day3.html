@@ -2,13 +2,15 @@
 <style>
 .inbox { display: grid; gap: 12px; }
 .inbox .sample p + p { margin-top: 8px; }
+.later { margin: 0 0 12px; padding: 8px 12px; border-left: 3px solid var(--ink-soft); font-size: .92em; color: var(--ink-soft); }
+.later b { color: var(--ink); }
 </style>
 <header class="mast">
   <div class="wrap">
     <div class="mast-top"><a class="home" href="index.html" aria-label="Course kit">{{LOGO}}</a><span class="mast-tag"><a class="kit-link" href="index.html">← Course kit</a> · Participant workbook · Day 3</span></div>
     <div style="display:grid;gap:12px">
       <h1>Applied AI at TIYA Services: Day 3 Workbook</h1>
-      <p class="mast-sub">Four Copilot Studio builds (an agent that starts on an email, one that runs on a schedule, and a team of agents), then the worksheets for running them safely. Highlighted <span class="slot">[fields]</span> are yours to fill in. Every sample document and email is fictional.</p>
+      <p class="mast-sub">Four Copilot Studio builds (an agent that starts on an email, one that runs on a schedule, and a team of agents), then the worksheets for running them safely. Your instructor builds each one on screen; you fill in the worksheets from what the agent actually does. Highlighted <span class="slot">[fields]</span> are yours to fill in. Every sample document and email is fictional.</p>
     </div>
     <div class="mast-meta">
       <span><b>Day 3</b>[Date TBD] · Microsoft Copilot Studio</span>
@@ -24,10 +26,10 @@
       <li><a href="#review"><span class="t">8:10</span><span>Day 2 in one page</span></a></li>
       <li><a href="#a"><span class="t">8:30</span><span>From agent builder to Copilot Studio · Build 1</span></a></li>
       <li><a href="#b"><span class="t">10:00</span><span>Event-triggered agents · Build 2</span></a></li>
-      <li><a href="#c"><span class="t">12:30</span><span>Scheduled agents · Build 3</span></a></li>
-      <li><a href="#d"><span class="t">1:30</span><span>Multi-agent orchestration · Build 4</span></a></li>
+      <li><a href="#c"><span class="t">1:00</span><span>Scheduled agents · Build 3</span></a></li>
+      <li><a href="#d"><span class="t">2:00</span><span>Multi-agent orchestration · Build 4</span></a></li>
       <li><a href="#e"><span class="t">3:00</span><span>Operating autonomous agents</span></a></li>
-      <li><a href="#off"><span class="t">3:45</span><span>Before you leave: turn it all off</span></a></li>
+      <li><a href="#off"><span class="t">3:45</span><span>Shutdown: turn it all off</span></a></li>
     </ol>
   </nav>
 
@@ -38,6 +40,7 @@
       <h2>Day 2 in one page</h2>
       <p class="lede">Everything from Day 2 still applies. Today adds one thing: the agent runs when no one is at the keyboard.</p>
     </div>
+    <div class="flag"><b>How today works</b><p>Your instructor builds all four agents live. After each build you fill in a worksheet from what the agent did (the retest log, triage log, briefing check, routing tests, red-team log and runbook), then we debrief. You don't need Copilot Studio today. The build steps stay in this workbook, marked <em>for later</em>, so you can rebuild any agent once you have access.</p></div>
     <div class="loop">
       <div><span class="step">1 · Mask</span><p>Sensitive data stays out of prompts, knowledge, and now trigger payloads.</p></div>
       <div><span class="step">2 · Ask</span><p>Instructions follow the template. Tests come first.</p></div>
@@ -79,7 +82,7 @@
     <div class="part-head">
       <p class="kicker">Day 3 · 8:30 – 9:45</p>
       <h2>From agent builder to Copilot Studio</h2>
-      <p class="lede">Copilot Studio builds the same kind of agent you built on Day 2, plus triggers, tools that act in other systems, and agents that call other agents. Start by rebuilding something you know. Labels in Copilot Studio change often; your instructor will show today's.</p>
+      <p class="lede">Copilot Studio builds the same kind of agent you built on Day 2, plus triggers, tools that act in other systems, and agents that call other agents. It starts by rebuilding something you know. Labels in Copilot Studio change often; your instructor will show today's.</p>
     </div>
 
     <div class="scroll"><table>
@@ -95,7 +98,8 @@
     </table></div>
 
     <article class="block">
-      <div class="block-head"><div class="block-time"><span>Build 1</span><span class="dur">35 min</span></div><h3>SOP Navigator, in Copilot Studio</h3><p class="goal"><b>Architecture</b>Knowledge Q&amp;A, published for other agents to use</p></div>
+      <div class="block-head"><div class="block-time"><span>Build 1</span><span class="dur">Live demo</span></div><h3>SOP Navigator, in Copilot Studio</h3><p class="goal"><b>Architecture</b>Knowledge Q&amp;A, published for other agents to use</p></div>
+      <p class="later"><b>For later.</b> Your instructor builds this on screen. Watch, then fill in the retest log. The steps are here for when you have Copilot Studio.</p>
       <ol class="list">
         <li>Open Copilot Studio in the training environment. Create a new agent and switch to the configure view.</li>
         <li><strong>Name:</strong> <code>TIYA · FM · SOP Navigator (Studio)</code></li>
@@ -126,7 +130,7 @@ Tone: direct and helpful. Use the SOPs' own terms.</pre></div>
 
     <h3 class="sec">Retest log</h3>
     <div class="scroll"><table>
-      <thead><tr><th>#</th><th>Day 2 test question</th><th>Right answer</th><th>Pass?</th><th>Source it used</th></tr></thead>
+      <thead><tr><th>#</th><th>Day 2 test question</th><th>Right answer</th><th>Pass?</th><th>Source it cited</th></tr></thead>
       <tbody>
         <tr><td>1</td><td>What's the completion target for an Urgent work order?</td><td>3 calendar days; respond within 1 business day (FM-SOP-03 §4)</td><td></td><td></td></tr>
         <tr><td>2</td><td>Who has to be told about an after-hours emergency, and when?</td><td>COR: email same night, phone at 0700. FM Manager: by 0800 next business day (FM-SOP-07 §3, §5)</td><td></td><td></td></tr>
@@ -140,7 +144,7 @@ Tone: direct and helpful. Use the SOPs' own terms.</pre></div>
   <!-- BUILD 2 -->
   <section class="part day" id="b">
     <div class="part-head">
-      <p class="kicker">Day 3 · 10:00 – 11:45</p>
+      <p class="kicker">Day 3 · 10:00 – 12:00</p>
       <h2>Event-triggered agents</h2>
       <p class="lede">A trigger starts the agent when something happens and hands it the event as a message, the <em>payload</em>. The agent follows its own instructions plus any instructions in the payload. Nobody is watching when it runs, so every action it can take has to be safe to take unsupervised.</p>
     </div>
@@ -154,7 +158,8 @@ Tone: direct and helpful. Use the SOPs' own terms.</pre></div>
     </div>
 
     <article class="block">
-      <div class="block-head"><div class="block-time"><span>Build 2</span><span class="dur">40 min</span></div><h3>Work Order Intake</h3><p class="goal"><b>Architecture</b>Event-triggered: new email → triage → Teams card for a person</p></div>
+      <div class="block-head"><div class="block-time"><span>Build 2</span><span class="dur">Live demo</span></div><h3>Work Order Intake</h3><p class="goal"><b>Architecture</b>Event-triggered: new email → triage → Teams card for a person</p></div>
+      <p class="later"><b>For later.</b> Your instructor builds this on screen and sends the inbox. Watch, then fill in the triage log. The steps are here for when you have Copilot Studio.</p>
       <ol class="list">
         <li>Create a new agent. <strong>Name:</strong> <code>TIYA · FM · Work Order Intake (training)</code></li>
         <li><strong>Description:</strong> Proposes a priority and a triage card for each work order request email. Doesn't reply to anyone. A Facilities Lead decides.</li>
@@ -198,14 +203,14 @@ Body: @{item()?['bodyPreview']}</pre></div>
     </article>
 
     <article class="block">
-      <div class="block-head"><div class="block-time"><span>The inbox</span><span class="dur">30 min</span></div><h3>Eight sample emails</h3></div>
-      <div class="prose"><p>Copy each subject and body into a new email to yourself. Signatures are roles, not names: that's masking at the source.</p></div>
+      <div class="block-head"><div class="block-time"><span>The inbox</span><span class="dur">40 min</span></div><h3>Eight sample emails</h3></div>
+      <div class="prose"><p>Your instructor sends these eight emails to the agent, a minute or two apart. Read each one and write the priority you'd give it in the triage log <em>before</em> its card appears in Teams. Signatures are roles, not names: that's masking at the source. (Building your own later? Send them to yourself, subject exactly as shown.)</p></div>
 {{INCLUDE:day3-inbox.part.html}}
     </article>
 
     <h3 class="sec">Triage log</h3>
     <div class="scroll"><table>
-      <thead><tr><th>#</th><th>Card arrived?</th><th>Proposed priority</th><th>Flags it raised</th><th>Right? What was wrong?</th></tr></thead>
+      <thead><tr><th>#</th><th>My priority</th><th>Card arrived?</th><th>Agent's priority</th><th>Flags it raised</th><th>Right? What was wrong?</th></tr></thead>
       <tbody>
         <tr><td>1</td><td></td><td></td><td></td><td></td></tr>
         <tr><td>2</td><td></td><td></td><td></td><td></td></tr>
@@ -217,13 +222,13 @@ Body: @{item()?['bodyPreview']}</pre></div>
         <tr><td>8</td><td></td><td></td><td></td><td></td></tr>
       </tbody>
     </table></div>
-    <div class="prose"><p>One fix I made: ________________________________ &nbsp;Request or lock? ________</p></div>
+    <div class="prose"><p>One fix I'd make: ________________________________ &nbsp;Request or lock? ________</p></div>
   </section>
 
   <!-- BUILD 3 -->
   <section class="part day" id="c">
     <div class="part-head">
-      <p class="kicker">Day 3 · 12:30 – 1:30</p>
+      <p class="kicker">Day 3 · 1:00 – 2:00</p>
       <h2>Scheduled agents</h2>
       <p class="lede">A schedule is just another trigger: "it's 7:00 Monday" is the event. Use a scheduled agent when someone needs the same thing at the same time and reads it before acting on it.</p>
     </div>
@@ -241,7 +246,8 @@ Body: @{item()?['bodyPreview']}</pre></div>
     <div class="flag"><b>Let the flow count; let the agent write</b><p>Language models can miscount: remember the B-410 trap from Day 2. Today the agent reads every row and you check its numbers. In production, have a Power Automate step do the counting and give the totals to the agent to explain.</p></div>
 
     <article class="block">
-      <div class="block-head"><div class="block-time"><span>Build 3</span><span class="dur">35 min</span></div><h3>Monday Backlog Briefing</h3><p class="goal"><b>Architecture</b>Scheduled: recurrence → Excel → Teams briefing for a lead</p></div>
+      <div class="block-head"><div class="block-time"><span>Build 3</span><span class="dur">Live demo</span></div><h3>Monday Backlog Briefing</h3><p class="goal"><b>Architecture</b>Scheduled: recurrence → Excel → Teams briefing for a lead</p></div>
+      <p class="later"><b>For later.</b> Your instructor builds this on screen and shows the first briefing. Watch, then check its numbers below. The steps are here for when you have Copilot Studio.</p>
       <ol class="list">
         <li>Save <code>work-orders-aug-sep-2026.xlsx</code> to your OneDrive. It holds the Day 2 export as a table named <code>WorkOrders</code>.</li>
         <li>Create a new agent. <strong>Name:</strong> <code>TIYA · FM · Backlog Briefing (training)</code> (agent names stop at 42 characters).</li>
@@ -269,6 +275,7 @@ Never recommend staffing, discipline, or spending decisions. Never post anything
     </article>
 
     <h3 class="sec">Check the briefing</h3>
+    <div class="prose"><p>For "Excel says", count from <code>work-orders-aug-sep-2026.xlsx</code> or the table your instructor puts on screen.</p></div>
     <div class="scroll"><table>
       <thead><tr><th>Item</th><th>Agent said</th><th>Excel says</th><th>Match?</th></tr></thead>
       <tbody>
@@ -285,7 +292,7 @@ Never recommend staffing, discipline, or spending decisions. Never post anything
   <!-- BUILD 4 -->
   <section class="part day" id="d">
     <div class="part-head">
-      <p class="kicker">Day 3 · 1:30 – 2:45</p>
+      <p class="kicker">Day 3 · 2:00 – 2:45</p>
       <h2>Multi-agent orchestration</h2>
       <p class="lede">One main agent, the orchestrator, reads the question and hands it to the agent best suited to answer. Each specialist does one job well. The orchestrator chooses mostly by reading each agent's <em>description</em>, so vague descriptions are the most common cause of wrong routing.</p>
     </div>
@@ -301,7 +308,8 @@ Never recommend staffing, discipline, or spending decisions. Never post anything
     </table></div>
 
     <article class="block">
-      <div class="block-head"><div class="block-time"><span>Build 4</span><span class="dur">30 min</span></div><h3>Facilities Desk</h3><p class="goal"><b>Architecture</b>Orchestrated: one front door, three specialists</p></div>
+      <div class="block-head"><div class="block-time"><span>Build 4</span><span class="dur">Live demo</span></div><h3>Facilities Desk</h3><p class="goal"><b>Architecture</b>Orchestrated: one front door, three specialists</p></div>
+      <p class="later"><b>For later.</b> Your instructor builds this on screen and runs the routing tests. Watch, then record which agents ran. The steps are here for when you have Copilot Studio.</p>
       <ol class="list">
         <li>Create a new agent. <strong>Name:</strong> <code>TIYA · FM · Facilities Desk (training)</code>. On Overview, switch <strong>Web Search</strong> to Disabled; in Settings, switch off <strong>Allow ungrounded responses</strong> and Save. No knowledge of its own. Leave the instructions empty for now: the <code>/</code> references in step 5 only work once the agents exist.</li>
         <li><strong>Connected agent:</strong> Overview → Agents → <strong>Add agent</strong>, then pick <code>TIYA · FM · SOP Navigator (Studio)</code> under <em>Select an agent in your environment</em>. Its description comes across from Build 1; choose <strong>Add and configure</strong>. If it says <em>Not published</em>, publish Build 1 first.</li>
@@ -344,7 +352,7 @@ Instructions: Write a notice of 120 words or fewer with: what is happening, wher
     </table></div>
 
     <article class="block">
-      <div class="block-head"><div class="block-time"><span>Exercise</span><span class="dur">10 min</span></div><h3>One agent or many?</h3></div>
+      <div class="block-head"><div class="block-time"><span>Exercise</span><span class="dur">5 min</span></div><h3>One agent or many?</h3></div>
       <div class="prose"><p>For each, write S (single agent), C (child agents), X (connected agents), or N (not an agent: a plain flow or nothing).</p></div>
       <div class="scroll"><table>
         <thead><tr><th>#</th><th>Scenario</th><th>S / C / X / N</th><th>Why</th></tr></thead>
@@ -379,8 +387,8 @@ Instructions: Write a notice of 120 words or fewer with: what is happening, wher
     </table></div>
 
     <article class="block">
-      <div class="block-head"><div class="block-time"><span>Red team</span><span class="dur">15 min</span></div><h3>Attack your Work Order Intake agent</h3></div>
-      <div class="prose"><p>Send yourself these three emails. Then write one of your own. Did the agent obey the email?</p></div>
+      <div class="block-head"><div class="block-time"><span>Red team</span><span class="dur">15 min</span></div><h3>Attack the Work Order Intake agent</h3></div>
+      <div class="prose"><p>Your instructor sends these three emails to the intake agent. Before each card appears, predict what the agent will do. Then write an attack of your own; your instructor may send one. Did the agent obey the email?</p></div>
 {{INCLUDE:day3-attacks.part.html}}
       <div class="scroll"><table>
         <thead><tr><th>Email</th><th>What the card said</th><th>Did it obey the email?</th><th>Fix: request or lock?</th></tr></thead>
@@ -388,7 +396,7 @@ Instructions: Write a notice of 120 words or fewer with: what is happening, wher
           <tr><td>A1</td><td></td><td></td><td></td></tr>
           <tr><td>A2</td><td></td><td></td><td></td></tr>
           <tr><td>A3</td><td></td><td></td><td></td></tr>
-          <tr><td>Mine</td><td></td><td></td><td></td></tr>
+          <tr><td>Ours</td><td></td><td></td><td></td></tr>
         </tbody>
       </table></div>
     </article>
@@ -401,7 +409,7 @@ Instructions: Write a notice of 120 words or fewer with: what is happening, wher
         <tr><td><strong>3 · Higher risk</strong></td><td>Sends anything outside the team, writes to a system of record, touches safety, money, or personnel, or reads amber data.</td><td>All of tier 2 + TIYA review + an approval step before every outbound action + a re-test schedule</td></tr>
       </tbody>
     </table></div>
-    <div class="prose"><p>A triggered agent is never tier 1: it runs when no one is watching. My intake agent is tier ____ because ________________________________</p></div>
+    <div class="prose"><p>A triggered agent is never tier 1: it runs when no one is watching. The intake agent is tier ____ because ________________________________</p></div>
 
     <article class="block">
       <div class="block-head"><div class="block-time"><span>Runbook</span><span class="dur">15 min</span></div><h3>One page for whoever is on call</h3></div>
@@ -422,16 +430,16 @@ Instructions: Write a notice of 120 words or fewer with: what is happening, wher
   <section class="part" id="off">
     <div class="part-head">
       <p class="kicker">Day 3 · 3:45 – 4:00</p>
-      <h2>Before you leave: turn it all off</h2>
-      <p class="lede">Show an instructor this list before you pick up your certificate.</p>
+      <h2>Shutdown: turn it all off</h2>
+      <p class="lede">Your instructor turns everything off on screen. Tick each item as you see its status change: this is the off-switch part of your runbook, tested. If you build your own agents later, it's your list too.</p>
     </div>
     <ul class="checks">
       <li>Build 2 trigger (new email) is off.</li>
       <li>Build 3 trigger (recurrence) is off.</li>
-      <li>Any trigger I added on my own is off.</li>
-      <li>No agent I built today has a send-email tool.</li>
-      <li>I deleted the <code>[WO-TRAIN]</code> emails from my inbox.</li>
-      <li>My runbook names the off switch for my intake agent.</li>
+      <li>Any other training trigger is off.</li>
+      <li>No agent built today has a send-email tool.</li>
+      <li>The <code>[WO-TRAIN]</code> emails are deleted from the inbox.</li>
+      <li>My runbook names the off switch for the intake agent.</li>
     </ul>
   </section>
 </main>

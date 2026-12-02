@@ -846,35 +846,35 @@ DAY3: list[Slide] = [
         "content",
         "Today",
         [
-            "8:00 Login check and Day 2 in review",
+            "8:00 Day 2 in review",
             "8:30 From agent builder to Copilot Studio",
             "10:00 Event-triggered agents",
-            "12:30 Scheduled agents",
-            "1:30 Multi-agent orchestration",
+            "1:00 Scheduled agents",
+            "2:00 Multi-agent orchestration",
             "3:00 Operating autonomous agents · 3:45 Closing",
         ],
-        "Four builds today. Every one ends with a person checking the output.",
+        "Four builds today, all demoed live. You evaluate each one on paper. Every one ends with a person checking the output.",
     ),
     (
         "content",
         "Logistics",
         [
-            "Breaks at 9:45, 11:45 (lunch), and 2:45",
-            "Every build is in the Day 3 workbook, copy-ready",
+            "Breaks at 9:45, 12:00 (lunch), and 2:45",
+            "I build; you evaluate, in the Day 3 workbook",
+            "Build steps are in the workbook for later",
             "Remote: chat is watched all day",
-            "Turn your triggers off before you leave",
         ],
-        "Say the last bullet now and again at 3:45. Triggers left on keep running and keep costing.",
+        "Nobody needs a Copilot Studio license today. The steps stay in the workbook so anyone who gets access later can rebuild. At 3:45 the instructor turns every trigger off, on screen.",
     ),
     (
         "exercise",
-        "Login check",
+        "How today works",
         [
-            "Open Copilot Studio and find your training environment",
-            "Create a blank agent; delete it",
-            "Open Outlook and Teams in other tabs",
+            "Watch the build on screen",
+            "Fill in the worksheet from what the agent did",
+            "Call out what you'd change",
         ],
-        "Escalate anyone who can't, now. Rhodeen keeps the list.",
+        "Each block: demo, then a paper exercise on the demo's output, then debrief. Rhodeen keeps the worksheets moving.",
     ),
     ("section", "Day 2 in Review · 8:10", ["15 min"], ""),
     (
@@ -914,7 +914,7 @@ DAY3: list[Slide] = [
     (
         "section",
         "From Agent Builder to Copilot Studio · 8:30",
-        ["Hands-on · 75 min"],
+        ["Live demo · 75 min"],
         "",
     ),
     (
@@ -987,12 +987,12 @@ DAY3: list[Slide] = [
     ),
     (
         "exercise",
-        "Rebuild, retest, publish",
+        "Retest and publish",
         [
-            "Port the Navigator; rerun the Day 2 tests",
-            "Publish it, and allow other agents to connect",
+            "Watch the Navigator ported and the Day 2 tests rerun",
+            "Mark each answer: right SOP, right section?",
         ],
-        "35 min. Build 4 connects to this agent, so everyone must publish.",
+        "35 min. Publish on screen with other agents allowed to connect: Build 4 calls this agent.",
     ),
     (
         "content",
@@ -1003,7 +1003,7 @@ DAY3: list[Slide] = [
         ],
         "",
     ),
-    ("section", "Event-Triggered Agents · 10:00", ["Hands-on · 105 min"], ""),
+    ("section", "Event-Triggered Agents · 10:00", ["Live demo · 120 min"], ""),
     (
         "columns",
         "Anatomy of a trigger",
@@ -1077,12 +1077,12 @@ DAY3: list[Slide] = [
     ),
     (
         "exercise",
-        "Send the inbox",
+        "Triage the inbox",
         [
-            "Send yourself the eight sample emails",
-            "Check each triage card against the key",
+            "I send the eight sample emails",
+            "You log each triage card",
         ],
-        "30 min. Rhodeen watches for triggers that never fire: usually the subject filter or the folder.",
+        "40 min. Send them a minute or two apart and show each card as it lands. If one never fires, check the subject filter or the folder.",
     ),
     (
         "columns",
@@ -1098,13 +1098,13 @@ DAY3: list[Slide] = [
         "content",
         "Debrief",
         [
-            "Which email did your agent get wrong first?",
+            "Which email did the agent get wrong first?",
             "Was the fix a request or a lock?",
             "What would have happened with a send-email tool?",
         ],
         "",
     ),
-    ("section", "Scheduled Agents · 12:30", ["Hands-on · 60 min"], ""),
+    ("section", "Scheduled Agents · 1:00", ["Live demo · 60 min"], ""),
     (
         "columns",
         "Two ways to run on a schedule",
@@ -1176,7 +1176,7 @@ DAY3: list[Slide] = [
         ],
         "The last question sets up monitoring at 3:00.",
     ),
-    ("section", "Multi-Agent Orchestration · 1:30", ["Hands-on · 75 min"], ""),
+    ("section", "Multi-Agent Orchestration · 2:00", ["Live demo · 45 min"], ""),
     (
         "columns",
         "Why more than one agent",
@@ -1260,16 +1260,16 @@ DAY3: list[Slide] = [
         "exercise",
         "Routing tests",
         [
-            "Six questions, the expected agent for each",
+            "Six questions: which agents ran?",
             "Fix descriptions, not just instructions",
         ],
-        "30 min. Most routing failures are vague descriptions.",
+        "20 min. Read the activity map after each answer. Most routing failures are vague descriptions.",
     ),
     (
         "exercise",
         "One agent or many?",
         ["Four TIYA scenarios", "Single, child, connected, or not an agent"],
-        "10 min",
+        "5 min",
     ),
     ("section", "Operating Autonomous Agents · 3:00", ["45 min"], ""),
     (
@@ -1286,8 +1286,8 @@ DAY3: list[Slide] = [
     ),
     (
         "exercise",
-        "Red-team your intake agent",
-        ["Three attack emails", "Did it obey the email?"],
+        "Red-team the intake agent",
+        ["I send three attack emails", "You log: did it obey the email?"],
         "15 min",
     ),
     (
@@ -1319,8 +1319,8 @@ DAY3: list[Slide] = [
     ("section", "Closing & Assessment · 3:45", ["15 min"], ""),
     (
         "exercise",
-        "Knowledge check and exit checklist",
-        ["Eight questions", "Show an instructor every trigger turned off"],
+        "Knowledge check and shutdown",
+        ["Eight questions", "Watch every trigger turned off"],
         "10 min",
     ),
     (

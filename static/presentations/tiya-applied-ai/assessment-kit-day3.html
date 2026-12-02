@@ -346,13 +346,13 @@ kbd { font-family: var(--f-mono); font-size: 12px; border: 1px solid var(--rule)
 
   <section class="part" id="cert">
     <div class="part-head"><p class="kicker">Proposal · confirm with the program owner</p><h2>Certificate criteria</h2>
-      <p class="lede">Completing Day 3 means showing up, doing the builds, and leaving nothing running, not a test score.</p></div>
+      <p class="lede">Completing Day 3 means showing up and doing the worksheets on the instructor's live builds, not a test score.</p></div>
     <div class="cards">
       <div class="card"><span class="tag">Day 3</span><h4>Advanced Agents with Copilot Studio</h4><ul class="checks">
         <li>Attended all blocks; up to 30 minutes' absence excused.</li>
-        <li>Built the Work Order Intake agent and ran the eight sample emails through it.</li>
-        <li>Completed the runbook for it.</li>
-        <li>Showed an instructor that every trigger they created is off.</li>
+        <li>Completed the triage log for the eight sample emails in the Build 2 demo.</li>
+        <li>Completed the red-team log for the attack emails.</li>
+        <li>Completed the runbook for the intake agent, including the exact off switch.</li>
       </ul></div>
     </div>
     <div class="prose"><p>The knowledge check is formative. Participants score their own; instructors collect the anonymous scores per question to report which ideas didn't land.</p></div>
@@ -435,7 +435,7 @@ kbd { font-family: var(--f-mono); font-size: 12px; border: 1px solid var(--rule)
       <li><p>Two emails report the same leak. Why can't the intake agent tell they're duplicates?</p>
         <ul class="opts"><li>A. It's not smart enough.</li><li>B. Each trigger run starts fresh; it can't see earlier emails or the work order system unless you give it a tool to look.</li><li>C. Duplicates are against policy.</li><li>D. It can, always.</li></ul>
         <p class="key"><b>B.</b></p></li>
-      <li><p>Your recurrence trigger is set to every 5 minutes for testing. What should you do before you leave?</p>
+      <li><p>A recurrence trigger is set to every 5 minutes for testing. What should its owner do before leaving for the day?</p>
         <ul class="opts"><li>A. Nothing; it only runs when you're logged in.</li><li>B. Set the real schedule and turn the trigger off until it's approved.</li><li>C. Delete your OneDrive.</li><li>D. Leave it on to collect data.</li></ul>
         <p class="key"><b>B.</b> Every run uses capacity: every 5 minutes is 288 runs a day.</p></li>
       <li><p>The Monday briefing says 19 work orders are open. Excel says 17. What's the best design fix?</p>
@@ -450,11 +450,16 @@ kbd { font-family: var(--f-mono); font-size: 12px; border: 1px solid var(--rule)
     </ol>
     <h3 class="sec">Exit checklist (instructor initials each)</h3>
     <ul class="checks">
-      <li>Build 2 ran the eight sample emails; the triage log is filled in.</li>
-      <li>Ran the red-team emails and recorded one fix as a request or a lock.</li>
+      <li>Triage log filled in for all eight sample emails, with their own priority before each card.</li>
+      <li>Red-team log filled in, with one fix recorded as a request or a lock.</li>
       <li>Runbook completed, including the exact off switch.</li>
-      <li>Showed every trigger they created turned off.</li>
-      <li>No agent they built has a send-email tool.</li>
+      <li>Shutdown checklist ticked as the instructor turned every trigger off on screen.</li>
+    </ul>
+    <h3 class="sec">Instructor shutdown (before anyone leaves)</h3>
+    <ul class="checks">
+      <li>Build 2 and Build 3 triggers off, status reloaded to prove it.</li>
+      <li>No agent built today has a send-email tool.</li>
+      <li>The <code>[WO-TRAIN]</code> emails deleted from the demo inbox.</li>
     </ul>
   </section>
 
@@ -464,7 +469,7 @@ kbd { font-family: var(--f-mono); font-size: 12px; border: 1px solid var(--rule)
       <thead><tr><th>Statement</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr></thead>
       <tbody>
         <tr><td>The exercises were relevant to my job.</td><td></td><td></td><td></td><td></td><td></td></tr>
-        <tr><td>I had enough hands-on time.</td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td>The live demos were easy to follow.</td><td></td><td></td><td></td><td></td><td></td></tr>
         <tr><td>I know what data I can and can't put into Copilot.</td><td></td><td></td><td></td><td></td><td></td></tr>
         <tr><td>I will use what I learned within the next week.</td><td></td><td></td><td></td><td></td><td></td></tr>
         <tr><td>The pace was right.</td><td></td><td></td><td></td><td></td><td></td></tr>

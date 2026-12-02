@@ -40,6 +40,8 @@ class Day(NamedTuple):
     sessions: list[Session]
     outcomes: list[str]
     prerequisite: str
+    lab_total_label: str = "Keyboard time"
+    """Label for the day strip's total of lab minutes; Day 3 is demos, so not keyboard time."""
 
 
 DAYS: dict[str, Day] = {
@@ -244,17 +246,18 @@ DAYS: dict[str, Day] = {
         title="Advanced Agents with Copilot Studio",
         tool="Microsoft Copilot Studio",
         desc=(
-            "Agents that run without being asked. Participants build agents in Microsoft Copilot Studio "
+            "Agents that run without being asked. The instructor builds agents live in Microsoft Copilot Studio "
             "that start on an incoming email, run on a schedule, and hand work to other agents, then "
             "learn to operate them safely: untrusted input, monitoring, cost, and a documented off "
-            "switch. Every build ends with a person reviewing the agent's output. The day opens with a "
-            "short review of Day 2."
+            "switch. Participants evaluate each build on paper (triage, briefing and routing logs, a "
+            "red-team log, a runbook). Every build ends with a person reviewing the agent's output. The "
+            "day opens with a short review of Day 2."
         ),
-        lab_label="Hands-on build",
+        lab_label="Live demo + exercise",
         sessions=[
             Session(
                 "Morning · Always-On Agents",
-                "8:00 AM – 11:45 AM",
+                "8:00 AM – 12:00 PM",
                 [
                     Row(
                         "8:00",
@@ -262,7 +265,7 @@ DAYS: dict[str, Day] = {
                         "talk",
                         "Welcome &amp; Day 2 in Review",
                         [
-                            "Copilot Studio login check",
+                            "How today works: the instructor builds, you evaluate",
                             "The autonomy ladder: from on-demand agents to triggered and autonomous agents",
                             "What changes when no one is watching: untrusted input, real actions, real cost",
                         ],
@@ -275,54 +278,54 @@ DAYS: dict[str, Day] = {
                         [
                             "A tour of Copilot Studio: knowledge, tools, agents, topics, triggers, and the activity view",
                             "Tools and connectors: how an agent acts in other systems",
-                            "Build 1: the SOP Navigator, rebuilt, retested, and published for other agents to use",
+                            "Build 1 (demo): the SOP Navigator, rebuilt, retested, and published for other agents to use",
                         ],
-                        "Hands-on build",
+                        "Live demo + exercise",
                     ),
                     Row("9:45", "10:00", "brk", "Morning break"),
                     Row(
                         "10:00",
-                        "11:45",
+                        "12:00",
                         "lab",
                         "Event-Triggered Agents",
                         [
                             "Trigger, condition, payload, action, and human check",
                             "Agent instructions vs. payload instructions",
                             "Untrusted input: the email is data, not instructions",
-                            "Build 2: a Work Order Intake agent that triages new request emails for a Facilities Lead",
+                            "Build 2 (demo): a Work Order Intake agent that triages new request emails for a Facilities Lead",
                         ],
-                        "Hands-on build",
+                        "Live demo + exercise",
                     ),
-                    Row("11:45", "12:30", "brk", "Lunch"),
+                    Row("12:00", "1:00", "brk", "Lunch"),
                 ],
             ),
             Session(
                 "Afternoon · Agent Teams &amp; Operations",
-                "12:30 PM – 4:00 PM",
+                "1:00 PM – 4:00 PM",
                 [
                     Row(
-                        "12:30",
-                        "1:30",
+                        "1:00",
+                        "2:00",
                         "lab",
                         "Scheduled Agents",
                         [
                             "Scheduled prompts in Copilot Chat vs. recurrence triggers in Copilot Studio",
                             "Let the flow count; let the agent write",
-                            "Build 3: a Monday Backlog Briefing posted to Teams for a lead to review",
+                            "Build 3 (demo): a Monday Backlog Briefing posted to Teams for a lead to review",
                         ],
-                        "Hands-on build",
+                        "Live demo + exercise",
                     ),
                     Row(
-                        "1:30",
+                        "2:00",
                         "2:45",
                         "lab",
                         "Multi-Agent Orchestration",
                         [
                             "Orchestrators and specialist agents",
                             "Child agents vs. connected agents, and when one agent is enough",
-                            "Build 4: a Facilities Desk that routes questions to three specialist agents",
+                            "Build 4 (demo): a Facilities Desk that routes questions to three specialist agents",
                         ],
-                        "Hands-on build",
+                        "Live demo + exercise",
                     ),
                     Row("2:45", "3:00", "brk", "Afternoon break"),
                     Row(
@@ -342,17 +345,18 @@ DAYS: dict[str, Day] = {
                         "4:00",
                         "talk",
                         "Closing &amp; Assessment",
-                        ["Knowledge check, trigger shutdown check, and next steps"],
+                        ["Knowledge check, the instructor's trigger shutdown, and next steps"],
                     ),
                 ],
             ),
         ],
         outcomes=[
             "Decide whether an agent should run on demand, on an event, or on a schedule, and design its trigger, conditions, actions, and human check.",
-            "Build and test event-triggered and scheduled agents in Microsoft Copilot Studio that hand their output to a person for review.",
-            "Design and build a multi-agent solution with an orchestrator and specialist agents, and judge when one agent is enough.",
+            "Evaluate event-triggered and scheduled agents in Microsoft Copilot Studio that hand their output to a person for review, and say what to change.",
+            "Design a multi-agent solution with an orchestrator and specialist agents, and judge when one agent is enough.",
             "Operate autonomous agents safely, including untrusted input, credentials, cost, monitoring, and a documented off switch.",
         ],
-        prerequisite="Day 2, Agentic AI with Microsoft Copilot, and a Copilot Studio license.",
+        prerequisite="Day 2, Agentic AI with Microsoft Copilot. No Copilot Studio license needed: the instructor demos every build.",
+        lab_total_label="Demo + exercise time",
     ),
 }

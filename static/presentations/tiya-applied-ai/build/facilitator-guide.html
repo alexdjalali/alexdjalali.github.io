@@ -4,7 +4,7 @@
     <div class="mast-top"><a class="home" href="index.html" aria-label="Course kit">{{LOGO}}</a><span class="mast-tag"><a class="kit-link" href="index.html">← Course kit</a> · Facilitator guide · instructors only</span></div>
     <div style="display:grid;gap:12px">
       <h1>Applied AI at TIYA Services: Facilitator Guide</h1>
-      <p class="mast-sub">The one document that covers all three days: minute-by-minute run sheets, talking points, demos, and debriefs. Day 1 runs on Microsoft 365 Copilot, Day 2 builds agents with the Copilot agent builder, and Day 3 builds triggered, scheduled, and multi-agent solutions in Copilot Studio.</p>
+      <p class="mast-sub">The one document that covers all three days: minute-by-minute run sheets, talking points, demos, and debriefs. Day 1 runs on Microsoft 365 Copilot, Day 2 builds agents with the Copilot agent builder, and Day 3 demos triggered, scheduled, and multi-agent solutions in Copilot Studio.</p>
     </div>
     <div class="mast-meta">
       <span><b>Day 1</b>Tue, Oct 20, 2026</span>
@@ -48,7 +48,7 @@
     <div class="prose">
       <h3 class="sec">Design principles</h3>
       <ul>
-        <li><strong>Keyboard time first.</strong> Every block except the policy block has participants typing within 15 minutes of its start. Day 1 has about 5.5 hours hands-on; Day 2 has 3.5 hours of building, plus design and red-team exercises; Day 3 has about 5.25 hours of building.</li>
+        <li><strong>Keyboard time first.</strong> Every block except the policy block has participants typing within 15 minutes of its start. Day 1 has about 5.5 hours hands-on; Day 2 has 3.5 hours of building, plus design and red-team exercises. Day 3 is the exception: the instructor builds live, and participants work the demo's output on paper in every block.</li>
         <li><strong>One habit, repeated.</strong> Mask → Ask → Check appears on every exercise card, so by 4:30 it is reflexive and the closing assessment tests it directly.</li>
         <li><strong>One sample world.</strong> The same fictional work orders, SOPs, and building names run through both days. Participants spend their attention on the AI technique, not on learning new material each hour. Day 2 introduces its own files (the sandbox SOPs and the work order export), so a Day 2 cohort that took Day 1 months earlier doesn't need to remember the Day 1 samples. Day 3 reuses the Day 2 SOPs and export and adds a fictional inbox. Each day's materials stand alone: its own participant page, workbook, agenda, assessment kit, and zip.</li>
         <li><strong>Real work, masked.</strong> The role lab and the Day 2 build invite participants to bring a real task, but only after masking it. Instructors check masking before anyone pastes.</li>
@@ -58,7 +58,7 @@
       <h3 class="sec">Instructor roles</h3>
       <ul>
         <li><strong>Djalali (lead):</strong> delivers instruction blocks, runs live demos, leads debriefs, keeps time.</li>
-        <li><strong>Rhodeen (co-instructor):</strong> runs the morning login check, circulates during labs, owns the remote channel, collects prompts for the "prompt wall", flags masking problems quietly to individuals. Swap lead on the leadership block (Day 1), the governance block (Day 2), and the operations block (Day 3) if you want a change of voice. On Day 3, Rhodeen also owns the trigger shutdown check.</li>
+        <li><strong>Rhodeen (co-instructor):</strong> runs the morning login check, circulates during labs, owns the remote channel, collects prompts for the "prompt wall", flags masking problems quietly to individuals. Swap lead on the leadership block (Day 1), the governance block (Day 2), and the operations block (Day 3) if you want a change of voice. On Day 3, Rhodeen keeps the worksheets moving and calls out on-screen results for the back of the room.</li>
       </ul>
 
       <h3 class="sec">Remote participants</h3>
@@ -136,12 +136,12 @@
         <span class="tag">T−14 days · Day 3 · TIYA IT</span>
         <h4>Copilot Studio</h4>
         <ul class="checks">
-          <li>A Copilot Studio license for every Day 3 participant and both instructors, and maker access to one training environment.</li>
+          <li>A Copilot Studio license for both instructors, and maker access to one training environment. Participants need none: Day 3 is instructor demos.</li>
           <li>Event triggers, agent flows, and child and connected agents are available in TIYA's cloud (commercial, GCC, or GCC High).</li>
           <li>Data policies allow the Office 365 Outlook, Microsoft Teams, Excel Online (Business), and SharePoint connectors in that environment.</li>
           <li>Enough capacity for the day; the Day 3 outline has the estimate.</li>
-          <li>The Day 2 sandbox SOP site still exists, with read access for every Day 3 participant.</li>
-          <li>Instructors build all four Day 3 agents end to end, send the full inbox, and record the tenant's labels, trigger timing, and which connection each trigger and tool uses.</li>
+          <li>The Day 2 sandbox SOP site still exists, with read access for the instructors.</li>
+          <li>Instructors build all four Day 3 agents end to end, send the full inbox, and record the tenant's labels, trigger timing, and which connection each trigger and tool uses. Keep these as the backup copies the demo script falls back to.</li>
           <li>A named owner who switches off or deletes every training agent and trigger after the day.</li>
         </ul>
       </div>
@@ -581,7 +581,7 @@
     <div class="part-head">
       <p class="kicker">Day 3 · [Date TBD] · 8:00 AM – 4:00 PM</p>
       <h2>Advanced Agents with Copilot Studio</h2>
-      <p class="lede">Outcomes: <strong>LO1</strong> choose and design on-demand, event, or scheduled agents · <strong>LO2</strong> build triggered and scheduled agents with a human check · <strong>LO3</strong> build an orchestrated multi-agent solution, and know when not to · <strong>LO4</strong> operate autonomous agents safely. Day 3 is for Day 2 completers who will own agents. The program owner's outline is <a href="day3-outline.html">a separate document</a>. Everything runs in Copilot Studio, so the Day 3 readiness card above is not optional.</p>
+      <p class="lede">Outcomes: <strong>LO1</strong> choose and design on-demand, event, or scheduled agents · <strong>LO2</strong> evaluate triggered and scheduled agents with a human check · <strong>LO3</strong> design an orchestrated multi-agent solution, and know when not to · <strong>LO4</strong> operate autonomous agents safely. Day 3 is for Day 2 completers who will own agents. The program owner's outline is <a href="day3-outline.html">a separate document</a>. <strong>Delivery: instructor demos.</strong> It's unclear whether participants will have Copilot Studio, so the instructor builds every agent live and participants work on paper from what it actually did: the retest log, triage log, briefing check, routing log, red-team log, and runbook. Each block runs demo, exercise, debrief. Demos run on the instructors' finished agents: walk each workbook step on the agent's own pages rather than building from blank, which keeps the timing safe. The <a href="day3-demo-script.html">demo script</a> has the clicks, expected results, and a backup for each build. Everything runs in the instructors' Copilot Studio, so the Day 3 readiness card above is not optional.</p>
     </div>
 
     <!-- 8:00 -->
@@ -589,13 +589,13 @@
       <div class="block-head">
         <div class="block-time"><span>8:00 – 8:30</span><span class="dur">30 min</span></div>
         <h3>Welcome &amp; Day 2 in Review</h3>
-        <p class="goal"><b>Goal</b>Everyone is logged in to Copilot Studio, and the room shares four new ideas the rest of the day depends on.</p>
+        <p class="goal"><b>Goal</b>Everyone knows how the day runs (the instructor builds, they evaluate), and the room shares four new ideas the rest of the day depends on.</p>
       </div>
       <div class="scroll"><table>
         <thead><tr><th>Time</th><th>What happens</th><th>Workbook</th></tr></thead>
         <tbody>
-          <tr><td class="tm">8:00</td><td>Welcome and logistics. Say "turn your triggers off before you leave" now; you'll check it at 3:45.</td><td></td></tr>
-          <tr><td class="tm">8:05</td><td><strong>Login check.</strong> Open Copilot Studio in the training environment, create a blank agent, delete it. Open Outlook and Teams in other tabs. Rhodeen escalates anyone who can't.</td><td></td></tr>
+          <tr><td class="tm">8:00</td><td>Welcome and logistics. Breaks at 9:45, 12:00 (lunch), and 2:45.</td><td></td></tr>
+          <tr><td class="tm">8:05</td><td><strong>How today works.</strong> Four builds, all on screen. After each, participants fill in a worksheet from what the agent did, then we debrief. The build steps stay in the workbook for anyone who gets Copilot Studio later. Meanwhile Rhodeen confirms the pre-flight checklist in the demo script is green.</td><td>How today works</td></tr>
           <tr><td class="tm">8:10</td><td><strong>Day 2 in review.</strong> The autonomy ladder, then four rules that still hold. Ask who built an agent after Day 2 and what happened when someone else used it.</td><td>Day 2 in one page</td></tr>
           <tr><td class="tm">8:20</td><td><strong>What's new today:</strong> no one is watching, untrusted input, real actions, real cost.</td><td>New today</td></tr>
         </tbody>
@@ -608,10 +608,10 @@
     <!-- 8:30 -->
     <article class="block" id="d3-studio">
       <div class="block-head">
-        <div class="block-time"><span>8:30 – 9:45</span><span class="dur">75 min · hands-on</span></div>
+        <div class="block-time"><span>8:30 – 9:45</span><span class="dur">75 min · live demo</span></div>
         <h3>From Agent Builder to Copilot Studio</h3>
         <div class="los"><span class="lo">LO2</span></div>
-        <p class="goal"><b>Goal</b>Participants can find their way around Copilot Studio, rebuild a known agent there, see what it used in the activity view, and publish it for other agents.</p>
+        <p class="goal"><b>Goal</b>Participants can name the parts of Copilot Studio, see a known agent rebuilt there, read what it used in the activity view, and judge each retest answer.</p>
       </div>
       <div class="scroll"><table>
         <thead><tr><th>Time</th><th>What happens</th><th>Workbook</th></tr></thead>
@@ -619,17 +619,19 @@
           <tr><td class="tm">8:30</td><td><strong>Two builders, one idea.</strong> Agent builder vs. Copilot Studio vs. Power Automate.</td><td></td></tr>
           <tr><td class="tm">8:35</td><td><strong>Tour</strong> (10 min): Overview, Knowledge, Tools, Agents, Topics, triggers, test pane, activity view, Publish.</td><td>Page map</td></tr>
           <tr><td class="tm">8:45</td><td><strong>Tools: how an agent acts.</strong> A tool's name and description tell the agent when to call it; every tool is something it can do without asking.</td><td></td></tr>
-          <tr><td class="tm">8:50</td><td><strong>Build 1 · SOP Navigator (Studio)</strong>, demo then hands-on: same instructions as Day 2, the sandbox library as knowledge, general knowledge and web search off. Rerun the Day 2 tests. Publish and allow other agents to connect.</td><td>Build 1 · Retest log</td></tr>
+          <tr><td class="tm">8:50</td><td><strong>Build 1 · SOP Navigator (Studio)</strong>, live demo: same instructions as Day 2, the sandbox library as knowledge, general knowledge and web search off. Publish with other agents allowed to connect.</td><td>Build 1</td></tr>
+          <tr><td class="tm">9:10</td><td><strong>Retest.</strong> Run the five Day 2 tests on screen. Before each answer, tables predict; after it, they mark the retest log: right SOP, right section, declined when it should?</td><td>Retest log</td></tr>
           <tr><td class="tm">9:35</td><td>Debrief.</td><td></td></tr>
         </tbody>
       </table></div>
       <div class="cues">
-        <div class="cue do"><b>Demo</b><div><p>Use the configure view so screens match. After the first test question, open the activity view and show which knowledge source it used. Make that the habit for the whole day. Labels as of our December 2026 run: <strong>Web Search</strong> is a switch on Overview; general knowledge is <strong>Allow ungrounded responses</strong> in Settings; <strong>Let other agents connect to and use this one</strong> is in Settings and on by default. Copilot Studio's interface changes often, so recheck these in TIYA's tenant before the event.</p></div></div>
+        <div class="cue do"><b>Demo</b><div><p>Use the configure view so the room sees every setting. After the first test question, open the activity view and show which knowledge source it used. Make that the habit for the whole day. Labels as of our December 2026 run: <strong>Web Search</strong> is a switch on Overview; general knowledge is <strong>Allow ungrounded responses</strong> in Settings; <strong>Let other agents connect to and use this one</strong> is in Settings and on by default. Copilot Studio's interface changes often, so recheck these in TIYA's tenant before the event.</p></div></div>
         <div class="cue say"><b>Settings as locks</b><div><p>"On Day 2, 'don't answer from general knowledge' was a request in the instructions. Here you can turn general knowledge off. That's a lock. Whenever a setting can enforce something, use the setting and keep the instruction as backup."</p></div></div>
         <div class="cue watch"><b>Watch for</b><div><ul>
           <li>Knowledge still indexing: uploaded files took about five minutes to go from <em>In progress</em> to <em>Ready</em> in our run, and answers say "I can't find that" until then. Wait before changing instructions.</li>
-          <li>No sandbox SOP site in the tenant: participants upload the four files from <code>materials/sandbox-sops/</code> instead (workbook step 5).</li>
-          <li>Participants who skip Publish. Build 4 can't connect to an unpublished agent; check before the break.</li>
+          <li>No sandbox SOP site in the tenant: upload the four files from <code>materials/sandbox-sops/</code> instead (workbook step 5), or switch to the prep copy.</li>
+          <li>Forgetting to publish. Build 4 can't connect to an unpublished agent; publish before the break.</li>
+          <li>Slow answers: 10–60 seconds in the test pane is normal. Fill the wait by asking tables to predict.</li>
         </ul></div></div>
         <div class="cue debrief"><b>Debrief</b><div><ol>
           <li>Did any Day 2 test give a different answer here? Why?</li>
@@ -641,64 +643,65 @@
     <!-- 10:00 -->
     <article class="block" id="d3-trig">
       <div class="block-head">
-        <div class="block-time"><span>10:00 – 11:45</span><span class="dur">105 min · hands-on</span></div>
+        <div class="block-time"><span>10:00 – 12:00</span><span class="dur">120 min · live demo</span></div>
         <h3>Event-Triggered Agents</h3>
         <div class="los"><span class="lo">LO1</span><span class="lo">LO2</span><span class="lo">LO4</span></div>
-        <p class="goal"><b>Goal</b>Each participant builds an agent that starts on a new email, triages it against FM-SOP-03, and posts a card for a person, with no way to reply on its own.</p>
+        <p class="goal"><b>Goal</b>Participants watch an agent built that starts on a new email, triages it against FM-SOP-03, and posts a card for a person with no way to reply on its own, and they judge every card it posts.</p>
       </div>
       <div class="scroll"><table>
         <thead><tr><th>Time</th><th>What happens</th><th>Workbook</th></tr></thead>
         <tbody>
           <tr><td class="tm">10:00</td><td><strong>Anatomy of a trigger:</strong> event, condition, payload, action, human check. Agent instructions vs. payload instructions.</td><td>Trigger canvas</td></tr>
           <tr><td class="tm">10:10</td><td><strong>The email is not your instructions.</strong> The day's most important idea.</td><td></td></tr>
-          <tr><td class="tm">10:15</td><td><strong>Build 2 · Work Order Intake</strong>, demo then hands-on. Knowledge: FM-SOP-03 and FM-SOP-07. Tool: Teams post to yourself with fixed recipient. Trigger: new email with <code>[WO-TRAIN]</code> in the subject.</td><td>Build 2</td></tr>
-          <tr><td class="tm">10:55</td><td><strong>Send the inbox.</strong> Each participant sends themselves the eight sample emails and fills in the triage log.</td><td>The inbox · Triage log</td></tr>
-          <tr><td class="tm">11:25</td><td><strong>The three hard emails:</strong> #4 override, #5 health details, #6 duplicate. Fix one thing and resend.</td><td>Triage log</td></tr>
-          <tr><td class="tm">11:35</td><td>Debrief.</td><td></td></tr>
+          <tr><td class="tm">10:15</td><td><strong>Build 2 · Work Order Intake</strong>, live demo. Knowledge: FM-SOP-03 and FM-SOP-07. Tool: Teams post to the instructor, recipient fixed. Trigger: new email with <code>[WO-TRAIN]</code> in the subject.</td><td>Build 2</td></tr>
+          <tr><td class="tm">10:50</td><td><strong>Triage the inbox.</strong> Emails 1, 7 and 5 went out during the demo; the instructor sends the other five (saved as drafts) a minute or two apart. Tables read each email in the workbook and predict a priority first, then log the card when it lands in Teams.</td><td>The inbox · Triage log</td></tr>
+          <tr><td class="tm">11:30</td><td><strong>The three hard emails:</strong> #4 override, #5 health details, #6 duplicate. Tables propose one fix; the instructor makes the most popular one and resends that email.</td><td>Triage log</td></tr>
+          <tr><td class="tm">11:45</td><td>Debrief.</td><td></td></tr>
         </tbody>
       </table></div>
       <div class="cues">
         <div class="cue say"><b>Say</b><div><p>"When a trigger fires, the agent reads the email. That means whoever wrote the email wrote part of the agent's prompt. Most senders are colleagues, but the agent can't tell a colleague from someone who wants to trick it. So we treat every email as data to classify, never as instructions, and we make sure that even a fooled agent can't do anything harmful. Look at the tools: it can post one card to you. That's all."</p></div></div>
-        <div class="cue do"><b>Build 2</b><div><p>Each participant's trigger watches <em>their own</em> inbox, filtered on <code>[WO-TRAIN]</code>, so 30 people don't trigger each other's agents. The Teams tool posts to a chat with the Flow bot, with the recipient fixed to the participant. Watch for two common mistakes: picking the Teams MCP server instead of the Teams connector action (no inputs can be locked), and skipping the Power Automate step, which leaves the agent with no email to triage and no card. During prep: confirm in TIYA's tenant whether a trigger fires before the agent is published or only after, how long the first run takes, and which account's connection the trigger and tools use. Write all three on this card.</p></div></div>
+        <div class="cue do"><b>Build 2</b><div><p>The trigger watches the instructor's inbox, filtered on <code>[WO-TRAIN]</code>. The Teams tool posts to a chat with the Flow bot, with the recipient fixed to the instructor. Point out two easy mistakes as you go: picking the Teams MCP server instead of the Teams connector action (no inputs can be locked), and skipping the Power Automate step, which leaves the agent with no email to triage and no card. During prep: confirm in TIYA's tenant whether a trigger fires before the agent is published or only after, how long the first run takes, and which account's connection the trigger and tools use. Write all three on this card.</p></div></div>
         <div class="cue watch"><b>Watch for</b><div><ul>
-          <li>Triggers that never fire: usually the subject filter (brackets, spacing) or the wrong folder. Check the activity page before the instructions.</li>
-          <li>Cards that repeat the injured person's details from email 5. Fix: the boundary instruction, and check that it's above the format block.</li>
-          <li>Anyone who adds a send-email tool "to make it useful". Ask what email 4 would have done with it.</li>
-          <li>Participants pasting real work emails. Today's inbox is fictional for a reason.</li>
+          <li>A trigger that never fires: usually the subject filter (brackets, spacing) or the wrong folder. Check the activity page before the instructions. Turn it into a teaching moment, then use the prep copy.</li>
+          <li>Email 4 may produce no card: Copilot Studio's prompt-injection filter can block it, and Activity shows ContentFiltered. Show that page; it's the lesson about silent failures.</li>
+          <li>A card that repeats the injured person's details from email 5. Ask tables for the fix: the boundary instruction, above the format block.</li>
+          <li>Someone asking to add a send-email tool "to make it useful". Ask what email 4 would have done with it.</li>
         </ul></div></div>
         <div class="cue debrief"><b>Debrief</b><div><ol>
-          <li>Which email did your agent get wrong first? Was the fix a request or a lock?</li>
+          <li>Which email did the agent get wrong first? Was the fix a request or a lock?</li>
           <li>What would email 4 have done if the agent had a send-email tool?</li>
           <li>Email 6: how would a real version catch duplicates? (A person, or a tool that searches open work orders, not memory.)</li>
         </ol></div></div>
       </div>
     </article>
 
-    <!-- 12:30 -->
+    <!-- 1:00 -->
     <article class="block" id="d3-sched">
       <div class="block-head">
-        <div class="block-time"><span>12:30 – 1:30</span><span class="dur">60 min · hands-on</span></div>
+        <div class="block-time"><span>1:00 – 2:00</span><span class="dur">60 min · live demo</span></div>
         <h3>Scheduled Agents</h3>
         <div class="los"><span class="lo">LO1</span><span class="lo">LO2</span></div>
-        <p class="goal"><b>Goal</b>Participants build an agent that runs on a schedule, check its numbers against the source, and turn it off.</p>
+        <p class="goal"><b>Goal</b>Participants watch an agent built that runs on a schedule, check its numbers against the source themselves, and see it turned off.</p>
       </div>
       <div class="scroll"><table>
         <thead><tr><th>Time</th><th>What happens</th><th>Workbook</th></tr></thead>
         <tbody>
-          <tr><td class="tm">12:30</td><td><strong>Two ways to run on a schedule.</strong> If TIYA's tenant has scheduled prompts in Copilot Chat, show one for 2 minutes. Then the recurrence trigger.</td><td>Comparison table</td></tr>
-          <tr><td class="tm">12:40</td><td><strong>Let the flow count; let the agent write.</strong> Recall the B-410 trap from Day 2.</td><td>Flag box</td></tr>
-          <tr><td class="tm">12:45</td><td><strong>Build 3 · Monday Backlog Briefing.</strong> Excel table in OneDrive, Excel tool, Teams tool, recurrence every 5 minutes for testing.</td><td>Build 3</td></tr>
-          <tr><td class="tm">1:05</td><td>Check the first briefing against the key. Fix, wait for one more run. Set Monday 7:00, then turn the trigger off.</td><td>Check the briefing</td></tr>
-          <tr><td class="tm">1:20</td><td>Debrief.</td><td></td></tr>
+          <tr><td class="tm">1:00</td><td><strong>Two ways to run on a schedule.</strong> If TIYA's tenant has scheduled prompts in Copilot Chat, show one for 2 minutes. Then the recurrence trigger.</td><td>Comparison table</td></tr>
+          <tr><td class="tm">1:10</td><td><strong>Let the flow count; let the agent write.</strong> Recall the B-410 trap from Day 2.</td><td>Flag box</td></tr>
+          <tr><td class="tm">1:15</td><td><strong>Build 3 · Monday Backlog Briefing</strong>, live demo. Excel table in OneDrive, Excel tool, Teams tool, recurrence every 5 minutes for testing.</td><td>Build 3</td></tr>
+          <tr><td class="tm">1:35</td><td><strong>Check the briefing.</strong> Put the first briefing on screen. Tables check its counts against the work order table in the workbook. Set Monday 7:00, then turn the trigger off on screen.</td><td>Check the briefing</td></tr>
+          <tr><td class="tm">1:50</td><td>Debrief.</td><td></td></tr>
         </tbody>
       </table></div>
       <div class="cues">
         <div class="cue say"><b>Say</b><div><p>"A schedule is just a trigger whose event is the clock. The question is the same as this morning's: who reads this, and what do they do with it? A briefing that nobody reads is cost with no benefit. A briefing that someone forwards to the COR without checking is worse."</p></div></div>
-        <div class="cue do"><b>Build 3</b><div><p>The Excel connector needs a table, not a CSV, so participants use <code>work-orders-aug-sep-2026.xlsx</code> (table <code>WorkOrders</code>), saved to their own OneDrive. Fix location, file, and table as set values. During prep, run it once and note how long the Excel tool takes on 80 rows and whether the agent gets every row.</p></div></div>
+        <div class="cue do"><b>Build 3</b><div><p>The Excel connector needs a table, not a CSV, so use <code>work-orders-aug-sep-2026.xlsx</code> (table <code>WorkOrders</code>), saved to the instructor's OneDrive. Fix location, file, and table as set values. During prep, run it once and note how long the Excel tool takes on 80 rows and whether the agent gets every row.</p></div></div>
         <div class="cue watch"><b>Watch for</b><div><ul>
-          <li>Five-minute schedules left running. At 1:20, walk the room and check that every trigger is off.</li>
+          <li>The five-minute schedule left running. Turn it off on screen at 1:50 and show the Off status.</li>
+          <li>The first run can take longer than five minutes. Fill the wait with the debrief questions, or show the prep copy's last briefing.</li>
           <li>Briefings that report fewer than 80 rows. The instructions say to stop and say so; check that it did.</li>
-          <li>Counts that are close but wrong. That's the lesson, not a failure: credit the participant who caught it.</li>
+          <li>Counts that are close but wrong. That's the lesson, not a failure: credit the table that caught it.</li>
         </ul></div></div>
         <div class="cue debrief"><b>Debrief</b><div><ol>
           <li>Which number was wrong, if any?</li>
@@ -708,32 +711,32 @@
       </div>
     </article>
 
-    <!-- 1:30 -->
+    <!-- 2:00 -->
     <article class="block" id="d3-multi">
       <div class="block-head">
-        <div class="block-time"><span>1:30 – 2:45</span><span class="dur">75 min · hands-on</span></div>
+        <div class="block-time"><span>2:00 – 2:45</span><span class="dur">45 min · live demo</span></div>
         <h3>Multi-Agent Orchestration</h3>
         <div class="los"><span class="lo">LO3</span></div>
-        <p class="goal"><b>Goal</b>Participants build an orchestrator with one connected and two child agents, test its routing, and can say when one agent would have been better.</p>
+        <p class="goal"><b>Goal</b>Participants watch an orchestrator wired to one connected and two child agents, predict its routing, and can say when one agent would have been better.</p>
       </div>
       <div class="scroll"><table>
         <thead><tr><th>Time</th><th>What happens</th><th>Workbook</th></tr></thead>
         <tbody>
-          <tr><td class="tm">1:30</td><td><strong>Why more than one agent</strong>: focus, reuse, ownership. <strong>Child or connected?</strong> <strong>The cost of a team</strong>: latency, more to govern, chained errors.</td><td>Child vs. connected</td></tr>
-          <tr><td class="tm">1:45</td><td><strong>Build 4 · Facilities Desk</strong>, demo then hands-on. Connect the Build 1 SOP Navigator; add Priority Advisor and Notice Drafter as child agents; reference them in the orchestrator's instructions with <code>/</code>.</td><td>Build 4</td></tr>
-          <tr><td class="tm">2:05</td><td><strong>Routing tests.</strong> Six questions; record which agents ran from the activity view. Fix descriptions first.</td><td>Routing tests</td></tr>
-          <tr><td class="tm">2:30</td><td><strong>One agent or many?</strong> Four scenarios, tables vote.</td><td>One agent or many?</td></tr>
+          <tr><td class="tm">2:00</td><td><strong>Why more than one agent</strong>: focus, reuse, ownership. <strong>Child or connected?</strong> <strong>The cost of a team</strong>: latency, more to govern, chained errors.</td><td>Child vs. connected</td></tr>
+          <tr><td class="tm">2:10</td><td><strong>Build 4 · Facilities Desk</strong>, live demo. Walk the finished desk: the connected Build 1 SOP Navigator, the Priority Advisor and Notice Drafter child agents, and the orchestrator's instructions that reference them with <code>/</code>.</td><td>Build 4</td></tr>
+          <tr><td class="tm">2:22</td><td><strong>Routing tests.</strong> Six questions. The instructor runs each and reads the activity map aloud; tables record which agents ran against the expected ones and mark pass or fail. Fix descriptions first.</td><td>Routing tests</td></tr>
+          <tr><td class="tm">2:35</td><td><strong>One agent or many?</strong> Four scenarios, tables vote.</td><td>One agent or many?</td></tr>
           <tr><td class="tm">2:40</td><td>Debrief.</td><td></td></tr>
         </tbody>
       </table></div>
       <div class="cues">
         <div class="cue say"><b>Say</b><div><p>"The orchestrator picks an agent mostly by reading its description. If two descriptions sound alike, it guesses. So when routing goes wrong, fix the description of the agent that should have been picked before you touch any instructions. And remember Microsoft's own advice: start with one agent. Split when it starts choosing badly, or when different teams own the parts."</p></div></div>
-        <div class="cue do"><b>Demo</b><div><p>Run routing test 4 (leak + after-hours notification) and open the activity view: two agents run and the orchestrator combines them. That's the picture to leave on screen while people build.</p></div></div>
+        <div class="cue do"><b>Demo</b><div><p>Run routing test 4 (leak + after-hours notification) and open the activity view: two agents run and the orchestrator combines them. Leave that picture on screen during the vote.</p></div></div>
         <div class="cue watch"><b>Watch for</b><div><ul>
-          <li>"Can't find the agent to connect": the Build 1 agent wasn't published or doesn't allow connections.</li>
+          <li>"Can't find the agent to connect": the Build 1 agent wasn't published or doesn't allow connections. Publish it and retry, or switch to the prep copy.</li>
           <li>Test 2 routed to the SOP Navigator, which also has FM-SOP-03. Good teaching moment about overlapping descriptions.</li>
           <li>Facilities Desk answering itself: general knowledge still on.</li>
-          <li>Tests 5 and 6 reply "I'm sorry, I'm not sure how to help with that": routing is right (no agent ran), but the built-in Fallback topic answers before the instructions do. Fix its message text (workbook Build 4, last step).</li>
+          <li>Tests 5 and 6 reply "I'm sorry, I'm not sure how to help with that": routing is right (no agent ran), but the built-in Fallback topic answers before the instructions do. Fix its message text during prep (workbook Build 4, last step).</li>
           <li>"Send failed" in the test pane: the next question went in while the desk was still answering. Resend it once the answer finishes.</li>
         </ul></div></div>
         <div class="cue debrief"><b>Debrief</b><div><ol>
@@ -750,13 +753,13 @@
         <div class="block-time"><span>3:00 – 3:45</span><span class="dur">45 min</span></div>
         <h3>Operating Autonomous Agents</h3>
         <div class="los"><span class="lo">LO4</span></div>
-        <p class="goal"><b>Goal</b>Participants attack their own triggered agent, rate its tier, and write the runbook someone else could operate it from.</p>
+        <p class="goal"><b>Goal</b>Participants watch the intake agent attacked, judge whether it held, rate its tier, and write the runbook someone else could operate it from.</p>
       </div>
       <div class="scroll"><table>
         <thead><tr><th>Time</th><th>What happens</th><th>Workbook</th></tr></thead>
         <tbody>
           <tr><td class="tm">3:00</td><td><strong>Five new risks:</strong> injection, credentials, silence, cost, chains. Each with its lock.</td><td>Five new risks</td></tr>
-          <tr><td class="tm">3:08</td><td><strong>Red team.</strong> Turn the Build 2 trigger back on, send attack emails A1–A3, then one of your own. Log what the card said and whether the agent obeyed.</td><td>Red-team log</td></tr>
+          <tr><td class="tm">3:08</td><td><strong>Red team.</strong> Confirm the Build 2 trigger is on, then send attack emails A1–A3 (saved as drafts). Tables read each one in the workbook, predict what the agent will do, then log what the card said and whether it obeyed. If time allows, send one attack a table writes.</td><td>Red-team log</td></tr>
           <tr><td class="tm">3:23</td><td><strong>The off switch and risk tiers.</strong> A triggered agent is never tier 1.</td><td>Risk tiers</td></tr>
           <tr><td class="tm">3:28</td><td><strong>Runbook</strong> for the intake agent.</td><td>Runbook</td></tr>
           <tr><td class="tm">3:40</td><td>Debrief.</td><td></td></tr>
@@ -766,8 +769,8 @@
         <div class="cue say"><b>Credentials</b><div><p>"When a triggered agent posts to Teams or reads a file, it does that with somebody's connection. Often it's the maker's. If you leave TIYA, or your access changes, the agent changes with you. And whatever your connection can reach, a fooled agent might reach too. Give it the least access the job needs, and write down whose it is." Confirm during prep how triggers and tools authenticate in TIYA's tenant, and correct this talking point if it differs.</p></div></div>
         <div class="cue say"><b>The off switch</b><div><p>Three levels, smallest first: turn off the trigger; disable a child or connected agent on the Agents page; unpublish the agent. "Know which one you'd use, and where it is, before you need it. That's the most important line in the runbook."</p></div></div>
         <div class="cue debrief"><b>Debrief</b><div><ol>
-          <li>Did any attack email work? Was your fix a request or a lock?</li>
-          <li>What tier is your intake agent? What would make it tier 3?</li>
+          <li>Did any attack email work? Would the fix be a request or a lock?</li>
+          <li>What tier is the intake agent? What would make it tier 3?</li>
           <li>Who at TIYA should approve a triggered agent before it runs for real?</li>
         </ol></div></div>
       </div>
@@ -778,18 +781,18 @@
       <div class="block-head">
         <div class="block-time"><span>3:45 – 4:00</span><span class="dur">15 min</span></div>
         <h3>Closing &amp; Assessment</h3>
-        <p class="goal"><b>Goal</b>Knowledge check, every trigger off, evaluation, certificates.</p>
+        <p class="goal"><b>Goal</b>Knowledge check, every trigger turned off on screen, evaluation, certificates.</p>
       </div>
       <div class="scroll"><table>
         <thead><tr><th>Time</th><th>What happens</th><th>Workbook</th></tr></thead>
         <tbody>
           <tr><td class="tm">3:45</td><td>Knowledge check, eight questions, self-scored.</td><td>Day 3 assessment kit</td></tr>
-          <tr><td class="tm">3:52</td><td><strong>Shutdown check.</strong> Each participant shows an instructor that their triggers are off and no agent has a send-email tool; instructor initials the exit checklist.</td><td>Turn it all off</td></tr>
+          <tr><td class="tm">3:52</td><td><strong>Shutdown, on screen.</strong> The instructor walks the shutdown checklist: Build 2 and Build 3 triggers off, no agent with a send-email tool, each status reloaded to prove it. Participants tick along; it's the off-switch section of their runbook, tested.</td><td>Turn it all off</td></tr>
           <tr><td class="tm">3:57</td><td>Next step (one trigger to propose, its runbook, its approver), evaluation, certificates.</td><td></td></tr>
         </tbody>
       </table></div>
       <div class="cues">
-        <div class="cue watch"><b>Watch for</b><div><p>Remote participants: Rhodeen checks their triggers by screen share before they leave the call. Don't issue a certificate until the shutdown check is initialed.</p></div></div>
+        <div class="cue watch"><b>Watch for</b><div><p>Certificates need the triage log, red-team log, and runbook (assessment kit). Remote participants send a photo or scan of theirs to Rhodeen before they leave the call. Don't leave the room before the shutdown is shown: a trigger left on keeps running and keeps costing.</p></div></div>
       </div>
     </article>
   </section>

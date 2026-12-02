@@ -123,7 +123,7 @@ KIT: dict[str, KitDay] = {
         ],
     ),
     "day3": KitDay(
-        workbook="A one-page Day 2 review, then four Copilot Studio builds (triggered, scheduled, and multi-agent), the sample inbox, and the red-team and runbook worksheets.",
+        workbook="A one-page Day 2 review, then worksheets for the four live Copilot Studio builds (triggered, scheduled, and multi-agent), the sample inbox, and the red-team and runbook worksheets. The build steps are included for later.",
         sops_page=True,
         files=[
             File(

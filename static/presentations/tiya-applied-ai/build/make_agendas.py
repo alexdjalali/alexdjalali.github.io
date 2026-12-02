@@ -37,7 +37,7 @@ def minutes(t: str) -> int:
 
 
 def strip(day: Day) -> str:
-    """The to-scale day strip: one segment per agenda row, and the hands-on total."""
+    """The to-scale day strip: one segment per agenda row, and the lab-time total."""
     rows = [r for s in day.sessions for r in s.rows]
     segs, lab = [], 0
     for r in rows:
@@ -61,7 +61,7 @@ def strip(day: Day) -> str:
         <span class="key"><i class="k-talk"></i>Instruction</span>
         <span class="key"><i class="k-lab"></i>{day.lab_label}</span>
         <span class="key"><i class="k-brk"></i>Break / lunch</span>
-        <span class="keyboard">Keyboard time <b>{shown} h</b></span>
+        <span class="keyboard">{day.lab_total_label} <b>{shown} h</b></span>
       </div>
     </div>"""
 
