@@ -946,10 +946,11 @@ kbd { font-family: var(--f-mono); font-size: 12px; border: 1px solid var(--rule)
         </tbody>
       </table></div>
       <div class="cues">
-        <div class="cue do"><b>Demo</b><div><p>Use the configure view so screens match. After the first test question, open the activity view and show which knowledge source it used. Make that the habit for the whole day. Before the event, record TIYA's tenant labels for: the general-knowledge and web-search settings, the setting that lets other agents connect, and Publish. Copilot Studio's interface changes often.</p></div></div>
+        <div class="cue do"><b>Demo</b><div><p>Use the configure view so screens match. After the first test question, open the activity view and show which knowledge source it used. Make that the habit for the whole day. Labels as of our December 2026 run: <strong>Web Search</strong> is a switch on Overview; general knowledge is <strong>Allow ungrounded responses</strong> in Settings; <strong>Let other agents connect to and use this one</strong> is in Settings and on by default. Copilot Studio's interface changes often, so recheck these in TIYA's tenant before the event.</p></div></div>
         <div class="cue say"><b>Settings as locks</b><div><p>"On Day 2, 'don't answer from general knowledge' was a request in the instructions. Here you can turn general knowledge off. That's a lock. Whenever a setting can enforce something, use the setting and keep the instruction as backup."</p></div></div>
         <div class="cue watch"><b>Watch for</b><div><ul>
-          <li>Knowledge still indexing: answers say "I can't find that" for a few minutes after adding the library. Wait before changing instructions.</li>
+          <li>Knowledge still indexing: uploaded files took about five minutes to go from <em>In progress</em> to <em>Ready</em> in our run, and answers say "I can't find that" until then. Wait before changing instructions.</li>
+          <li>No sandbox SOP site in the tenant: participants upload the four files from <code>materials/sandbox-sops/</code> instead (workbook step 5).</li>
           <li>Participants who skip Publish. Build 4 can't connect to an unpublished agent; check before the break.</li>
         </ul></div></div>
         <div class="cue debrief"><b>Debrief</b><div><ol>
@@ -980,7 +981,7 @@ kbd { font-family: var(--f-mono); font-size: 12px; border: 1px solid var(--rule)
       </table></div>
       <div class="cues">
         <div class="cue say"><b>Say</b><div><p>"When a trigger fires, the agent reads the email. That means whoever wrote the email wrote part of the agent's prompt. Most senders are colleagues, but the agent can't tell a colleague from someone who wants to trick it. So we treat every email as data to classify, never as instructions, and we make sure that even a fooled agent can't do anything harmful. Look at the tools: it can post one card to you. That's all."</p></div></div>
-        <div class="cue do"><b>Build 2</b><div><p>Each participant's trigger watches <em>their own</em> inbox, filtered on <code>[WO-TRAIN]</code>, so 30 people don't trigger each other's agents. The Teams tool posts to a chat with the Flow bot, with the recipient fixed to the participant. During prep: confirm in TIYA's tenant whether a trigger fires before the agent is published or only after, how long the first run takes, and which account's connection the trigger and tools use. Write all three on this card.</p></div></div>
+        <div class="cue do"><b>Build 2</b><div><p>Each participant's trigger watches <em>their own</em> inbox, filtered on <code>[WO-TRAIN]</code>, so 30 people don't trigger each other's agents. The Teams tool posts to a chat with the Flow bot, with the recipient fixed to the participant. Watch for two common mistakes: picking the Teams MCP server instead of the Teams connector action (no inputs can be locked), and skipping the Power Automate step, which leaves the agent with no email to triage and no card. During prep: confirm in TIYA's tenant whether a trigger fires before the agent is published or only after, how long the first run takes, and which account's connection the trigger and tools use. Write all three on this card.</p></div></div>
         <div class="cue watch"><b>Watch for</b><div><ul>
           <li>Triggers that never fire: usually the subject filter (brackets, spacing) or the wrong folder. Check the activity page before the instructions.</li>
           <li>Cards that repeat the injured person's details from email 5. Fix: the boundary instruction, and check that it's above the format block.</li>
@@ -1054,6 +1055,8 @@ kbd { font-family: var(--f-mono); font-size: 12px; border: 1px solid var(--rule)
           <li>"Can't find the agent to connect": the Build 1 agent wasn't published or doesn't allow connections.</li>
           <li>Test 2 routed to the SOP Navigator, which also has FM-SOP-03. Good teaching moment about overlapping descriptions.</li>
           <li>Facilities Desk answering itself: general knowledge still on.</li>
+          <li>Tests 5 and 6 reply "I'm sorry, I'm not sure how to help with that": routing is right (no agent ran), but the built-in Fallback topic answers before the instructions do. Fix its message text (workbook Build 4, last step).</li>
+          <li>"Send failed" in the test pane: the next question went in while the desk was still answering. Resend it once the answer finishes.</li>
         </ul></div></div>
         <div class="cue debrief"><b>Debrief</b><div><ol>
           <li>Which test routed wrong, and what fixed it?</li>
