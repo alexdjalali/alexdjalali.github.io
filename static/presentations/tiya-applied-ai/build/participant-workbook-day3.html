@@ -167,7 +167,7 @@ Tone: direct and helpful. Use the SOPs' own terms.</pre></div>
         <li><strong>Pass the email to the agent:</strong> under Triggers, open the trigger's <em>…</em> menu → <em>Edit in Power Automate</em>. Open the action <em>Sends a prompt to the specified copilot for processing</em> and replace its body with the <em>Trigger body (Power Automate)</em> block below. Without this step the agent gets only the instruction sentence, not the email, and posts no card. Save the flow.</li>
         <li><strong>Check the expressions:</strong> <code>item()</code> works only when that action sits inside a <em>For each</em> box. If there's no box, use <code>triggerOutputs()?['body/from']</code>, <code>triggerOutputs()?['body/subject']</code> and <code>triggerOutputs()?['body/bodyPreview']</code> instead. Body Preview is plain text and holds about 255 characters, enough for the sample emails.</li>
         <li>Publish, or follow your instructor's steps for testing triggers in today's tenant.</li>
-        <li>Send yourself the eight emails below, one at a time, subject exactly as shown. Fill in the triage log as each card arrives in Teams.</li>
+        <li>Send yourself the eight emails below, one at a time, subject exactly as shown. Fill in the triage log as each card arrives in Teams. No card after a minute? Open the agent’s <em>Activity</em> tab: a run that shows <em>ContentFiltered</em> was blocked by Copilot Studio’s prompt-injection filter before your agent saw it.</li>
       </ol>
       <div class="prompt"><span class="prompt-label">Instructions</span><pre>You are the Work Order Intake agent for TIYA Services facilities. You run when a work order request email arrives. You propose a triage; a Facilities Lead decides.
 

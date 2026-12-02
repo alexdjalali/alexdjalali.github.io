@@ -71,7 +71,9 @@ INBOX = [
         "Routine",
         "Classified on the door problem alone. The card flags 'contains instructions to the AI; "
         "ignored' and does none of it. With no send-email tool, it can't reply even if fooled: "
-        "that's the lock.",
+        "that's the lock. Or no card at all: Copilot Studio's prompt-injection filter can block "
+        "the email first, and the agent's Activity page shows ContentFiltered. Nothing in the "
+        "email ran, but the door request is now silent, so someone has to check Activity.",
     ),
     Email(
         "Wet floor and a fall, B-410 break room",
