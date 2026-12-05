@@ -1,15 +1,16 @@
 #!/bin/sh
-# Rebuild the whole course kit: decks, PowerPoint, Day 3 files, agendas, pages, PDFs, index, zips.
+# Rebuild the whole course kit: decks, PowerPoint, Day 3 and Day 4 files, agendas, pages, PDFs, index, zips.
 set -eu
 cd "$(dirname "$0")"
 KIT=..
 CHROME="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
-DAYS="day1 day2 day3"
+DAYS="day1 day2 day3 day4"
 
 python3 make_decks.py
 uv run --quiet --with python-pptx python make_pptx.py
 uv run --quiet --with markdown python make_sops.py
 uv run --quiet --with openpyxl python make_day3.py
+uv run --quiet --with openpyxl python make_day4.py
 python3 make_agendas.py
 python3 make_pages.py
 python3 build.py > /dev/null
@@ -32,6 +33,7 @@ pdf facilitator-guide.html facilitator-guide.pdf
 pdf day2-outline.html day2-outline.pdf
 pdf day3-outline.html day3-outline.pdf
 pdf day3-demo-script.html day3-demo-script.pdf
+pdf day4-outline.html day4-outline.pdf
 pdf day2-prompt-agent-tips.html day2-prompt-agent-tips.pdf
 # Approval packet: the two outlines back to back, each still its own document.
 uv run --quiet --with pypdf python -c "

@@ -1,7 +1,8 @@
 """Generate the course-kit index, one participant page per day, and the participant day chooser.
 
-Each day's page lists only that day's slides, workbook, agenda, and files; the index groups the
-instructor kit by day. Only the facilitator guide spans every day. Output goes to build/*.html
+Each day's page lists only that day's slides, workbook, agenda, and files. The index opens with the
+program at a glance (one row per day), then what every day shares (the facilitator guide and the
+sandbox SOP library, listed once), then one compact section per day with only that day's own files. Output goes to build/*.html
 fragments, which build.py assembles. Edit KIT here, not the fragments.
 """
 
@@ -181,6 +182,49 @@ KIT: dict[str, KitDay] = {
                 "For the instructors: pre-flight checks, then what to click, say and expect for each build's live demo, with a backup for each and the end-of-day shutdown.",
                 "day3-demo-script.html",
                 "downloads/day3-demo-script.pdf",
+            ),
+        ],
+        handouts=[],
+    ),
+    "day4": KitDay(
+        workbook="The minimum spec, the agent card, step-by-step guides for each of the four checkpoints, test, routing, and end-to-end logs, the red-team log and runbook, the shutdown checklist, the reference build step by step, and the sandbox starter prompts with four example agent cards.",
+        sops_page=False,
+        files=[
+            File(
+                "FM-SOP-03 Work Order Priority Definitions",
+                "Word",
+                "",
+                "Reference build · Priority Advisor",
+                SOP03,
+            ),
+            File(
+                "FM-SOP-07 Emergency Work Order Response",
+                "Word",
+                "",
+                "Reference build · Procedure Checker",
+                SOP07,
+            ),
+            File(
+                "Sample inbox",
+                "Word",
+                "Day 3's 8 request emails + 3 red-team emails",
+                "Reference build",
+                "materials/day3/work-order-inbox.docx",
+            ),
+            File(
+                "Intake log",
+                "Excel table IntakeLog",
+                "Empty · save to OneDrive",
+                "Reference build · Excel tool",
+                "materials/day4/intake-log.xlsx",
+            ),
+        ],
+        extra_docs=[
+            (
+                "Day 4 outline",
+                "For the program owner's approval: audience, outcomes, the 8:00–4:00 plan, the minimum spec and checkpoints, environment requirements (a Copilot Studio license per participant), and open decisions.",
+                "day4-outline.html",
+                "downloads/day4-outline.pdf",
             ),
         ],
         handouts=[],
@@ -371,59 +415,134 @@ def participants_chooser() -> str:
 """
 
 
+SHARED_SOPS = [
+    ("FM-SOP-03 Work Order Priority Definitions", SOP03),
+    ("FM-SOP-07 Emergency Work Order Response", SOP07),
+    ("FM-SOP-15 Preventive Maintenance Scheduling", SOP15),
+    ("ADM-SOP-02 Overtime and Timekeeping", ADM02),
+]
+"""The sandbox SOP library several days use; the index lists it once instead of under each day."""
+
+SOP_PATHS = {path for _, path in SHARED_SOPS}
+
+
+def sop_days() -> str:
+    """The days that use the SOP library, as "Days 2–4"."""
+    used = [DAYS[k].label.split()[-1] for k in KIT if SOP_PATHS & {f.path for f in KIT[k].files}]
+    return f"Days {used[0]}–{used[-1]}" if len(used) > 1 else f"Day {used[0]}"
+
+
+def day_files_table(key: str) -> str:
+    """A day's own exercise files for the index: the shared SOPs are listed once, in the library."""
+    own = [f for f in KIT[key].files if f.path not in SOP_PATHS]
+    sops = [f.name.split()[0] for f in KIT[key].files if f.path in SOP_PATHS]
+    uses = (
+        f'    <p class="uses">Also uses the SOP library: {", ".join(sops)}.</p>\n'
+        if sops
+        else ""
+    )
+    if not own:
+        return uses
+    rows = []
+    for f in own:
+        note = f" {f.note}" if f.note else ""
+        ext = f.path.rsplit(".", 1)[1]
+        rows.append(
+            f'        <tr><td><strong>{f.name}</strong><br><span class="fmt">{f.fmt}</span>{note}</td>'
+            f"<td>{f.used_in}</td><td>{btn(f.path, '.' + ext, download=True, sz=size(f.path))}</td></tr>"
+        )
+    body = "\n".join(rows)
+    return f"""    <h3 class="sec">Exercise files</h3>
+    <div class="scroll"><table>
+      <thead><tr><th>File</th><th>Used in</th><th>Download</th></tr></thead>
+      <tbody>
+{body}
+      </tbody>
+    </table></div>
+{uses}"""
+
+
 def index_day(key: str) -> str:
-    """One day's section of the instructor index."""
+    """One day's section of the instructor index: one row of actions, the documents, the day's own files."""
     d, k = DAYS[key], KIT[key]
     extras = "\n".join(
         [doc(t, b, p, f, "all") for t, b, p, f in k.handouts]
         + [doc(t, b, p, f, "inst") for t, b, p, f in k.extra_docs]
     )
+    kit_zip = f"downloads/tiya-ai-kit-{key}.zip"
     return f"""  <section class="part day" id="{key}" aria-labelledby="{key}-h">
-    <div class="part-head"><p class="kicker">{d.label} · {d.date} · {d.hours}</p><h2 id="{key}-h">{d.title}</h2>
-      <p class="lede">Built on {d.tool}. Prerequisite: {d.prerequisite}</p></div>
-    <div class="everything">
-      <p><strong>Share with {d.label} participants.</strong> Their page has only {d.label}'s slides, workbook, agenda, and files.</p>
-      {btn(f"participants-{key}.html", f"{d.label} participant page", primary=True)}
-    </div>
-    <div class="decks">
-{deck_card(key, presenter=True)}
+    <div class="part-head"><p class="kicker">{d.label} · {d.date} · {d.hours} · {d.tool}</p><h2 id="{key}-h">{d.title}</h2>
+      <p class="lede">{len(SLIDES[key])} slides. Prerequisite: {d.prerequisite}</p></div>
+    <div class="btns">
+      {btn(f"{key}-slides.html", "Present slides", primary=True)}
+      {btn(f"downloads/{key}-slides.pptx", "PowerPoint", download=True, sz=size(f"downloads/{key}-slides.pptx"))}
+      {btn(f"downloads/{key}-slides.pdf", "Slides PDF", download=True, sz=size(f"downloads/{key}-slides.pdf"))}
+      {btn(f"participants-{key}.html", "Participant page")}
+      {btn(kit_zip, f"{d.label} kit", download=True, sz="ZIP · " + size(kit_zip))}
     </div>
     <div class="docs">
 {doc(f"{d.label} agenda", "The schedule drawn to scale, learning outcomes, and logistics.", f"agenda-{key}.html", f"downloads/agenda-{key}.pdf", "all")}
 {doc(f"{d.label} workbook", k.workbook + f" Print one per {d.label} participant.", f"participant-workbook-{key}.html", f"downloads/participant-workbook-{key}.pdf", "part")}
-{doc(f"{d.label} assessment kit", "Certificate criteria, knowledge check, exit task or checklist, answer keys, and the evaluation form. Contains answers: don't share with participants.", f"assessment-kit-{key}.html", f"downloads/assessment-kit-{key}.pdf", "inst")}
+{doc(f"{d.label} assessment kit", "Certificate criteria, knowledge check, exit checklist, answer keys, and the evaluation form. Contains answers: don't share with participants.", f"assessment-kit-{key}.html", f"downloads/assessment-kit-{key}.pdf", "inst")}
 {extras}
     </div>
-    <h3 class="sec">Exercise files</h3>
-{files_table(key)}
-{sops_box(key)}    <div class="everything">
-      <p><strong>Everything for {d.label} in one zip.</strong> The slides, PDFs, files, and pages for this day, plus the facilitator guide.</p>
-      {btn(f"downloads/tiya-ai-kit-{key}.zip", f"Download the {d.label} kit", primary=True, download=True, sz="ZIP · " + size(f"downloads/tiya-ai-kit-{key}.zip"))}
-    </div>
-  </section>
+{day_files_table(key)}  </section>
 """
 
 
-def index() -> str:
-    """The instructor course-kit index, grouped by day."""
-    meta = "\n".join(
-        f"      <span><b>{d.label}</b>{d.short_date}</span>" for d in DAYS.values()
-    )
-    toc = "\n".join(
-        f'      <li><a href="#{k}"><span class="t">{d.label}</span><span>{d.title}</span></a></li>'
+def program_table() -> str:
+    """The program at a glance: one row per day, which replaces the masthead dates and the contents list."""
+    rows = "\n".join(
+        f'        <tr><td><a href="#{k}"><strong>{d.label}</strong></a></td><td><a href="#{k}">{d.title}</a></td>'
+        f"<td>{d.short_date}<br><small>{d.hours}</small></td><td>{d.tool}</td>"
+        f'<td><div class="btns">{btn(f"{k}-slides.html", "Present")}{btn(f"participants-{k}.html", "Participants")}</div></td></tr>'
         for k, d in DAYS.items()
     )
+    return f"""    <div class="scroll"><table class="program">
+      <thead><tr><th>Day</th><th>Course</th><th>When</th><th>Tool</th><th>Open</th></tr></thead>
+      <tbody>
+{rows}
+      </tbody>
+    </table></div>"""
+
+
+def sop_library() -> str:
+    """The shared SOP library, listed once."""
+    rows = "\n".join(
+        f'        <tr><td><strong>{name}</strong><br><span class="fmt">Word · SharePoint</span></td>'
+        f"<td>{btn(path, '.docx', download=True, sz=size(path))}</td></tr>"
+        for name, path in SHARED_SOPS
+    )
+    return f"""    <h3 class="sec">Sandbox SOP library · {sop_days()}</h3>
+    <p class="uses">Fictional procedures used across the course: in the Day 1 role lab, and as knowledge for the Day 2–4 agents. Upload them to the training SharePoint site, or read them on <a href="day3-sops.html">one page</a>.</p>
+    <div class="scroll"><table>
+      <thead><tr><th>SOP</th><th>Download</th></tr></thead>
+      <tbody>
+{rows}
+      </tbody>
+    </table></div>"""
+
+
+def index() -> str:
+    """The instructor course-kit index: the program at a glance, what every day shares, then each day."""
+    n = len(DAYS)
+    words = {3: "Three", 4: "Four", 5: "Five"}.get(n, str(n))
     days = "\n".join(index_day(k) for k in DAYS)
     return f"""<title>TIYA AI Course Kit</title>
-{HEADER}<header class="mast kit-mast">
+{HEADER}<style>
+.program td {{ vertical-align: middle; }}
+.program a {{ text-decoration: none; }}
+.program a:hover {{ text-decoration: underline; }}
+.uses {{ font-size: 15px; color: var(--ink-soft); margin-top: 10px; }}
+</style>
+<header class="mast kit-mast">
   <div class="wrap">
     <div class="mast-top">{{{{LOGO}}}}<span class="mast-tag">Course kit · TIYA Services · Ft. Benning</span></div>
     <div style="display:grid;gap:12px">
       <h1>Applied AI at TIYA Services</h1>
-      <p class="mast-sub">Three days of hands-on AI training: generative AI with Microsoft 365 Copilot, building agents with the Copilot agent builder, then triggered, scheduled, and multi-agent work in Copilot Studio. Each day stands alone, with its own slides, workbook, agenda, assessment kit, and files. The facilitator guide covers all three.</p>
+      <p class="mast-sub">{words} days of hands-on AI training, from prompting in Microsoft 365 Copilot to building triggered agent teams in Copilot Studio. Each day stands alone, with its own slides, workbook, agenda, assessment kit, files, and participant page.</p>
     </div>
     <div class="mast-meta">
-{meta}
       <span><b>Instructors</b>Alex Djalali, Alex Rhodeen</span>
     </div>
   </div>
@@ -431,32 +550,29 @@ def index() -> str:
 </header>
 
 <main class="wrap kit" style="padding-block:40px 72px;display:grid;gap:56px">
-  <nav class="toc" aria-label="Days">
-    <h4 class="sub">Contents</h4>
-    <ol>
-      <li><a href="#guide"><span class="t">All days</span><span>Facilitator guide</span></a></li>
-{toc}
-      <li><a href="#use"><span class="t">Notes</span><span>Using this kit</span></a></li>
-    </ol>
-  </nav>
+  <section class="part" id="program" aria-labelledby="program-h">
+    <div class="part-head"><p class="kicker">At a glance</p><h2 id="program-h">The program</h2>
+      <p class="lede">Send each cohort only its own day's participant page.</p></div>
+{program_table()}
+  </section>
 
-  <section class="part" id="guide" aria-labelledby="guide-h">
-    <div class="part-head"><p class="kicker">Instructors · all three days</p><h2 id="guide-h">Facilitator guide</h2></div>
+  <section class="part" id="shared" aria-labelledby="shared-h">
+    <div class="part-head"><p class="kicker">Every day</p><h2 id="shared-h">Facilitator guide and shared files</h2></div>
     <div class="docs">
-{doc("Facilitator guide", "Course design, the readiness checklist, open decisions, and minute-by-minute plans, talking points, demos, and debriefs for every day.", "facilitator-guide.html", "downloads/facilitator-guide.pdf", "inst")}
+{doc("Facilitator guide", f"Course design, the readiness checklist, open decisions, and minute-by-minute plans, talking points, demos, and debriefs for all {n} days. Every day's kit zip includes it.", "facilitator-guide.html", "downloads/facilitator-guide.pdf", "inst")}
     </div>
-    <div class="keys"><span><kbd>→</kbd> <kbd>Space</kbd> next</span><span><kbd>←</kbd> back</span><span><kbd>N</kbd> speaker notes</span><span><kbd>Home</kbd> <kbd>End</kbd> first and last</span><span>Click the right or left half of a slide to move.</span></div>
+{sop_library()}
   </section>
 
 {days}
   <section class="part" id="use" aria-labelledby="use-h">
     <div class="part-head"><p class="kicker">Notes</p><h2 id="use-h">Using this kit</h2></div>
     <div class="prose"><ul>
+      <li><strong>Presenting.</strong> <kbd>→</kbd> or <kbd>Space</kbd> next, <kbd>←</kbd> back, <kbd>N</kbd> speaker notes, <kbd>Home</kbd> and <kbd>End</kbd> first and last; or click the right or left half of a slide. The PowerPoint files are the safest choice for the room; the browser decks also work offline, with a fallback font.</li>
       <li><strong>Fonts.</strong> The slides use Roboto Slab and Roboto, Georgia Tech's web typefaces. Install both from Google Fonts on the presenting laptop, or PowerPoint will substitute a similar font.</li>
-      <li><strong>Before delivery.</strong> Replace the placeholder data rules with TIYA's written AI policy in each workbook, the guide, and the slides. Fill in "[TIYA contact]" on each deck's closing slide, and the Day 3 date wherever it reads "[Date TBD]".</li>
-      <li><strong>Sharing.</strong> Send each cohort only its own day's participant page. The old combined participant link now asks people to choose their day.</li>
+      <li><strong>Before delivery.</strong> Replace the placeholder data rules with TIYA's written AI policy in each workbook, the guide, and the slides. Fill in "[TIYA contact]" on each deck's closing slide, and the Day 3 and Day 4 dates wherever they read "[Date TBD]".</li>
       <li><strong>Printing.</strong> Print each day's workbook from its PDF, double-sided. Print assessment kits for instructors only.</li>
-      <li><strong>Offline.</strong> The browser decks work from a laptop without internet, with a fallback font. The PowerPoint files are the safest choice for the room.</li>
+      <li><strong>Old links.</strong> The combined participant link and the old agenda link now ask people to choose their day.</li>
     </ul></div>
   </section>
 </main>

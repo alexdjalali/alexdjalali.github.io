@@ -345,7 +345,9 @@ DAYS: dict[str, Day] = {
                         "4:00",
                         "talk",
                         "Closing &amp; Assessment",
-                        ["Knowledge check, the instructor's trigger shutdown, and next steps"],
+                        [
+                            "Knowledge check, the instructor's trigger shutdown, and next steps"
+                        ],
                     ),
                 ],
             ),
@@ -358,5 +360,127 @@ DAYS: dict[str, Day] = {
         ],
         prerequisite="Day 2, Agentic AI with Microsoft Copilot. No Copilot Studio license needed: the instructor demos every build.",
         lab_total_label="Demo + exercise time",
+    ),
+    "day4": Day(
+        label="Day 4",
+        date="[Date TBD]",
+        short_date="[Date TBD]",
+        hours="8:00 AM – 4:00 PM",
+        title="Build Your Own Agent Team in Copilot Studio",
+        tool="Microsoft Copilot Studio",
+        desc=(
+            "A capstone build day. Each participant designs and builds, from scratch, a triggered "
+            "multi-agent solution for a workflow from their own job: an orchestrator and specialist "
+            "agents in Microsoft Copilot Studio that start on an email or a schedule and act across "
+            "several Microsoft 365 systems, with a person approving every consequential action. The "
+            "build runs in four checkpoints, each ending with something that works, on sandbox data "
+            "the participant makes, never real records. A partner red-teams it, and every trigger is "
+            "turned off before the day ends. Every participant needs a Copilot Studio license."
+        ),
+        lab_label="Hands-on build",
+        sessions=[
+            Session(
+                "Morning · Design &amp; Specialists",
+                "8:00 AM – 12:00 PM",
+                [
+                    Row(
+                        "8:00",
+                        "8:30",
+                        "talk",
+                        "Welcome, Day 3 in Review &amp; the Build Brief",
+                        [
+                            "How today works: you build, the instructors coach, four checkpoints",
+                            "The minimum spec: a trigger, an orchestrator, two specialists, three integrations, a human approval, an off switch",
+                            "The reference pattern: Day 3's Work Order Intake and Facilities Desk, combined",
+                        ],
+                    ),
+                    Row(
+                        "8:30",
+                        "9:30",
+                        "lab",
+                        "Checkpoint 1: Design Your Agent Team",
+                        [
+                            "Pick a workflow from your own job and fill in the agent card: trigger, orchestrator, specialists, integrations, human check",
+                            "Make a sandbox: fictional documents and a small Excel table, with Mask → Ask → Check",
+                            "Write your tests before you build; instructor sign-off on scope",
+                        ],
+                        "Activity: Agent card + sign-off",
+                    ),
+                    Row("9:30", "9:45", "brk", "Morning break"),
+                    Row(
+                        "9:45",
+                        "12:00",
+                        "lab",
+                        "Checkpoint 2: Build the Specialists",
+                        [
+                            "Build each specialist agent with its own knowledge, instructions, and one tool",
+                            "Descriptions drive routing: write them for the orchestrator, not for people",
+                            "Test each specialist alone against your tests",
+                        ],
+                        "Hands-on build",
+                    ),
+                    Row("12:00", "1:00", "brk", "Lunch"),
+                ],
+            ),
+            Session(
+                "Afternoon · Orchestration, Triggers &amp; Operations",
+                "1:00 PM – 4:00 PM",
+                [
+                    Row(
+                        "1:00",
+                        "1:45",
+                        "lab",
+                        "Checkpoint 3: The Orchestrator",
+                        [
+                            "Add the specialists as child or connected agents",
+                            "Run your routing tests; fix descriptions, not prompts",
+                        ],
+                        "Hands-on build",
+                    ),
+                    Row(
+                        "1:45",
+                        "2:45",
+                        "lab",
+                        "Checkpoint 4: Trigger, Integrations &amp; Approval",
+                        [
+                            "Add the event or schedule trigger; the payload is data, not instructions",
+                            "Act in at least three systems (for example Outlook, Teams, SharePoint, Excel, Planner)",
+                            "Put an approval in front of every consequential action; fire the trigger end to end",
+                        ],
+                        "Hands-on build",
+                    ),
+                    Row("2:45", "3:00", "brk", "Afternoon break"),
+                    Row(
+                        "3:00",
+                        "3:30",
+                        "lab",
+                        "Red-Team Swap &amp; Runbook",
+                        [
+                            "Your partner sends three attacks to your trigger; log and fix",
+                            "Runbook: risk tier, owner, monitoring, cost, and the off switch",
+                        ],
+                        "Activity: Red-team &amp; runbook",
+                    ),
+                    Row(
+                        "3:30",
+                        "4:00",
+                        "talk",
+                        "Showcase, Shutdown &amp; Assessment",
+                        [
+                            "Table showcase: each agent fires end to end; three picked to show the room",
+                            "Every trigger turned off, checked by a partner",
+                            "Knowledge check, evaluation, and the path from sandbox to pilot",
+                        ],
+                    ),
+                ],
+            ),
+        ],
+        outcomes=[
+            "Design a triggered multi-agent solution for a workflow from their own job, with a trigger, an orchestrator, specialist agents, integrations, and a human check, scoped to what can be built and tested in a day.",
+            "Build and test it in Microsoft Copilot Studio: specialist agents with knowledge and tools, an orchestrator that routes by description, and an event or schedule trigger that acts in at least three connected systems.",
+            "Put a human approval in front of every consequential action, and keep untrusted input out of the agent's instructions.",
+            "Red-team, document, and switch off their own agent: an attack log, a runbook with a risk tier and owner, and a tested off switch.",
+        ],
+        prerequisite="Day 3, Advanced Agents with Copilot Studio. Every participant needs a Copilot Studio license and maker access to a training environment.",
     ),
 }

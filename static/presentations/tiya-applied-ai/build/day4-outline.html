@@ -1,0 +1,171 @@
+<title>TIYA AI Day 4 Outline · Build Your Own Agent Team in Copilot Studio</title>
+<style>
+@media print { #who, #lo, #env, #assess, #mat, #open { break-inside: avoid; } }
+</style>
+<header class="mast">
+  <div class="wrap">
+    <div class="mast-top"><a class="home" href="index.html" aria-label="Course kit">{{LOGO}}</a><span class="mast-tag"><a class="kit-link" href="index.html">← Course kit</a> · Day 4 outline · for the program owner</span></div>
+    <div style="display:grid;gap:12px">
+      <h1>Day 4 Outline: Build Your Own Agent Team in Copilot Studio</h1>
+      <p class="mast-sub">The fourth day of Applied AI at TIYA Services, and the capstone. On Day 3 participants watched the instructor build triggered and multi-agent solutions and judged them on paper. On Day 4 every participant builds one: a team of agents in Copilot Studio, designed from scratch for a workflow in their own job, that starts on an email or a schedule, works across several Microsoft 365 systems, and stops for a person's approval before anything consequential happens.</p>
+    </div>
+    <div class="mast-meta">
+      <span><b>Day 4</b>[Date TBD]</span>
+      <span><b>Hours</b>8:00 AM – 4:00 PM</span>
+      <span><b>Tool</b>Microsoft Copilot Studio</span>
+      <span><b>Instructors</b>Alex Djalali, Alex Rhodeen</span>
+    </div>
+  </div>
+  <div class="gold-rule"></div>
+</header>
+
+<main class="wrap">
+  <nav class="toc" aria-label="Contents">
+    <h4 class="sub">Contents</h4>
+    <ol>
+      <li><a href="#who"><span class="t">1</span><span>Audience and prerequisites</span></a></li>
+      <li><a href="#lo"><span class="t">2</span><span>Learning outcomes</span></a></li>
+      <li><a href="#plan"><span class="t">3</span><span>The day, 8:00 to 4:00</span></a></li>
+      <li><a href="#spec"><span class="t">4</span><span>The build: minimum spec and checkpoints</span></a></li>
+      <li><a href="#env"><span class="t">5</span><span>Environment requirements</span></a></li>
+      <li><a href="#assess"><span class="t">6</span><span>Assessment and certificate</span></a></li>
+      <li><a href="#mat"><span class="t">7</span><span>Materials</span></a></li>
+      <li><a href="#open"><span class="t">8</span><span>Decisions for the program owner</span></a></li>
+    </ol>
+  </nav>
+
+  <section class="part" id="who">
+    <div class="part-head"><p class="kicker">1</p><h2>Audience and prerequisites</h2></div>
+    <div class="prose"><ul>
+      <li><strong>Who:</strong> TIYA staff who completed Day 3 and will own an agent for their team: facilities leads, the work order desk, contracting, business management, and supervisors. Each person should arrive with one workflow from their own job in mind: something that starts on an email, a form, or a calendar, involves two or more kinds of work, and touches more than one system.</li>
+      <li><strong>Prerequisite:</strong> Day 3, Advanced Agents with Copilot Studio. Day 4 assumes participants know the trigger, condition, payload, action, and human check pattern, the difference between child and connected agents, and the five risks of autonomous agents. It opens with a short Day 3 review.</li>
+      <li><strong>First time at the keyboard:</strong> Day 3 was instructor demos, so for most participants Day 4 is their first time building in Copilot Studio. The Day 3 workbook's build steps, written "for later", become the guided steps today, and a reference build is available for anyone who falls behind (section 4).</li>
+      <li><strong>Accounts:</strong> every participant needs a Copilot Studio license and maker access to a training environment (section 5). Without them, Day 4 can't run as a build day.</li>
+    </ul></div>
+  </section>
+
+  <section class="part" id="lo">
+    <div class="part-head"><p class="kicker">2</p><h2>Learning outcomes</h2><p class="lede">On completing Day 4, participants will be able to:</p></div>
+    <div class="scroll"><table>
+      <thead><tr><th></th><th>Outcome</th><th>Practiced in</th></tr></thead>
+      <tbody>
+        <tr><td><span class="lo">LO1</span></td><td>Design a triggered multi-agent solution for a workflow from their own job, with a trigger, an orchestrator, specialist agents, integrations, and a human check, scoped to what can be built and tested in a day.</td><td>Checkpoint 1 · Agent card</td></tr>
+        <tr><td><span class="lo">LO2</span></td><td>Build and test it in Microsoft Copilot Studio: specialist agents with knowledge and tools, an orchestrator that routes by description, and an event or schedule trigger that acts in at least three connected systems.</td><td>Checkpoints 2–4</td></tr>
+        <tr><td><span class="lo">LO3</span></td><td>Put a human approval in front of every consequential action, and keep untrusted input out of the agent's instructions.</td><td>Checkpoint 4 · Red-team swap</td></tr>
+        <tr><td><span class="lo">LO4</span></td><td>Red-team, document, and switch off their own agent: an attack log, a runbook with a risk tier and owner, and a tested off switch.</td><td>Red-team swap · Runbook · Shutdown</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section class="part" id="plan">
+    <div class="part-head"><p class="kicker">3</p><h2>The day, 8:00 to 4:00</h2><p class="lede">One build, in four checkpoints. Each checkpoint ends with something that works and an instructor or partner check, so nobody reaches the afternoon with a design that can't be finished.</p></div>
+    <div class="scroll"><table>
+      <thead><tr><th>Time</th><th>Block</th><th>Topics</th><th>Activity</th><th>LO</th></tr></thead>
+      <tbody>
+        <tr><td class="tm">8:00 – 8:30</td><td><strong>Welcome, Day 3 in Review &amp; the Build Brief</strong><br>30 min</td><td>How the day runs: you build, the instructors coach · the minimum spec · the reference pattern: Day 3's Work Order Intake and Facilities Desk combined into one triggered agent team</td><td>The instructor fires the reference build end to end</td><td></td></tr>
+        <tr><td class="tm">8:30 – 9:30</td><td><strong>Checkpoint 1: Design Your Agent Team</strong><br>60 min · hands-on</td><td>Choosing a workflow worth automating · the agent card · making a sandbox with Mask → Ask → Check (fictional documents and a small Excel table, no real records) · tests before the build</td><td>Agent card, sandbox, and six tests · instructor signs off on scope before anyone builds</td><td>LO1</td></tr>
+        <tr class="brk"><td class="tm">9:30 – 9:45</td><td colspan="4">Morning break</td></tr>
+        <tr><td class="tm">9:45 – 12:00</td><td><strong>Checkpoint 2: Build the Specialists</strong><br>135 min · hands-on</td><td>A specialist per kind of work, each with its own knowledge, instructions, and one tool · descriptions written for the orchestrator · general-knowledge and web settings as locks</td><td>Each specialist passes its own tests in the test pane</td><td>LO2</td></tr>
+        <tr class="brk"><td class="tm">12:00 – 1:00</td><td colspan="4">Lunch</td></tr>
+        <tr><td class="tm">1:00 – 1:45</td><td><strong>Checkpoint 3: The Orchestrator</strong><br>45 min · hands-on</td><td>Child or connected agents · routing by description · when to merge two specialists back into one</td><td>Routing tests: predict the agent, run, fix descriptions until every test routes correctly</td><td>LO2</td></tr>
+        <tr><td class="tm">1:45 – 2:45</td><td><strong>Checkpoint 4: Trigger, Integrations &amp; Approval</strong><br>60 min · hands-on</td><td>Event or schedule trigger · the payload is data, not instructions · actions in at least three systems · fixed tool inputs · an approval step in front of every consequential action</td><td>Fire the trigger with a sample event and follow it through every system in the activity view</td><td>LO2 · LO3</td></tr>
+        <tr class="brk"><td class="tm">2:45 – 3:00</td><td colspan="4">Afternoon break</td></tr>
+        <tr><td class="tm">3:00 – 3:30</td><td><strong>Red-Team Swap &amp; Runbook</strong><br>30 min</td><td>Injection, credentials, silent failure, cost, chained errors, applied to your own agent · risk tier, owner, monitoring, and the off switch</td><td>A partner sends three attacks to your trigger; you log and fix · write the runbook</td><td>LO3 · LO4</td></tr>
+        <tr><td class="tm">3:30 – 4:00</td><td><strong>Showcase, Shutdown &amp; Assessment</strong><br>30 min</td><td>What a pilot proposal needs, and who approves it at TIYA</td><td>Table showcase, three agents shown to the room · every trigger turned off and checked by a partner · knowledge check · evaluation · certificates</td><td>LO4</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section class="part" id="spec">
+    <div class="part-head"><p class="kicker">4</p><h2>The build: minimum spec and checkpoints</h2><p class="lede">Every participant builds a different agent, so the day is held together by one minimum spec that every agent must meet and four checkpoints everyone passes in the same order.</p></div>
+    <div class="cards">
+      <div class="card"><span class="tag">Minimum spec</span><h4>What every agent team has</h4><ul>
+        <li><strong>Trigger:</strong> an incoming email with a training tag in the subject, or a recurrence schedule</li>
+        <li><strong>Orchestrator:</strong> one agent that reads the payload and routes the work</li>
+        <li><strong>Specialists:</strong> at least two, each with its own knowledge and tool</li>
+        <li><strong>Integrations:</strong> at least three systems, chosen from Outlook, Teams, SharePoint, Excel Online, Planner, and Forms</li>
+        <li><strong>Human check:</strong> an approval in front of every consequential action; no unreviewed outbound email</li>
+        <li><strong>Off switch:</strong> documented, and tested before 4:00</li>
+      </ul></div>
+      <div class="card"><span class="tag">Checkpoint 1 · 8:30</span><h4>Design</h4><ul>
+        <li><strong>Output:</strong> agent card, sandbox data, six tests</li>
+        <li><strong>Gate:</strong> instructor signs off on scope; designs that won't fit in a day are cut down here</li>
+        <li><strong>Teaches:</strong> scoping, choosing what not to automate</li>
+      </ul></div>
+      <div class="card"><span class="tag">Checkpoint 2 · 9:45</span><h4>Specialists</h4><ul>
+        <li><strong>Output:</strong> two or more specialists, each passing its own tests</li>
+        <li><strong>Gate:</strong> partner runs your tests</li>
+        <li><strong>Teaches:</strong> knowledge, tools, descriptions, settings as locks</li>
+      </ul></div>
+      <div class="card"><span class="tag">Checkpoint 3 · 1:00</span><h4>Orchestrator</h4><ul>
+        <li><strong>Output:</strong> an orchestrator that routes every routing test correctly</li>
+        <li><strong>Gate:</strong> partner predicts each route before it runs</li>
+        <li><strong>Teaches:</strong> child vs. connected agents, routing by description</li>
+      </ul></div>
+      <div class="card"><span class="tag">Checkpoint 4 · 1:45</span><h4>Trigger and integrations</h4><ul>
+        <li><strong>Output:</strong> the trigger fires end to end across three systems, stopping at the approval</li>
+        <li><strong>Gate:</strong> instructor watches one run in the activity view</li>
+        <li><strong>Teaches:</strong> payloads, untrusted input, fixed tool inputs, approvals</li>
+      </ul></div>
+      <div class="card"><span class="tag">Safety net</span><h4>Reference build</h4><ul>
+        <li><strong>What:</strong> a complete Facilities Intake team (Day 3's Builds 2 and 4 combined), with step-by-step instructions</li>
+        <li><strong>When:</strong> anyone behind at a checkpoint switches to it, then adapts it to their own workflow if time allows</li>
+        <li><strong>Why:</strong> every participant leaves with a working agent team</li>
+      </ul></div>
+    </div>
+  </section>
+
+  <section class="part" id="env">
+    <div class="part-head"><p class="kicker">5</p><h2>Environment requirements</h2><p class="lede">Day 4 needs much more of TIYA's tenant than Day 3 did, because every participant builds. Confirm each item with TIYA IT, in writing, at least 21 days before, and test the whole setup with one participant account at least 7 days before.</p></div>
+    <ul class="checks">
+      <li>A Copilot Studio license for every participant and both instructors.</li>
+      <li>Maker access for every participant to a training environment: one environment per participant, or one shared environment with naming rules (TIYA IT's choice). The instructors need access to every participant's agents to coach and to check the shutdown.</li>
+      <li>Which cloud TIYA is on (commercial, GCC, or GCC High), and that event triggers, recurrence triggers, agent flows, approvals, and child and connected agents are available there.</li>
+      <li>Data policies allow the Office 365 Outlook, Microsoft Teams, SharePoint, Excel Online (Business), Planner, Forms, and Approvals connectors in the training environment.</li>
+      <li>Enough Copilot Studio capacity for about 30 builders at once. Estimate per participant: about 40 test messages, about 15 trigger runs, and 3 red-team emails, plus the instructors' rehearsal.</li>
+      <li>A Teams team and a SharePoint site for the cohort where agents may post and read, and a rule that every trigger email carries a training tag, so no agent ever acts on real mail.</li>
+      <li>A plan for every agent after the day: by default each trigger is turned off before 4:00 and the agents deleted within a week, unless TIYA promotes one to a pilot through its own approval.</li>
+    </ul>
+    <div class="flag"><b>Delivery depends on licenses</b><p>Day 4 is a build day: the outcomes say "build", not "evaluate". If TIYA can license only some participants, the day can run in pairs (one license per pair, with roles swapped at each checkpoint). If it can license none, Day 4 should become a design studio in which participants produce the agent card, tests, red-team log, and runbook for their own agent on paper, and the outcomes go back to "design and evaluate".</p></div>
+  </section>
+
+  <section class="part" id="assess">
+    <div class="part-head"><p class="kicker">6</p><h2>Assessment and certificate</h2></div>
+    <div class="prose"><ul>
+      <li><strong>Formative:</strong> the four checkpoint sign-offs, recorded on each participant's agent card, and an eight-question knowledge check, self-scored.</li>
+      <li><strong>Evidence of work:</strong> the agent card, a test log, one end-to-end run seen by an instructor, the red-team log, the runbook, and a partner-checked shutdown.</li>
+      <li><strong>Certificate (proposed):</strong> full attendance (up to 30 minutes excused), an agent team that meets the minimum spec (or the completed reference build), a completed red-team log and runbook, and a confirmed shutdown.</li>
+    </ul></div>
+  </section>
+
+  <section class="part" id="mat">
+    <div class="part-head"><p class="kicker">7</p><h2>Materials</h2><p class="lede">Drafted ahead of approval; they change with whatever TIYA decides in section 8.</p></div>
+    <div class="scroll"><table>
+      <thead><tr><th>Item</th><th>For</th></tr></thead>
+      <tbody>
+        <tr><td>Day 4 slides (HTML, PowerPoint, PDF)</td><td>Instructors · participants</td></tr>
+        <tr><td>Day 4 workbook: Day 3 review, the minimum spec, the agent card, step-by-step guides for each checkpoint, test, routing, and end-to-end logs, red-team log, runbook, shutdown checklist, the reference build step by step, and the sandbox starter prompts with example agent cards for four TIYA roles</td><td>Participants</td></tr>
+        <tr><td>Reference build files: the empty <code>IntakeLog</code> Excel table, plus the Day 3 sample inbox and FM-SOP-03 and FM-SOP-07</td><td>Participants · instructors</td></tr>
+        <tr><td>Day 4 agenda</td><td>Everyone</td></tr>
+        <tr><td>Day 4 assessment kit: certificate criteria, checkpoint rubric, knowledge check and answer key, exit checklist, evaluation</td><td>Instructors</td></tr>
+        <tr><td>Facilitator guide, Day 4 section: run sheet, coaching rounds, common Copilot Studio errors and fixes, when to switch someone to the reference build</td><td>Instructors</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section class="part" id="open">
+    <div class="part-head"><p class="kicker">8</p><h2>Decisions for the program owner</h2></div>
+    <div class="prose"><ol>
+      <li><strong>Copilot Studio licenses.</strong> The deciding question. One per participant runs the day as written; one per pair runs it in pairs; none turns it into a design studio (section 5).</li>
+      <li><strong>Date.</strong> Day 4 has no date yet, and should follow Day 3 closely enough that the patterns are fresh. Every Day 4 document shows "[Date TBD]".</li>
+      <li><strong>Cohort size.</strong> Coaching 30 people through different builds is the hardest part of the day. Recommended: 15–20 participants for two instructors, or a third coach for 30.</li>
+      <li><strong>Hours.</strong> The plan fits 8:00–4:00 with a reference build as the safety net. An 8:00–5:00 day would give Checkpoint 4 another hour, which is where most builds will run long.</li>
+      <li><strong>What happens to the agents.</strong> Default: triggers off at the end of the day and agents deleted within a week. TIYA may want a route for the best ones to become pilots, and should name who approves a triggered agent for real use.</li>
+      <li><strong>Certificate criteria.</strong> Confirm the proposal in section 6.</li>
+    </ol></div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">{{LOGO}}<p>Applied AI at TIYA Services · Day 4 outline · Build Your Own Agent Team in Copilot Studio</p></div>
+</footer>

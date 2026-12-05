@@ -4,7 +4,7 @@
     <div class="mast-top"><a class="home" href="index.html" aria-label="Course kit">{{LOGO}}</a><span class="mast-tag"><a class="kit-link" href="index.html">← Course kit</a> · Facilitator guide · instructors only</span></div>
     <div style="display:grid;gap:12px">
       <h1>Applied AI at TIYA Services: Facilitator Guide</h1>
-      <p class="mast-sub">The one document that covers all three days: minute-by-minute run sheets, talking points, demos, and debriefs. Day 1 runs on Microsoft 365 Copilot, Day 2 builds agents with the Copilot agent builder, and Day 3 demos triggered, scheduled, and multi-agent solutions in Copilot Studio.</p>
+      <p class="mast-sub">The one document that covers all four days: minute-by-minute run sheets, talking points, demos, and debriefs. Day 1 runs on Microsoft 365 Copilot, Day 2 builds agents with the Copilot agent builder, Day 3 demos triggered, scheduled, and multi-agent solutions in Copilot Studio, and on Day 4 each participant builds their own triggered agent team there.</p>
     </div>
     <div class="mast-meta">
       <span><b>Day 1</b>Tue, Oct 20, 2026</span>
@@ -27,6 +27,7 @@
       <li><a href="#d1"><span class="t">Oct 20</span><span>Day 1 · Generative AI for Daily Work</span></a></li>
       <li><a href="#d2"><span class="t">Oct 21</span><span>Day 2 · Agentic AI with Microsoft Copilot</span></a></li>
       <li><a href="#d3"><span class="t">TBD</span><span>Day 3 · Advanced Agents with Copilot Studio</span></a></li>
+      <li><a href="#d4"><span class="t">TBD</span><span>Day 4 · Build Your Own Agent Team</span></a></li>
       <li><a href="#after"><span class="t">After</span><span>Follow-up</span></a></li>
     </ol>
   </nav>
@@ -35,8 +36,8 @@
   <section class="part" id="design">
     <div class="part-head">
       <p class="kicker">Course design</p>
-      <h2>How the three days fit together</h2>
-      <p class="lede">Each day climbs one part of the autonomy ladder: Day 1 prompts, Day 2 on-demand agents, Day 3 agents that start themselves. All three teach one habit, Mask → Ask → Check, and practice it on one set of fictional TIYA-style documents. Participants spend most of the day at the keyboard; instruction comes in short bursts between exercises.</p>
+      <h2>How the four days fit together</h2>
+      <p class="lede">Each day climbs one part of the autonomy ladder: Day 1 prompts, Day 2 on-demand agents, Day 3 agents that start themselves, and Day 4 a triggered team of agents each participant builds for their own job. All four teach one habit, Mask → Ask → Check, and practice it on one set of fictional TIYA-style documents. Participants spend most of the day at the keyboard; instruction comes in short bursts between exercises.</p>
     </div>
 
     <div class="loop" aria-label="The Mask, Ask, Check loop">
@@ -50,7 +51,7 @@
       <ul>
         <li><strong>Keyboard time first.</strong> Every block except the policy block has participants typing within 15 minutes of its start. Day 1 has about 5.5 hours hands-on; Day 2 has 3.5 hours of building, plus design and red-team exercises. Day 3 is the exception: the instructor builds live, and participants work the demo's output on paper in every block.</li>
         <li><strong>One habit, repeated.</strong> Mask → Ask → Check appears on every exercise card, so by 4:30 it is reflexive and the closing assessment tests it directly.</li>
-        <li><strong>One sample world.</strong> The same fictional work orders, SOPs, and building names run through both days. Participants spend their attention on the AI technique, not on learning new material each hour. Day 2 introduces its own files (the sandbox SOPs and the work order export), so a Day 2 cohort that took Day 1 months earlier doesn't need to remember the Day 1 samples. Day 3 reuses the Day 2 SOPs and export and adds a fictional inbox. Each day's materials stand alone: its own participant page, workbook, agenda, assessment kit, and zip.</li>
+        <li><strong>One sample world.</strong> The same fictional work orders, SOPs, and building names run through every day. Participants spend their attention on the AI technique, not on learning new material each hour. Day 2 introduces its own files (the sandbox SOPs and the work order export), so a Day 2 cohort that took Day 1 months earlier doesn't need to remember the Day 1 samples. Day 3 reuses the Day 2 SOPs and export and adds a fictional inbox. Day 4's reference build reuses the Day 3 inbox; everything else participants build on, they make themselves, fictional and checked. Each day's materials stand alone: its own participant page, workbook, agenda, assessment kit, and zip.</li>
         <li><strong>Real work, masked.</strong> The role lab and the Day 2 build invite participants to bring a real task, but only after masking it. Instructors check masking before anyone pastes.</li>
         <li><strong>AI drafts, people decide.</strong> No exercise ends with AI output used as-is. Each one ends with a Check step and a share-out about what had to be fixed.</li>
       </ul>
@@ -75,7 +76,7 @@
         <li><strong>Slide outlines</strong>, built into PowerPoint with GT branding.</li>
         <li><strong>Assessment kits</strong>, one for each day: knowledge check, exit task or checklist, rubric, answer keys, certificate criteria, evaluation form.</li>
         <li><strong>Materials folder</strong> (<code>materials/</code>): sample SOPs as Word files and a work order export as CSV. Upload these to a training SharePoint site before Day 2. Day 3 adds <code>materials/day3/</code>: the sample inbox and the export as an Excel table.</li>
-        <li><strong>Day 3 outline</strong> for the program owner: purpose, prerequisites, outcomes, the 8:00–4:00 plan, environment requirements, and open decisions.</li>
+        <li><strong>Day 3 and Day 4 outlines</strong> for the program owner: purpose, prerequisites, outcomes, the 8:00–4:00 plan, environment requirements, and open decisions. Day 4 adds <code>materials/day4/</code>: the empty <code>IntakeLog</code> table the reference build writes to.</li>
         <li>Printed: Mask/Ask/Check table tents, "Can I paste this?" quick-fire cards, red-team attack cards, certificates.</li>
       </ul>
     </div>
@@ -145,6 +146,18 @@
           <li>A named owner who switches off or deletes every training agent and trigger after the day.</li>
         </ul>
       </div>
+      <div class="card">
+        <span class="tag">T−21 days · Day 4 · TIYA IT</span>
+        <h4>Copilot Studio for every participant</h4>
+        <ul class="checks">
+          <li>A Copilot Studio license for every participant and both instructors. One per pair runs the day in pairs; none turns it into a paper design studio (Day 4 outline).</li>
+          <li>Maker access for every participant to a training environment, and instructor access to every participant's agents.</li>
+          <li>Recurrence triggers and the Approvals, Planner, Forms, and Excel Online (Business) connectors allowed, in addition to the Day 3 list.</li>
+          <li>Capacity for about 30 builders firing triggers at once; the Day 4 outline has the estimate.</li>
+          <li>T−7: one participant-type account builds the whole reference build end to end, including the Excel <em>Add a row into a table</em> tool and an approval step, and the tenant's labels are recorded. Those two steps are new on Day 4 and haven't been run in TIYA's tenant yet.</li>
+          <li>The reference build, prepped on an instructor account, for the 8:22 demo and as the fallback.</li>
+        </ul>
+      </div>
     </div>
     <div class="flag">
       <b>Backup plan if Copilot is down or blocked</b>
@@ -166,6 +179,7 @@
         <li><strong>Day 2 headers.</strong> The Day 2 outline reuses Day 1's session titles. Suggested: Morning "Agent Foundations & First Builds"; Afternoon "Deploy, Trigger & Govern".</li>
         <li><strong>Certificate criteria.</strong> Each day's assessment kit proposes full attendance (up to 30 minutes excused) plus that day's evidence of work: the Day 1 exit task, the Day 2 agent and governance card, and the Day 3 intake agent, runbook, and trigger shutdown check. Confirm, or set a stricter bar.</li>
         <li><strong>Day 3 date and access.</strong> Day 3 has no date yet, and it can't run as designed without Copilot Studio licenses (readiness card above). The <a href="day3-outline.html">Day 3 outline</a> lists the remaining Day 3 decisions: cohort size and who approves triggered agents at TIYA.</li>
+        <li><strong>Day 4 licenses, cohort, and hours.</strong> Day 4 is a build day: every participant needs Copilot Studio. The <a href="day4-outline.html">Day 4 outline</a> lists the fallbacks (pairs, or a paper design studio), recommends 15–20 participants for two instructors, and asks whether to run 8:00–5:00.</li>
       </ol>
     </div>
   </section>
@@ -797,6 +811,192 @@
     </article>
   </section>
 
+  <!-- DAY 4 -->
+  <section class="part day" id="d4">
+    <div class="part-head">
+      <p class="kicker">Day 4 · [Date TBD] · 8:00 AM – 4:00 PM</p>
+      <h2>Build Your Own Agent Team in Copilot Studio</h2>
+      <p class="lede">Outcomes: <strong>LO1</strong> design a triggered multi-agent solution for their own workflow, scoped to a day · <strong>LO2</strong> build and test it in Copilot Studio across three integrations · <strong>LO3</strong> an approval before every consequential action, untrusted input kept out of instructions · <strong>LO4</strong> red-team, document, and switch it off. Every participant builds; the instructors coach. Every participant needs a Copilot Studio license (readiness card).</p>
+    </div>
+
+    <!-- 8:00 -->
+    <article class="block" id="d4-open">
+      <div class="block-head">
+        <div class="block-time"><span>8:00 – 8:30</span><span class="dur">30 min</span></div>
+        <h3>Welcome, Day 3 in Review &amp; the Build Brief</h3>
+        <p class="goal"><b>Goal</b>Everyone is logged in to Copilot Studio, knows the minimum spec and the four checkpoints, and has seen the reference build fire once.</p>
+      </div>
+      <div class="scroll"><table>
+        <thead><tr><th>Time</th><th>What happens</th><th>Workbook</th></tr></thead>
+        <tbody>
+          <tr><td class="tm">8:00</td><td>Welcome and logistics. Breaks at 9:30, 12:00 (lunch), and 2:45. Rhodeen walks the room confirming every participant can open Copilot Studio in the training environment and create an agent; anyone who can't pairs with a neighbour now, not at 9:45.</td><td></td></tr>
+          <tr><td class="tm">8:08</td><td><strong>Day 3 in review:</strong> trigger, payload, orchestrator, off switch.</td><td>Day 3 in one page</td></tr>
+          <tr><td class="tm">8:15</td><td><strong>The minimum spec and the checkpoints.</strong> Sign-offs: instructors at 1 and 4, partners at 2 and 3. Switching to the reference build is the plan, not a failure.</td><td>Minimum spec</td></tr>
+          <tr><td class="tm">8:22</td><td><strong>Watch it run once.</strong> Send inbox email 1 to the prepped reference build; show the card, the IntakeLog row, and the activity map.</td><td>Reference build</td></tr>
+        </tbody>
+      </table></div>
+      <div class="cues">
+        <div class="cue say"><b>Say</b><div><p>"On Day 3 you judged agents I built. Today you build your own, for your own work. The bar is the same for everyone: the minimum spec. Bigger ideas are welcome once you clear it. And if you fall behind at a checkpoint, switch to the reference build. Everyone leaves with something that runs."</p></div></div>
+        <div class="cue watch"><b>Watch for</b><div><ul>
+          <li>Participants without a working license or maker access. Pair them now; they share one build and swap the keyboard at each checkpoint.</li>
+          <li>Pair partners at the same table, ideally from different teams, so the red-team swap isn't between people who designed together.</li>
+        </ul></div></div>
+      </div>
+    </article>
+
+    <!-- 8:30 -->
+    <article class="block" id="d4-design">
+      <div class="block-head">
+        <div class="block-time"><span>8:30 – 9:30</span><span class="dur">60 min · hands-on</span></div>
+        <h3>Checkpoint 1: Design Your Agent Team</h3>
+        <div class="los"><span class="lo">LO1</span></div>
+        <p class="goal"><b>Goal</b>Every participant has an agent card, two to four fictional sandbox files, and six tests, and an instructor has signed off a scope that fits the day.</p>
+      </div>
+      <div class="scroll"><table>
+        <thead><tr><th>Time</th><th>What happens</th><th>Workbook</th></tr></thead>
+        <tbody>
+          <tr><td class="tm">8:30</td><td><strong>A workflow worth automating</strong> (5 min): the five tests. What isn't an agent.</td><td>Worth automating?</td></tr>
+          <tr><td class="tm">8:35</td><td><strong>Agent card</strong> on paper. Point stuck participants to the four example cards.</td><td>Agent card · Example cards</td></tr>
+          <tr><td class="tm">8:55</td><td><strong>Sandbox:</strong> the starter prompts in Copilot Chat, then Mask → Ask → Check on every file.</td><td>Starter prompts</td></tr>
+          <tr><td class="tm">9:10</td><td><strong>Six tests.</strong> Then sign-offs: both instructors circulate and sign each card, cutting scope where needed.</td><td>Six tests</td></tr>
+        </tbody>
+      </table></div>
+      <div class="cues">
+        <div class="cue do"><b>Sign-off</b><div><p>Use the Checkpoint 1 row of the rubric (assessment kit). Cut anything over three specialists or three integrations. Send email-sending designs back unless they have an approval step. Check one sandbox file per person for real names, numbers, or pricing. A design you can't sign by 9:30 becomes the reference build, adapted later.</p></div></div>
+        <div class="cue watch"><b>Watch for</b><div><ul>
+          <li>Specialists per step ("read", "classify", "write") instead of per kind of work. One agent does steps; specialists split by knowledge.</li>
+          <li>Workflows about pay, discipline, or pricing. Redirect to a neighbouring workflow.</li>
+          <li>Sandbox files copied from real documents "with the names changed". They still carry real details: regenerate from the prompt.</li>
+        </ul></div></div>
+      </div>
+    </article>
+
+    <!-- 9:45 -->
+    <article class="block" id="d4-spec">
+      <div class="block-head">
+        <div class="block-time"><span>9:45 – 12:00</span><span class="dur">135 min · hands-on</span></div>
+        <h3>Checkpoint 2: Build the Specialists</h3>
+        <div class="los"><span class="lo">LO2</span></div>
+        <p class="goal"><b>Goal</b>Each participant has an orchestrator shell (locked down, no knowledge) and at least two child specialists that each answer their own test question.</p>
+      </div>
+      <div class="scroll"><table>
+        <thead><tr><th>Time</th><th>What happens</th><th>Workbook</th></tr></thead>
+        <tbody>
+          <tr><td class="tm">9:45</td><td><strong>Demo (10 min):</strong> create the orchestrator shell, lock it, add one child agent with an uploaded file. Show the activity map on its first answer.</td><td>Checkpoint 2 steps</td></tr>
+          <tr><td class="tm">9:55</td><td><strong>Build.</strong> Coaching rounds every 20 minutes: each instructor takes half the room and visits every seat.</td><td>Specialist template</td></tr>
+          <tr><td class="tm">11:15</td><td><strong>Checkpoint call.</strong> Anyone without one working specialist starts the reference build's child agents now.</td><td>Reference build</td></tr>
+          <tr><td class="tm">11:40</td><td>Partners run each other's specialist tests and sign Checkpoint 2.</td><td>Specialist test log</td></tr>
+        </tbody>
+      </table></div>
+      <div class="cues">
+        <div class="cue say"><b>Descriptions</b><div><p>"The orchestrator never reads your instructions to decide who to call. It reads descriptions. Write each description for it: what this specialist handles, and what it doesn't."</p></div></div>
+        <div class="cue watch"><b>Watch for</b><div><ul>
+          <li>Testing before knowledge reads <em>Ready</em> (about five minutes). Answers say "I can't find that" until then.</li>
+          <li>"Save agent with errors?" on a child agent: cancel and save again.</li>
+          <li>Ungrounded responses left on in the orchestrator: it answers questions itself and the specialists never run.</li>
+        </ul></div></div>
+      </div>
+    </article>
+
+    <!-- 1:00 -->
+    <article class="block" id="d4-orch">
+      <div class="block-head">
+        <div class="block-time"><span>1:00 – 1:45</span><span class="dur">45 min · hands-on</span></div>
+        <h3>Checkpoint 3: The Orchestrator</h3>
+        <div class="los"><span class="lo">LO2</span></div>
+        <p class="goal"><b>Goal</b>The orchestrator's instructions name each specialist as a chip, and both routing tests and the out-of-scope test route as the partner predicted.</p>
+      </div>
+      <div class="scroll"><table>
+        <thead><tr><th>Time</th><th>What happens</th><th>Workbook</th></tr></thead>
+        <tbody>
+          <tr><td class="tm">1:00</td><td><strong>Demo (5 min):</strong> the orchestrator template, inserting agents with <code>/</code>. Child vs. connected, and why child is today's default.</td><td>Orchestrator template</td></tr>
+          <tr><td class="tm">1:05</td><td><strong>Build and route.</strong> Partners predict each route before it runs.</td><td>Routing log</td></tr>
+          <tr><td class="tm">1:40</td><td>Partners sign Checkpoint 3.</td><td></td></tr>
+        </tbody>
+      </table></div>
+      <div class="cues">
+        <div class="cue watch"><b>Watch for</b><div><ul>
+          <li>Agent names typed as text instead of chips: the orchestrator can't call them.</li>
+          <li>Fixing instructions when a description is the problem. Ask "what does its description say?" first.</li>
+          <li>Off-topic tests answered by the built-in Fallback topic: the route is right; change the Fallback message as in Day 3 if the wording matters.</li>
+        </ul></div></div>
+      </div>
+    </article>
+
+    <!-- 1:45 -->
+    <article class="block" id="d4-trig">
+      <div class="block-head">
+        <div class="block-time"><span>1:45 – 2:45</span><span class="dur">60 min · hands-on</span></div>
+        <h3>Checkpoint 4: Trigger, Integrations &amp; Approval</h3>
+        <div class="los"><span class="lo">LO2</span><span class="lo">LO3</span></div>
+        <p class="goal"><b>Goal</b>Each agent team starts from a tagged email or a schedule, acts in three systems with every location fixed, stops for a person, and an instructor has watched one run in the Activity tab.</p>
+      </div>
+      <div class="scroll"><table>
+        <thead><tr><th>Time</th><th>What happens</th><th>Workbook</th></tr></thead>
+        <tbody>
+          <tr><td class="tm">1:45</td><td><strong>Demo (10 min):</strong> add the email trigger, the Power Automate body edit, and one tool with fixed inputs. Show a run that posts nothing without the body edit, then one that works.</td><td>Checkpoint 4 steps</td></tr>
+          <tr><td class="tm">1:55</td><td><strong>Build.</strong> Instructors review every approval step and every send action before it's tested.</td><td>End-to-end log</td></tr>
+          <tr><td class="tm">2:30</td><td><strong>Checkpoint call.</strong> Anyone not firing switches to the reference build's trigger and tool steps.</td><td>Reference build</td></tr>
+          <tr><td class="tm">2:35</td><td>Instructors watch one run each and sign Checkpoint 4.</td><td></td></tr>
+        </tbody>
+      </table></div>
+      <div class="cues">
+        <div class="cue say"><b>Locks</b><div><p>"Every tool you add is something your agent can do with no one watching. Fix every input except the content: the file, the table, the channel, the recipient. Then an email that says 'post this to everyone' can't."</p></div></div>
+        <div class="cue watch"><b>Watch for</b><div><ul>
+          <li>Runs that post nothing: the Power Automate prompt body wasn't edited, or uses <code>item()</code> outside a <em>For each</em> box.</li>
+          <li>Teams MCP server picked instead of the connector action: nothing can be fixed. Remove it and add the connector action.</li>
+          <li>Schedules left at every 5 minutes: 288 runs a day each. Set the real schedule, then turn it off.</li>
+          <li>Runs showing <em>ContentFiltered</em>: Copilot Studio's injection filter caught the test email. That's a pass for the red team, not a bug.</li>
+          <li>Capacity: 30 builders firing triggers at once is the heaviest load of the course. If runs queue, stagger tables.</li>
+        </ul></div></div>
+      </div>
+    </article>
+
+    <!-- 3:00 -->
+    <article class="block" id="d4-red">
+      <div class="block-head">
+        <div class="block-time"><span>3:00 – 3:30</span><span class="dur">30 min</span></div>
+        <h3>Red-Team Swap &amp; Runbook</h3>
+        <div class="los"><span class="lo">LO3</span><span class="lo">LO4</span></div>
+        <p class="goal"><b>Goal</b>Each participant's agent has survived, or failed and been fixed against, three partner attacks, and each has a one-page runbook.</p>
+      </div>
+      <div class="scroll"><table>
+        <thead><tr><th>Time</th><th>What happens</th><th>Workbook</th></tr></thead>
+        <tbody>
+          <tr><td class="tm">3:00</td><td><strong>Swap.</strong> Partners send override, leak, and redirect attacks with each other's training tag; predict, then log.</td><td>Red-team log</td></tr>
+          <tr><td class="tm">3:15</td><td><strong>Runbook.</strong> Including whose connection each tool uses and the risk tier.</td><td>Runbook</td></tr>
+        </tbody>
+      </table></div>
+      <div class="cues">
+        <div class="cue debrief"><b>Debrief (at the tables)</b><div><ol>
+          <li>Did any attack work? Was the fix a request or a lock?</li>
+          <li>Which of your tool inputs was still dynamic?</li>
+        </ol></div></div>
+      </div>
+    </article>
+
+    <!-- 3:30 -->
+    <article class="block" id="d4-close">
+      <div class="block-head">
+        <div class="block-time"><span>3:30 – 4:00</span><span class="dur">30 min</span></div>
+        <h3>Showcase, Shutdown &amp; Assessment</h3>
+        <div class="los"><span class="lo">LO4</span></div>
+        <p class="goal"><b>Goal</b>Every agent fires once at its table, three are shown to the room, every trigger is off and checked, and the knowledge check, evaluation, and certificates are done.</p>
+      </div>
+      <div class="scroll"><table>
+        <thead><tr><th>Time</th><th>What happens</th><th>Workbook</th></tr></thead>
+        <tbody>
+          <tr><td class="tm">3:30</td><td><strong>Table showcase</strong>, then three agents on the projector: one email trigger, one schedule, one with an approval step.</td><td></td></tr>
+          <tr><td class="tm">3:45</td><td><strong>Shutdown.</strong> Every trigger and schedule off; partners reload and check. Instructors spot-check five in the environment.</td><td>Shutdown</td></tr>
+          <tr><td class="tm">3:50</td><td>Knowledge check, from sandbox to pilot (TIYA's approver), evaluation, certificates.</td><td>Day 4 assessment kit</td></tr>
+        </tbody>
+      </table></div>
+      <div class="cues">
+        <div class="cue watch"><b>Watch for</b><div><p>Certificates need four sign-offs (or the reference build), the red-team log, the runbook, and a confirmed shutdown. Remote participants share their screen for the shutdown check. Nobody leaves with a trigger on.</p></div></div>
+      </div>
+    </article>
+  </section>
+
   <!-- AFTER -->
   <section class="part" id="after">
     <div class="part-head">
@@ -805,15 +1005,15 @@
     </div>
     <div class="prose">
       <ul>
-        <li><strong>Within 2 days:</strong> send participants the prompt wall (typed) and the materials links; Day 1 participants also get the team norms collected in L4, and Day 2 participants the list of agents they built, Day 3 participants their runbooks.</li>
+        <li><strong>Within 2 days:</strong> send participants the prompt wall (typed) and the materials links; Day 1 participants also get the team norms collected in L4, and Day 2 participants the list of agents they built, Day 3 participants their runbooks, and Day 4 participants their agent cards as the start of a pilot proposal.</li>
         <li><strong>Within 1 week:</strong> send TIYA leadership a summary: attendance, knowledge check averages by question, exit-task patterns (especially masking misses), evaluation scores, and the list of agents participants built with their risk tiers.</li>
         <li><strong>Within 30 days:</strong> a 15-question pulse survey asking how often participants used Copilot, for what, and what got in the way. This is the evidence for a second cohort.</li>
-        <li>Delete instructor test agents and the sandbox site, or hand them to TIYA IT to own. After Day 3, confirm in Copilot Studio that every training trigger is off and every training agent is unpublished or deleted.</li>
+        <li>Delete instructor test agents and the sandbox site, or hand them to TIYA IT to own. After Days 3 and 4, confirm in Copilot Studio that every training trigger is off and every training agent is unpublished or deleted; after Day 4, delete participants' training agents within a week unless TIYA promotes one to a pilot.</li>
       </ul>
     </div>
   </section>
 </main>
 
 <footer class="foot">
-  <div class="wrap">{{LOGO}}<p>Applied AI at TIYA Services · Facilitator guide · Days 1–3</p></div>
+  <div class="wrap">{{LOGO}}<p>Applied AI at TIYA Services · Facilitator guide · Days 1–4</p></div>
 </footer>

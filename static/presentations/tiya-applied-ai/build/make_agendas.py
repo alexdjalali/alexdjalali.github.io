@@ -1,6 +1,6 @@
 """Render one program agenda page per day from agenda_data.py, plus the day chooser at the old agenda URL.
 
-Writes agenda-day1.html, agenda-day2.html, agenda-day3.html, and tiya-ai-onsite.html to the kit root.
+Writes agenda-day1.html through agenda-day4.html, and tiya-ai-onsite.html to the kit root.
 """
 
 import pathlib

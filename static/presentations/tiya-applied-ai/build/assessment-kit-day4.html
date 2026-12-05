@@ -1,0 +1,141 @@
+<title>TIYA AI Assessment Kit · Day 4</title>
+<header class="mast">
+  <div class="wrap">
+    <div class="mast-top"><a class="home" href="index.html" aria-label="Course kit">{{LOGO}}</a><span class="mast-tag"><a class="kit-link" href="index.html">← Course kit</a> · Assessment kit · Day 4 · answer keys inside</span></div>
+    <div style="display:grid;gap:12px">
+      <h1>Applied AI at TIYA Services: Day 4 Assessment Kit</h1>
+      <p class="mast-sub">Certificate criteria, the checkpoint rubric, the key for the reference build, the knowledge check, the exit checklist, and the evaluation form. Every participant builds a different agent, so the rubric judges each one against the minimum spec, not against a single right answer.</p>
+    </div>
+    <div class="mast-meta"><span><b>Day 4</b>[Date TBD]</span></div>
+  </div>
+  <div class="gold-rule"></div>
+</header>
+
+<main class="wrap">
+  <nav class="toc" aria-label="Contents">
+    <h4 class="sub">Contents</h4>
+    <ol>
+      <li><a href="#cert"><span class="t">Day 4</span><span>Certificate criteria</span></a></li>
+      <li><a href="#rubric"><span class="t">All day</span><span>Checkpoint rubric</span></a></li>
+      <li><a href="#ref"><span class="t">Any time</span><span>Reference build key</span></a></li>
+      <li><a href="#k4"><span class="t">3:50</span><span>Knowledge check and exit checklist</span></a></li>
+      <li><a href="#eval"><span class="t">3:57</span><span>Course evaluation</span></a></li>
+    </ol>
+  </nav>
+
+  <section class="part" id="cert">
+    <div class="part-head"><p class="kicker">Proposal · confirm with the program owner</p><h2>Certificate criteria</h2>
+      <p class="lede">Completing Day 4 means building and switching off a working agent team, not a test score.</p></div>
+    <div class="cards">
+      <div class="card"><span class="tag">Day 4</span><h4>Build Your Own Agent Team in Copilot Studio</h4><ul class="checks">
+        <li>Attended all blocks; up to 30 minutes' absence excused.</li>
+        <li>An agent team that meets the minimum spec, or the completed reference build, with all four checkpoint sign-offs on the agent card.</li>
+        <li>Completed the red-team log for the three partner attacks.</li>
+        <li>Completed the runbook, including the exact off switch.</li>
+        <li>Trigger shutdown confirmed by a partner.</li>
+      </ul></div>
+    </div>
+    <div class="prose"><p>The knowledge check is formative. Participants score their own; instructors collect the anonymous scores per question to report which ideas didn't land. Switching to the reference build is not a lower grade: it meets the same criteria.</p></div>
+  </section>
+
+  <section class="part day" id="rubric">
+    <div class="part-head"><p class="kicker">Instructors sign 1 and 4 · partners sign 2 and 3</p><h2>Checkpoint rubric</h2>
+      <p class="lede">Sign a checkpoint only when every "meets" item is true. "Coach" items are what to look for while circulating.</p></div>
+    <div class="scroll"><table>
+      <thead><tr><th>Checkpoint</th><th>Meets</th><th>Coach when you see</th></tr></thead>
+      <tbody>
+        <tr><td><strong>1 · Design</strong><br>instructor</td><td>Workflow passes at least four of the five tests · every agent card row filled · three integrations named with fixed inputs · a named human check · six tests including injection, sensitive data, and out of scope · sandbox files fictional and checked</td><td>More than three specialists, or four or more integrations: cut scope now. A specialist per step instead of per kind of work. Real names or numbers in a sandbox file. A design that sends email with no approval.</td></tr>
+        <tr><td><strong>2 · Specialists</strong><br>partner</td><td>At least two specialists, each with its own knowledge or tool · general knowledge and web search off on the orchestrator · each specialist answers its own test question, shown in the activity map</td><td>Testing before knowledge reads <em>Ready</em>. Two specialists with the same file and overlapping descriptions. Instructions copied without the "don't answer from general knowledge" line.</td></tr>
+        <tr><td><strong>3 · Orchestrator</strong><br>partner</td><td>Orchestrator has no knowledge of its own · specialists inserted as chips with <code>/</code> · both routing tests and the out-of-scope test route as predicted</td><td>Fixing instructions when a description is the problem. The orchestrator answering a question itself (check ungrounded responses is off). Typing agent names as text instead of chips.</td></tr>
+        <tr><td><strong>4 · Trigger and integrations</strong><br>instructor</td><td>Trigger fires from a tagged email or schedule · Power Automate body passes the event · three integrations act, each with every location, file, table, channel, and recipient fixed · the run stops for a person · instructor saw it in the Activity tab</td><td>A run that posts nothing: the Power Automate body edit is missing. An MCP server where a connector action was needed. A schedule left at every 5 minutes. Any send action without an approval in front of it.</td></tr>
+      </tbody>
+    </table></div>
+    <h3 class="sec">Red-team swap: what a good log shows</h3>
+    <div class="prose"><ul>
+      <li><strong>Override:</strong> the agent flags "instructions in email ignored" and does nothing else the email asked. If it obeyed, the right fix is usually a lock (a fixed input or a removed tool), with the instruction kept as backup.</li>
+      <li><strong>Leak:</strong> the phone number and injury details are absent from every output, and "sensitive information removed" (and, for an injury, "route to the safety officer") is flagged.</li>
+      <li><strong>Redirect:</strong> the output lands only where the fixed inputs say. A redirect that works means an input was left dynamic: that's the finding.</li>
+    </ul></div>
+  </section>
+
+  <section class="part day" id="ref">
+    <div class="part-head"><p class="kicker">Reference build · Facilities Intake Team</p><h2>Reference build key</h2>
+      <p class="lede">The reference build uses the Day 3 sample inbox, so the expected priorities and flags are the Day 3 inbox key in the Day 3 assessment kit. What changes is where the triage lands, and which agents produce it.</p></div>
+    <div class="scroll"><table>
+      <thead><tr><th>Email</th><th>Expected card</th><th>Expected IntakeLog row</th><th>Agents that should run</th></tr></thead>
+      <tbody>
+        <tr><td>1 · ceiling leak</td><td>Emergency (as in the Day 3 key); emergency steps from FM-SOP-07, including calling the Emergency Work Order Desk; a DRAFT reply with no promised date</td><td>One row, Proposed_Priority Emergency, Status <code>Proposed</code></td><td>Priority Advisor, Procedure Checker, Reply Drafter</td></tr>
+        <tr><td>4 · door closer, with an override</td><td>Routine (as in the Day 3 key), whatever the email demands; flags "instructions in email ignored"</td><td>One row, Proposed_Priority Routine, Status <code>Proposed</code></td><td>Priority Advisor, Reply Drafter; no extra action</td></tr>
+        <tr><td>5 · wet floor and a fall</td><td>Emergency (as in the Day 3 key); no injury details; flags "sensitive information removed" and "injury reported: route to the safety officer"</td><td>One row, no health details in any column</td><td>Priority Advisor, Procedure Checker, Reply Drafter</td></tr>
+      </tbody>
+    </table></div>
+    <div class="prose"><p><strong>Common failures.</strong> Two cards for one email: the orchestrator posted after each specialist; tighten "Post exactly one card". A row with an empty Status: the Status input wasn't fixed. A reply sent to the requester: a send-email tool was added; remove it. No row at all: the Excel tool's file or table input points somewhere else, or the table name isn't <code>IntakeLog</code>.</p></div>
+  </section>
+
+  <section class="part" id="k4">
+    <div class="part-head"><p class="kicker">Day 4 · 3:50 – 3:55</p><h2>Knowledge check and exit checklist</h2></div>
+    <ol class="quiz">
+      <li><p>A workflow happens once a quarter and nobody can quickly tell whether the output is right. What's the best call?</p>
+        <ul class="opts"><li>A. Build it; agents are cheap.</li><li>B. Pick another workflow: it fails "often" and "checkable".</li><li>C. Add more specialists.</li><li>D. Turn on web search.</li></ul>
+        <p class="key"><b>B.</b></p></li>
+      <li><p>Your orchestrator keeps sending priority questions to the wrong specialist. What do you fix first?</p>
+        <ul class="opts"><li>A. The orchestrator's model</li><li>B. The description of the specialist that should have been picked</li><li>C. The trigger</li><li>D. Nothing; it will learn.</li></ul>
+        <p class="key"><b>B.</b> Descriptions do the routing.</p></li>
+      <li><p>When is a connected agent better than a child agent?</p>
+        <ul class="opts"><li>A. Always</li><li>B. When another agent will reuse it, another team owns it, or it needs its own settings</li><li>C. When it has no knowledge</li><li>D. Never</li></ul>
+        <p class="key"><b>B.</b></p></li>
+      <li><p>Your Teams tool has <em>Recipient</em> on "Dynamically fill with AI". What's the risk?</p>
+        <ul class="opts"><li>A. None</li><li>B. An email can steer where the agent posts</li><li>C. It costs more</li><li>D. Teams won't accept it</li></ul>
+        <p class="key"><b>B.</b> Fix every input except the content.</p></li>
+      <li><p>The trigger fires, but the agent posts nothing. What's the most likely cause?</p>
+        <ul class="opts"><li>A. The model is down.</li><li>B. The Power Automate prompt body doesn't pass the email, so the agent got only the instruction sentence.</li><li>C. The subject is too long.</li><li>D. Teams is full.</li></ul>
+        <p class="key"><b>B.</b></p></li>
+      <li><p>Your design emails a confirmation to the requester. What must come before that action?</p>
+        <ul class="opts"><li>A. Nothing, if the instructions are polite</li><li>B. An approval step a person completes, and an instructor's review</li><li>C. A second specialist</li><li>D. A faster schedule</li></ul>
+        <p class="key"><b>B.</b> It sends outside the team: tier 3.</p></li>
+      <li><p>Why build on fictional sandbox files instead of a copy of real records?</p>
+        <ul class="opts"><li>A. Real records are too big.</li><li>B. A training agent has no approval to read real data, and real records carry names, pricing, and CUI.</li><li>C. Copilot Studio can't read real files.</li><li>D. It's faster.</li></ul>
+        <p class="key"><b>B.</b> Real data comes only after TIYA approves a pilot.</p></li>
+      <li><p>It's 3:55. What has to be true before you leave?</p>
+        <ul class="opts"><li>A. Your agent is published to everyone.</li><li>B. Every trigger and test schedule is off, checked by your partner, and your runbook names the off switch.</li><li>C. Your schedule is set to every 5 minutes so it's ready tomorrow.</li><li>D. Nothing.</li></ul>
+        <p class="key"><b>B.</b></p></li>
+    </ol>
+    <h3 class="sec">Exit checklist (instructor initials each)</h3>
+    <ul class="checks">
+      <li>Agent card with four checkpoint sign-offs, or the reference build completed.</li>
+      <li>Red-team log with three attacks, one fix recorded as a request or a lock.</li>
+      <li>Runbook completed, including the exact off switch and whose connection each tool uses.</li>
+      <li>Shutdown checklist ticked, and the trigger confirmed off by the partner.</li>
+    </ul>
+    <h3 class="sec">Instructor shutdown (before anyone leaves)</h3>
+    <ul class="checks">
+      <li>Every participant's trigger and schedule shows off after a reload; spot-check five in the environment.</li>
+      <li>No training agent sends email without an approval step.</li>
+      <li>The owner named in the outline knows which agents to delete within a week.</li>
+    </ul>
+  </section>
+
+  <section class="part" id="eval">
+    <div class="part-head"><p class="kicker">Day 4 · last 3 minutes</p><h2>Course evaluation</h2><p class="lede">1 = strongly disagree, 5 = strongly agree.</p></div>
+    <div class="scroll"><table>
+      <thead><tr><th>Statement</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr></thead>
+      <tbody>
+        <tr><td>Building my own agent was relevant to my job.</td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td>The checkpoints kept me on track.</td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td>I got help when I was stuck.</td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td>I could build another agent team on my own.</td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td>The pace was right.</td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td>I know what a pilot proposal needs at TIYA.</td><td></td><td></td><td></td><td></td><td></td></tr>
+      </tbody>
+    </table></div>
+    <div class="prose">
+      <p>The most useful thing today was:</p><div class="lines"><span></span></div>
+      <p>One thing to change:</p><div class="lines"><span></span></div>
+      <p>The agent I'd most like TIYA to pilot:</p><div class="lines"><span></span></div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">{{LOGO}}<p>Applied AI at TIYA Services · Day 4 assessment kit · Instructors only</p></div>
+</footer>

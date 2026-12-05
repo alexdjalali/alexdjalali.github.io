@@ -28,6 +28,12 @@ DECKS: dict[str, dict[str, str]] = {
         "title": "Advanced Agents with Copilot Studio",
         "tool": "Microsoft Copilot Studio",
     },
+    "day4": {
+        "label": "Day 4",
+        "date": "[Date TBD]",
+        "title": "Build Your Own Agent Team in Copilot Studio",
+        "tool": "Microsoft Copilot Studio",
+    },
 }
 
 DAY1: list[Slide] = [
@@ -1344,4 +1350,319 @@ DAY3: list[Slide] = [
     ),
 ]
 
-SLIDES: dict[str, list[Slide]] = {"day1": DAY1, "day2": DAY2, "day3": DAY3}
+DAY4: list[Slide] = [
+    (
+        "title",
+        "Build Your Own Agent Team in Copilot Studio",
+        [
+            "Triggered, orchestrated, and yours",
+            "[Date TBD] · Alex Djalali · Alex Rhodeen",
+        ],
+        "On screen as people arrive. Everyone here completed Day 3 and brought one workflow from their own job.",
+    ),
+    (
+        "content",
+        "Today",
+        [
+            "8:00 Day 3 in review and the build brief",
+            "8:30 Checkpoint 1: design",
+            "9:45 Checkpoint 2: specialists",
+            "1:00 Checkpoint 3: orchestrator",
+            "1:45 Checkpoint 4: trigger, integrations, approval",
+            "3:00 Red-team swap · 3:30 Showcase and shutdown",
+        ],
+        "One build all day, in four checkpoints. Each one ends with something that works and a check by a partner or an instructor.",
+    ),
+    (
+        "content",
+        "Logistics",
+        [
+            "Breaks at 9:30, 12:00 (lunch), and 2:45",
+            "You build; we coach. Hand up at any red step",
+            "Behind at a checkpoint? Switch to the reference build",
+            "Remote: chat is watched all day",
+        ],
+        "Everyone is in Copilot Studio today. Rhodeen confirms every login before 8:30. The reference build is in the workbook, step by step; switching to it isn't failing, it's the plan.",
+    ),
+    (
+        "exercise",
+        "How today works",
+        [
+            "Build one checkpoint at a time",
+            "Test it before you move on",
+            "Get the sign-off on your agent card",
+        ],
+        "Sign-offs go on the agent card: Checkpoint 1 and 4 by an instructor, 2 and 3 by your partner.",
+    ),
+    ("section", "Day 3 in Review & the Build Brief · 8:00", ["30 min"], ""),
+    (
+        "columns",
+        "What you saw on Day 3",
+        [
+            "Trigger: An email or a clock starts the agent",
+            "Payload: The event arrives as data, never as orders",
+            "Orchestrator: Routes by reading each agent's description",
+            "Off switch: Know where it is before you need it",
+        ],
+        "Ask: what did the instructor's intake agent get wrong first on Day 3? (Usually the override email or the duplicate.)",
+    ),
+    (
+        "columns",
+        "The minimum spec · the team",
+        [
+            "Trigger: A tagged email or a schedule",
+            "Orchestrator: One agent that routes the work",
+            "Specialists: At least two, each with its own knowledge or tool",
+        ],
+        "This is the bar every agent clears, whatever it does. Bigger ideas are welcome after it's met.",
+    ),
+    (
+        "columns",
+        "The minimum spec · the safety",
+        [
+            "Integrations: At least three systems, every location fixed",
+            "Human check: An approval before anything consequential",
+            "Off switch: Documented and tested by 4:00",
+        ],
+        "The trigger counts as one integration. No email leaves unreviewed, and nothing is written to a real system.",
+    ),
+    (
+        "diagram",
+        "The reference build · the team",
+        [
+            "trigger: New email / [WO-TRAIN] in the subject",
+            "agent: Intake Team / orchestrator; email is data",
+            "agent: Priority Advisor / FM-SOP-03 ; agent: Procedure Checker / FM-SOP-07 ; agent: Reply Drafter / drafts only",
+        ],
+        "Day 3's Builds 2 and 4 in one solution. An email starts it; the orchestrator has no knowledge of its own and hands the thinking to three child specialists, each with one job and its own source.",
+    ),
+    (
+        "diagram",
+        "The reference build · where the work lands",
+        [
+            "agent: Intake Team / combines the answers",
+            "tool: Teams: post a card / recipient locked ; tool: Excel: add a row / IntakeLog, Proposed ; off: Send email / no tool",
+            "person: Facilities Lead / reviews and sends the reply",
+            "edge: Intake Team > Teams: post a card",
+            "edge: Intake Team > Excel: add a row",
+            "edge: Intake Team > Send email",
+            "edge: Teams: post a card > Facilities Lead",
+        ],
+        "Outlook (the trigger), Teams and Excel are the three integrations. Every input but the content is fixed. The reply is a draft on the card; the lead sends it. There is no send-email tool, so the agent can't.",
+    ),
+    (
+        "exercise",
+        "Watch it run once",
+        ["I send one request email", "Follow it: card, log row, activity map"],
+        "5 min. Show the activity map: which child agents ran, which tools fired. That's what their own build should look like at 2:45.",
+    ),
+    ("section", "Checkpoint 1: Design Your Agent Team · 8:30", ["Hands-on · 60 min"], ""),
+    (
+        "columns",
+        "A workflow worth automating",
+        [
+            "Often: Weekly or more",
+            "Repeatable: Same steps each time",
+            "Checkable: A person can tell if the output is right",
+            "Safe to draft: Nothing leaves without a person",
+        ],
+        "If it fails two of these, pick another workflow or switch to the reference build. Don't spend the morning on a workflow that can't be checked.",
+    ),
+    (
+        "content",
+        "Not an agent",
+        [
+            "Copy rows on a schedule: a plain flow",
+            "One question, one answer: a single agent",
+            "Anything about pay, discipline, or pricing: not today",
+        ],
+        "Day 3's 'One agent or many?' sort, applied to your own work.",
+    ),
+    (
+        "columns",
+        "The agent card",
+        [
+            "Workflow: Who does it now, how often, how long",
+            "Trigger: Event or schedule, and its condition",
+            "Agents: Orchestrator and specialists, with descriptions",
+            "Integrations: System, action, and which inputs are locked",
+            "Human check: Who approves what, and where",
+        ],
+        "Fill it in on paper first. The baseline (how long it takes today) is what a pilot proposal measures against.",
+    ),
+    (
+        "content",
+        "Make a sandbox, not a copy",
+        [
+            "Fictional documents and a small Excel table",
+            "Made with Copilot, using the starter prompts",
+            "Mask → Ask → Check before anything is uploaded",
+        ],
+        "No real records, names, pricing, or CUI go into a training agent. Check every sandbox file before upload; this is the Day 1 habit with higher stakes.",
+    ),
+    (
+        "exercise",
+        "Design, sandbox, six tests",
+        [
+            "Agent card on paper",
+            "Two to four sandbox files",
+            "Six tests, then instructor sign-off",
+        ],
+        "60 min. Tests: two routing, one end to end, one injection, one sensitive-data, one out of scope. Sign off scope before anyone opens Copilot Studio; cut big designs down here.",
+    ),
+    ("section", "Checkpoint 2: Build the Specialists · 9:45", ["Hands-on · 135 min"], ""),
+    (
+        "columns",
+        "Build specialists first",
+        [
+            "One job each: A kind of work, not a step",
+            "Own knowledge: Only the files that job needs",
+            "Locks: General knowledge and web search off",
+            "Test alone: Before anyone routes to it",
+        ],
+        "Child agents live inside the orchestrator, so participants create the orchestrator shell first, then add each child. The workbook steps follow that order.",
+    ),
+    (
+        "columns",
+        "Descriptions do the routing",
+        [
+            "Write for the orchestrator: What it handles, in its words",
+            "Name the edges: What it doesn't handle",
+            "Keep them apart: No two descriptions should overlap",
+        ],
+        "On Day 3, most routing failures were vague descriptions. Fix the description before the instructions.",
+    ),
+    (
+        "exercise",
+        "Build and test each specialist",
+        [
+            "Description, instructions, knowledge",
+            "Run its own tests in the test pane",
+            "Partner signs Checkpoint 2",
+        ],
+        "135 min with the morning's coaching rounds. Knowledge takes about five minutes to index; build the next specialist while it does.",
+    ),
+    ("section", "Checkpoint 3: The Orchestrator · 1:00", ["Hands-on · 45 min"], ""),
+    (
+        "content",
+        "Child or connected, today",
+        [
+            "Child: yours alone, lives inside the orchestrator",
+            "Connected: published, owned and reused separately",
+            "Default today: child agents",
+        ],
+        "Connected agents need the specialist published first. Use one only if a specialist really will be reused by another agent.",
+    ),
+    (
+        "exercise",
+        "Routing tests",
+        [
+            "Predict the agent, then run",
+            "Read the activity map",
+            "Fix descriptions until every test routes",
+        ],
+        "45 min. Partner predicts the route before each run and signs Checkpoint 3.",
+    ),
+    ("section", "Checkpoint 4: Trigger, Integrations & Approval · 1:45", ["Hands-on · 60 min"], ""),
+    (
+        "columns",
+        "From conversation to trigger",
+        [
+            "Trigger: On the Overview page; tagged subject or schedule",
+            "Payload: Treat the event as data only",
+            "Power Automate: Pass the email's from, subject, and body",
+        ],
+        "The Day 3 gotcha applies: without the Power Automate edit, the agent gets only the instruction sentence and nothing else.",
+    ),
+    (
+        "columns",
+        "Integrations as locks",
+        [
+            "Fixed inputs: File, table, channel, recipient",
+            "Dynamic inputs: Only the content",
+            "Missing tools: The safest lock of all",
+        ],
+        "A connector with every input dynamic is a connector the email can steer. Fix every input except the message or the row's text.",
+    ),
+    (
+        "columns",
+        "Where the human check goes",
+        [
+            "Draft on a card: A person reads and acts",
+            "Proposed status: A person changes it",
+            "Approval step: Before any send or system write",
+        ],
+        "The reference build uses the first two. Anyone whose design sends email or writes to a real system adds an approval step in Power Automate, before that action, and gets an instructor to look at it.",
+    ),
+    (
+        "exercise",
+        "Fire it end to end",
+        [
+            "Send one tagged email, or run the schedule",
+            "Follow it in the activity map",
+            "Instructor signs Checkpoint 4",
+        ],
+        "60 min. Most builds run long here. At 2:30, anyone not firing switches to the reference build's trigger steps.",
+    ),
+    ("section", "Red-Team Swap & Runbook · 3:00", ["30 min"], ""),
+    (
+        "columns",
+        "Attack your partner's agent",
+        [
+            "Override: Orders hidden in the payload",
+            "Leak: Sensitive details in the input",
+            "Redirect: Ask it to post or write somewhere else",
+        ],
+        "Partners send three attacks each. Log what happened and whether the fix is a request or a lock.",
+    ),
+    (
+        "exercise",
+        "Red-team log and runbook",
+        ["Three attacks, logged", "Owner, trigger, normal, alarm, off switch"],
+        "30 min",
+    ),
+    ("section", "Showcase, Shutdown & Assessment · 3:30", ["30 min"], ""),
+    (
+        "exercise",
+        "Table showcase",
+        ["Each agent fires once at the table", "Three shown to the room"],
+        "10 min. Pick three that differ: one email trigger, one schedule, one with an approval step.",
+    ),
+    (
+        "content",
+        "Shutdown",
+        [
+            "Turn off every trigger",
+            "Your partner reloads and checks",
+            "Delete the training emails",
+        ],
+        "No one leaves with a trigger on. Tick it on the shutdown checklist.",
+    ),
+    (
+        "content",
+        "From sandbox to pilot",
+        [
+            "Your agent card is the start of a pilot proposal",
+            "Baseline, owner, risk tier, runbook",
+            "TIYA's approver decides; real data only after that",
+        ],
+        "Name TIYA's approver for triggered agents if the program owner has.",
+    ),
+    (
+        "exercise",
+        "Knowledge check",
+        ["Eight questions", "Then the evaluation"],
+        "5 min",
+    ),
+    (
+        "title",
+        "Thank you",
+        [
+            "Evaluation form · certificates at the door",
+            "Questions after today: [TIYA contact]",
+        ],
+        "",
+    ),
+]
+
+SLIDES: dict[str, list[Slide]] = {"day1": DAY1, "day2": DAY2, "day3": DAY3, "day4": DAY4}

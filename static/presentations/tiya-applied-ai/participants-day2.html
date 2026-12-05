@@ -259,12 +259,18 @@ td ul { padding-left: 18px; display: grid; gap: 2px; }
   body { font-size: 11pt; }
   .mast, .foot, .slide.section { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .part.day { break-before: page; }
-  .card, .cue, .sample, .light, .slide, .prompt, .canvas { break-inside: avoid; }
+  .card, .cue, .sample, .light, .slide, .prompt, .canvas, .loop, .flag { break-inside: avoid; }
   /* Grid lists overlap when a row splits across pages in Chrome; print them as blocks, items kept whole. */
   .prose ul, .prose ol, .list { display: block; }
+  /* The same holds for the page's stacking grids: a kept-whole child pushed to the next page leaves
+     a blank page and the following rows drawn over it. Print them as blocks, the gaps as margins. */
+  main.wrap, .part, .block { display: block; }
+  main.wrap > * + * { margin-top: 56px; }
+  .part > * + * { margin-top: 28px; }
+  .block > * + * { margin-top: 18px; }
   .prose li, .list li { margin-bottom: 6px; break-inside: avoid; }
   tr { break-inside: avoid; }
-  .part-head { break-after: avoid; }
+  .part-head, h2, h3, h4 { break-after: avoid; }
   .toc { display: none; }
 }
 
@@ -344,7 +350,7 @@ kbd { font-family: var(--f-mono); font-size: 12px; border: 1px solid var(--rule)
     <div class="docs">
       <div class="doc">
         <div><h3>Day 2 workbook</h3><p>A one-page Day 1 review, then the agent designs, builds, test plans, and governance worksheets.</p></div>
-        <div class="btns"><a class="btn primary" href="participant-workbook-day2.html">View</a><a class="btn" href="downloads/participant-workbook-day2.pdf" download>PDF <small>509 KB</small></a></div>
+        <div class="btns"><a class="btn primary" href="participant-workbook-day2.html">View</a><a class="btn" href="downloads/participant-workbook-day2.pdf" download>PDF <small>510 KB</small></a></div>
       </div>
       <div class="doc">
         <div><h3>Day 2 agenda</h3><p>The schedule, learning outcomes, and logistics.</p></div>
