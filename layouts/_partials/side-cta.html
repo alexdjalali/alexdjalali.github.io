@@ -1,0 +1,22 @@
+{{- /* A side's calls to action, from its front matter `cta` list (ADR-0011). Usage: partial "side-cta.html" <cta list>.
+     Each item has a `label`, an optional Font Awesome solid `icon`, `solid` for the filled button, and a `url`:
+     "booking" (params.bookingURL), "email" (a mailto to params.email, with an optional `subject`), a site path,
+     or an absolute URL. External targets open in a new tab. A missing label or url stops the build. */ -}}
+<div class="side-cta">
+  {{- range . -}}
+    {{- if not (and .label .url) }}{{ errorf "side-cta: each call to action needs a label and a url; got %v" . }}{{ end -}}
+    {{- $href := .url -}}
+    {{- $external := false -}}
+    {{- if eq .url "booking" -}}
+      {{- $href = site.Params.bookingURL -}}{{- $external = true -}}
+    {{- else if eq .url "email" -}}
+      {{- $href = printf "mailto:%s" site.Params.email -}}
+      {{- with .subject }}{{ $href = printf "%s?subject=%s" $href (replace (urlquery .) "+" "%20") }}{{ end -}}
+    {{- else if hasPrefix .url "http" -}}
+      {{- $external = true -}}
+    {{- else -}}
+      {{- $href = .url | relURL -}}
+    {{- end }}
+  <a href="{{ $href | safeURL }}" class="btn{{ if .solid }} btn--solid{{ end }}"{{ if $external }} target="_blank" rel="noopener noreferrer"{{ end }}>{{ with .icon }}<i class="fa-solid {{ . }}" aria-hidden="true"></i> {{ end }}{{ .label }}</a>
+  {{- end }}
+</div>

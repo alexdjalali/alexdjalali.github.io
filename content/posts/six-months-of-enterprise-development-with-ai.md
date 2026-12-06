@@ -6,6 +6,7 @@ description: "What six months, 1,200 commits and 594 stories of building a produ
 images:
   - "images/og/six-months-of-enterprise-development-with-ai.png"
 tags: ["ai", "software-engineering", "architecture", "process"]
+sides: ["business"]
 keywords: ["ai software development", "lessons learned", "guardrails", "static analysis", "claude code", "skills", "infrastructure drift", "ai coding agents"]
 series: ["AI-Assisted Engineering"]
 ---

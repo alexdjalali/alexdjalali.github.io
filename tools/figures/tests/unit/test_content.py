@@ -200,6 +200,32 @@ def test_posts_book_numbering_matches_hugo_menu_sort(tmp_path: Path, books: list
     assert load_site(tmp_path).posts_book == expected
 
 
+_SHARED = "[languages.en.menu.main.params]\nshared = true\n"
+
+
+@pytest.mark.parametrize(
+    ("books", "expected"),
+    [
+        ([_book("Business", "b/", 1), _book("Writing", "posts/", 2) + _SHARED], "Writing"),
+        (
+            [_book("Shared", "s/", 1) + _SHARED, _book("A", "a/", 2), _book("Writing", "posts/", 3)],
+            "Book II · Writing",
+        ),
+    ],
+    ids=["shared-posts-entry", "shared-entry-not-counted"],
+)
+def test_posts_book_skips_shared_entries(tmp_path: Path, books: list[str], expected: str) -> None:
+    """A shared main-menu entry (``params.shared``) carries no numeral and takes no Book number.
+
+    Why this test is important: the header numbers only the three sides (ADR-0011); a post card
+    that still counted Writing would read ``Book IV · Writing`` against a nav that says ``Writing``.
+    What it tests: a shared posts entry yields its bare name, and a shared entry before a numbered
+    posts entry does not advance the count.
+    """
+    (tmp_path / "hugo.toml").write_text(_SITE + "".join(books), encoding="utf-8")
+    assert load_site(tmp_path).posts_book == expected
+
+
 def test_posts_book_found_by_page_ref(tmp_path: Path) -> None:
     """A Book that points at the posts section with ``pageRef`` is found like one with ``url``."""
     toml = _SITE + '[[languages.en.menu.main]]\nname = "Writing"\nweight = 1\npageRef = "/posts"\n'
@@ -259,6 +285,30 @@ def test_page_cards_read_kicker_headline_and_figure_from_front_matter(tmp_path: 
     assert page_cards(tmp_path) == {
         "about": PageCard(kicker="Book IV.", headline="About: {homes} homes.", figure="pages/lifeline")
     }
+
+
+def test_page_cards_include_side_landing_pages(tmp_path: Path) -> None:
+    """A side's landing page (``sides/<side>/_index.md``) gets a card keyed by its folder; drafts don't.
+
+    Why this test is important: the three landing pages live below ``content/``, where the top-level
+    scan never looked, so without this they would share the default image.
+    What it tests: ``business`` gets its card, a draft side is skipped, and a side page missing its
+    kicker fails naming ``sides/<side>/_index.md``.
+    """
+    for side, extra in (("business", ""), ("teaching", "draft: true\n")):
+        (tmp_path / "sides" / side).mkdir(parents=True)
+        (tmp_path / "sides" / side / "_index.md").write_text(
+            f'---\ntitle: T\nkicker: "Book I."\nheadline: "H."\ncard: pages/scout\n{extra}---\n',
+            encoding="utf-8",
+        )
+    assert page_cards(tmp_path) == {
+        "business": PageCard(kicker="Book I.", headline="H.", figure="pages/scout")
+    }
+    (tmp_path / "sides" / "business" / "_index.md").write_text(
+        '---\ntitle: T\nheadline: "H."\ncard: pages/scout\n---\n', encoding="utf-8"
+    )
+    with pytest.raises(ValueError, match="sides/business/_index.md"):
+        page_cards(tmp_path)
 
 
 def test_page_card_without_a_headline_is_an_error(tmp_path: Path) -> None:

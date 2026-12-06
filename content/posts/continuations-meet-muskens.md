@@ -7,6 +7,7 @@ description: "That a degree-free semantics for English comparatives can be built
 images:
   - "images/og/continuations-meet-muskens.png"
 tags: ["formal-semantics", "nlp"]
+sides: ["academic"]
 keywords: ["comparatives", "continuations", "muskens", "tt2", "relational type theory", "lambek calculus", "categorial grammar", "comparative deletion", "trans-world scales", "degree semantics", "cresswell", "barker and shan"]
 ---
 

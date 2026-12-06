@@ -6,6 +6,7 @@ description: "That strict layer boundaries, enforced by the directory structure 
 images:
   - "images/og/the-ideal-repository-structure.png"
 tags: ["architecture", "design-patterns", "go", "python"]
+sides: ["business"]
 keywords: ["repository structure", "layered architecture", "clean architecture", "monorepo", "dependency injection", "interfaces", "go", "python"]
 series: ["Software Architecture"]
 ---

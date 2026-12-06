@@ -6,7 +6,7 @@ type: "projects"
 description: "Systems built by AJ Djalali spanning distributed search, NLP pipelines, and large-scale data infrastructure."
 images:
   - "images/og/pages/projects.png"
-kicker: "Book III. · Systems"
+kicker: "Book I. · Systems"
 headline: "Systems: nine constructions, present and past."
 card: "projects/knowledge-engine-toolkit"
 ---

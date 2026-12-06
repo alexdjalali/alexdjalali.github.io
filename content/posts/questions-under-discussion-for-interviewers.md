@@ -6,6 +6,7 @@ description: "Formal pragmatics has spent three decades describing the bookkeepi
 images:
   - "images/og/questions-under-discussion-for-interviewers.png"
 tags: ["formal-semantics", "nlp", "ai"]
+sides: ["academic", "business"]
 keywords: ["question under discussion", "qud", "discourse structure", "dialogue management", "information state update", "d-trees", "kos", "godis", "potential questions", "at-issue content", "llm interviewer", "follow-up questions"]
 ---
 

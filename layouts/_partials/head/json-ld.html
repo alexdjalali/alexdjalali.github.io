@@ -106,7 +106,10 @@
 {{- end -}}
 
 {{- if not .IsHome -}}
-{{/* All non-home pages: BreadcrumbList schema */}}
+{{/* All non-home pages: BreadcrumbList schema. The parent step is skipped when the parent is
+     home or is not rendered (the `sides` list, ADR-0011, has no permalink). Regular and term pages end with
+     their own item. */}}
+{{- $parent := and .Parent (ne .Parent.RelPermalink "") (ne .Parent.RelPermalink "/") -}}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -118,8 +121,7 @@
       "name": "Home",
       "item": "{{ .Site.BaseURL }}"
     }
-    {{- if .Parent }}
-    {{- if ne .Parent.RelPermalink "/" }},
+    {{- if $parent }},
     {
       "@type": "ListItem",
       "position": 2,
@@ -127,11 +129,10 @@
       "item": "{{ .Parent.Permalink }}"
     }
     {{- end }}
-    {{- end }}
-    {{- if .IsPage }},
+    {{- if or .IsPage (eq .Kind "term") }},
     {
       "@type": "ListItem",
-      "position": {{ if and .Parent (ne .Parent.RelPermalink "/") }}3{{ else }}2{{ end }},
+      "position": {{ if $parent }}3{{ else }}2{{ end }},
       "name": "{{ .Title }}",
       "item": "{{ .Permalink }}"
     }

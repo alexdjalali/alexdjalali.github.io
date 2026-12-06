@@ -7,7 +7,7 @@ layout: "page-avatar"
 description: "Transparency about AI usage on this site."
 images:
   - "images/og/pages/ai-disclaimer.png"
-kicker: "Book IV. · AI disclosure"
+kicker: "About · AI disclosure"
 headline: "AI disclosure: the author and Claude overlap."
 card: "pages/ai-venn"
 ---

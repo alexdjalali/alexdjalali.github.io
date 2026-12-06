@@ -6,6 +6,7 @@ description: "Git worktrees were a niche feature until coding agents made it nor
 images:
   - "images/og/one-checkout-per-story.png"
 tags: ["developer-tools", "software-engineering", "process", "claude", "ai"]
+sides: ["business"]
 keywords: ["git worktree", "parallel development", "coding agents", "claude code", "cherry-pick", "integration branch", "docker compose project name", "gitignore", "testcontainers"]
 series: ["AI-Assisted Engineering"]
 ---

@@ -2,6 +2,7 @@
 
 **Date**: 2026-11-29
 **Status**: Accepted
+**Superseded in part by**: [ADR-0011](0011-three-sides-business-teaching-academic.md) (Patents moves from Research to Business; the page itself stands)
 **Deciders**: a.j.djalali
 
 ## Context

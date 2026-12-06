@@ -6,6 +6,7 @@ description: "Why a repository's twelve hundred markdown files now have three re
 images:
   - "images/og/your-docs-are-a-corpus-now.png"
 tags: ["ai", "software-engineering", "developer-tools", "architecture", "claude"]
+sides: ["business"]
 keywords: ["open knowledge format", "okf", "rag", "retrieval augmented generation", "backstage", "techdocs", "mcp server", "docs as code", "dogfooding", "claude code", "ai coding agents"]
 series: ["AI-Assisted Engineering"]
 ---

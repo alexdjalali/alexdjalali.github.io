@@ -6,6 +6,7 @@ description: "Bring-your-own-cloud deployment looks like an infrastructure probl
 images:
   - "images/og/one-row-per-cloud.png"
 tags: ["architecture", "distributed-systems", "system-design", "reliability"]
+sides: ["business"]
 keywords: ["bring your own cloud", "byoc", "multi-account aws", "environment descriptor", "single source of truth", "gitops", "argo cd applicationset", "external-dns", "twelve-factor config", "normalization"]
 series: ["Software Architecture"]
 ---

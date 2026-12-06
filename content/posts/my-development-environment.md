@@ -6,6 +6,7 @@ description: "A tour of my macOS setup (zsh, Neovim, tmux and 80-odd command-lin
 images:
   - "images/og/my-development-environment.png"
 tags: ["developer-tools"]
+sides: ["business"]
 keywords: ["development environment", "dotfiles", "neovim", "tmux", "macos setup"]
 ---
 

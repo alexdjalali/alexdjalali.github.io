@@ -6,6 +6,7 @@ description: "How seventeen slash commands, seven templates and three model tier
 images:
   - "images/og/anatomy-of-an-ai-engineering-system.png"
 tags: ["ai", "software-engineering", "developer-tools", "claude", "architecture"]
+sides: ["business"]
 keywords: ["claude code", "ai skills", "software development lifecycle", "prompt engineering", "slash commands", "ai-assisted development"]
 series: ["AI-Assisted Engineering"]
 ---

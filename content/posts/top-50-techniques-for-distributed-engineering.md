@@ -6,6 +6,7 @@ description: "That nearly every distributed system is built from the same fifty 
 images:
   - "images/og/top-50-techniques-for-distributed-engineering.png"
 tags: ["distributed-systems", "system-design", "architecture", "reliability", "go", "python"]
+sides: ["business"]
 keywords: ["distributed systems", "system design", "sharding", "consistent hashing", "caching", "idempotency", "saga pattern", "circuit breaker", "backpressure", "quorum", "CAP theorem", "rate limiting", "event sourcing", "go", "python"]
 series: ["Software Architecture"]
 ---

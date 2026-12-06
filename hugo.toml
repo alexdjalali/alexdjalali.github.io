@@ -36,15 +36,19 @@ inline = [["$", "$"], ["\\(", "\\)"]]
 [taxonomies]
   tag = "tags"
   series = "series"
+  side = "sides"  # ADR-0011: every post lists one or more of params.sides; each term page is a side's landing page
 
 [sitemap]
   changeFreq = "monthly"
   priority = 0.5
 
 [params]
-bookingURL = "https://calendly.com/alex-djalali/30min"  # "Book a Call" target on home and footer
+bookingURL = "https://calendly.com/alex-djalali/30min"  # "Book a Call": Business door card, /business/, /consulting/, footer
+email = "alex.djalali@gmail.com"  # "Get in Touch" mailto target; also the speaking and teaching inquiries
 definitionLabel = "Definition 1."
 definition = "A blog is a set of propositions about language, machines, and the systems between them."
+# The signature claim under the postulates on Home (ADR-0011): one sentence, in A.J.'s voice.
+thesis = "When machines write most of the code, the engineering that matters is saying precisely what you mean (which, conveniently, is what linguists have been studying all along)."
 author = "a.j.djalali+claude"
 displayName = "a.j.djalali"
 description = "a.j.djalali's personal blog"
@@ -54,6 +58,8 @@ avatarURL = "images/portrait.png"
 info = ["AI Strategy Advisor"]
 dateFormat = "January 2, 2006"
 since = 2026
+# The three sides (ADR-0011), in menu order: the only values a post's or talk's `sides` may hold.
+sides = ["business", "teaching", "academic"]
 customJS = ["js/collapsible-code.js", "js/reading-progress.js", "js/share.js", "js/search.js", "js/publication-abstract.js", "js/back-to-top.js", "js/card-deck.js", "js/reveal.js", "js/topic-filter.js"]
 favicon_32 = "images/favicon-32x32.png"
 favicon_16 = "images/favicon-16x16.png"
@@ -88,74 +94,107 @@ connectsrc = ["'self'", "https://www.google-analytics.com", "https://www.googlet
 [languages.en]
 languageName = "English"
 
-# Primary navigation: four Books; `match` lists the URL prefixes that mark a Book active.
+# Primary navigation (ADR-0011): the three sides, numbered I.–III. in params.sides order, then the
+# shared Writing and About (`shared = true`: no numeral). `match` lists the URL prefixes that mark an
+# entry active; children form its sub-nav.
+
+[[languages.en.menu.main]]
+identifier = "business"
+name = "Business"
+weight = 1
+url = "business/"
+[languages.en.menu.main.params]
+match = ["/business/", "/consulting/", "/projects/", "/patents/"]
+
+[[languages.en.menu.main]]
+identifier = "teaching"
+name = "Teaching"
+weight = 2
+url = "teaching/"
+[languages.en.menu.main.params]
+match = ["/teaching/", "/courses/"]
+
+[[languages.en.menu.main]]
+identifier = "academic"
+name = "Academic"
+weight = 3
+url = "academic/"
+[languages.en.menu.main.params]
+match = ["/academic/", "/publications/"]
 
 [[languages.en.menu.main]]
 identifier = "writing"
 name = "Writing"
-weight = 1
+weight = 4
 url = "posts/"
 [languages.en.menu.main.params]
+shared = true
 match = ["/posts/", "/tags/", "/series/", "/archives/"]
-
-[[languages.en.menu.main]]
-identifier = "research"
-name = "Research"
-weight = 2
-url = "publications/"
-[languages.en.menu.main.params]
-match = ["/publications/", "/presentations/", "/patents/"]
-
-[[languages.en.menu.main]]
-identifier = "projects"
-name = "Projects"
-weight = 3
-url = "projects/"
-[languages.en.menu.main.params]
-match = ["/projects/", "/courses/"]
 
 [[languages.en.menu.main]]
 identifier = "about"
 name = "About"
-weight = 4
+weight = 5
 url = "about/"
 [languages.en.menu.main.params]
-match = ["/about/", "/consulting/", "/cv/", "/media/", "/gear/", "/ai-disclaimer/"]
+shared = true
+match = ["/about/", "/cv/", "/presentations/", "/media/", "/gear/", "/ai-disclaimer/"]
 
 [[languages.en.menu.main]]
-identifier = "publications"
-parent = "research"
-name = "Publications"
+identifier = "business-overview"
+parent = "business"
+name = "Overview"
 weight = 1
-url = "publications/"
+url = "business/"
 
 [[languages.en.menu.main]]
-identifier = "talks"
-parent = "research"
-name = "Talks"
+identifier = "consulting"
+parent = "business"
+name = "Consulting"
 weight = 2
-url = "presentations/"
-
-[[languages.en.menu.main]]
-identifier = "patents"
-parent = "research"
-name = "Patents"
-weight = 3
-url = "patents/"
+url = "consulting/"
 
 [[languages.en.menu.main]]
 identifier = "systems"
-parent = "projects"
+parent = "business"
 name = "Systems"
-weight = 1
+weight = 3
 url = "projects/"
 
 [[languages.en.menu.main]]
+identifier = "patents"
+parent = "business"
+name = "Patents"
+weight = 4
+url = "patents/"
+
+[[languages.en.menu.main]]
+identifier = "teaching-overview"
+parent = "teaching"
+name = "Overview"
+weight = 1
+url = "teaching/"
+
+[[languages.en.menu.main]]
 identifier = "courses"
-parent = "projects"
+parent = "teaching"
 name = "Courses"
 weight = 2
 url = "courses/"
+
+[[languages.en.menu.main]]
+identifier = "academic-overview"
+parent = "academic"
+name = "Overview"
+weight = 1
+url = "academic/"
+
+[[languages.en.menu.main]]
+identifier = "publications"
+parent = "academic"
+name = "Publications"
+weight = 2
+url = "publications/"
 
 [[languages.en.menu.main]]
 identifier = "about-me"
@@ -165,18 +204,18 @@ weight = 1
 url = "about/"
 
 [[languages.en.menu.main]]
-identifier = "consulting"
-parent = "about"
-name = "Consulting"
-weight = 2
-url = "consulting/"
-
-[[languages.en.menu.main]]
 identifier = "resume"
 parent = "about"
 name = "Resume"
-weight = 3
+weight = 2
 url = "cv/"
+
+[[languages.en.menu.main]]
+identifier = "talks"
+parent = "about"
+name = "Talks"
+weight = 3
+url = "presentations/"
 
 [[languages.en.menu.main]]
 identifier = "media"

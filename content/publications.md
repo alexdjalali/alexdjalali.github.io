@@ -6,7 +6,7 @@ type: "publications"
 description: "Academic publications by AJ Djalali covering NLP, formal semantics, natural logic, discourse, and natural language interfaces for data visualization."
 images:
   - "images/og/pages/publications.png"
-kicker: "Book II."
+kicker: "Book III. · Publications"
 headline: "Research: formal semantics, natural logic, and language interfaces for data."
 card: "pages/research-output"
 ---

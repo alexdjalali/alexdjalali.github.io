@@ -1,7 +1,7 @@
 {{ define "title" }}Series: {{ .Title | title }} · {{ .Site.Title }}{{ end }}
 {{ define "content" }}
 <section class="page-hero list-page">
-  <p class="kicker">Book I. · Series</p>
+  <p class="kicker">Writing · Series</p>
   <h1 class="display">{{ partial "rise.html" (.Title | title) }}</h1>
   {{ with .Content }}<div class="prose">{{ . }}</div>{{ end }}
   <ol class="series-post-list">

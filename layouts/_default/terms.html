@@ -1,7 +1,7 @@
 {{ define "title" }}{{ .Title | title }} · {{ .Site.Title }}{{ end }}
 {{ define "content" }}
 <section class="page-hero list-page">
-  <p class="kicker">Book I. · {{ .Title | title }}</p>
+  <p class="kicker">Writing · {{ .Title | title }}</p>
   <h1 class="display">{{ partial "rise.html" (.Title | title) }}</h1>
   {{ with .Content }}<div class="prose">{{ . }}</div>{{ end }}
   {{ $type := .Type }}

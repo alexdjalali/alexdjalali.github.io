@@ -6,6 +6,7 @@ description: "Why logging, metrics, retry and circuit breaking belong in wrapper
 images:
   - "images/og/decorator-pattern-observability-resilience.png"
 tags: ["architecture", "design-patterns", "reliability"]
+sides: ["business"]
 keywords: ["decorator pattern", "observability", "resilience", "design patterns", "python", "go"]
 series: ["Software Architecture"]
 ---

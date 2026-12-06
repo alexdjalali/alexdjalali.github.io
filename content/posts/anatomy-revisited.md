@@ -6,6 +6,7 @@ description: "A hundred-odd commits after I took my Claude Code skills apart in 
 images:
   - "images/og/anatomy-revisited.png"
 tags: ["ai", "software-engineering", "developer-tools", "claude", "process"]
+sides: ["business"]
 keywords: ["claude code", "ai skills", "agent workflow", "context window", "code generation", "git worktree", "worktrunk", "quality gates", "ai-assisted development"]
 series: ["AI-Assisted Engineering"]
 ---

@@ -5,6 +5,9 @@
       "numberOfRuns": 3,
       "url": [
         "http://localhost/index.html",
+        "http://localhost/business/index.html",
+        "http://localhost/teaching/index.html",
+        "http://localhost/academic/index.html",
         "http://localhost/posts/one-query-language-from-filter-chip-to-chart/index.html",
         "http://localhost/projects/index.html",
         "http://localhost/courses/index.html",

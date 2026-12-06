@@ -1,0 +1,18 @@
+/* Side landing pages (ADR-0011): pitch, calls to action, the side's pages, its writing; and the
+   "Read by side" row on Writing. Hero, section titles and the card grid reuse article.css and home.css. */
+
+.side-pitch { padding: 3rem 0 0; }
+.side-pitch > :first-child { margin-top: 0; }
+
+.side-cta { display: flex; flex-wrap: wrap; gap: .75rem; padding: 2rem 0 3.5rem; }
+
+.side-pages, .side-writing { padding: 3rem 0; border-top: 1px solid var(--black); }
+.side-pages__list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(19rem, 100%), 1fr)); gap: 2rem 3rem; margin: 0; padding: 0; list-style: none; }
+.side-pages__item { display: flex; flex-direction: column; gap: .5rem; padding-top: 1rem; border-top: 1px solid var(--rule); }
+.side-pages__link { align-self: flex-start; font-family: var(--font-display); font-size: 1.5rem; font-weight: 300; border-bottom: 1px solid transparent; }
+.side-pages__link:hover { border-bottom-color: var(--red); }
+
+.side-feed { margin: 3rem 0 0; }
+
+.side-links { margin: 1.5rem 0 0; color: var(--ink-3); }
+.side-links a { color: var(--black); }

@@ -6,6 +6,7 @@ description: "Agile's values still hold, but its practices were tuned for a worl
 images:
   - "images/og/rethinking-agile-in-the-age-of-ai.png"
 tags: ["ai", "software-engineering", "process"]
+sides: ["business"]
 keywords: ["agile and ai", "rethinking agile", "story points", "ai estimation", "definition of done", "code review sampling", "agile manifesto"]
 series: ["AI-Assisted Engineering"]
 ---

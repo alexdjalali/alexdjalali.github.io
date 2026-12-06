@@ -15,29 +15,34 @@
   </div>
 </section>
 
-<section class="consulting" aria-labelledby="consulting-title">
-  <p class="consulting__line" id="consulting-title">
-    Available for consulting: AI product &amp; engineering, enterprise AI transformation, and board &amp; executive advisory.
-  </p>
-  <p class="consulting__proof">I've built AI products from the research lab to acquisition: Ask Data at Tableau, and PerceptivePanda, which Zapier acquired.</p>
-  <div class="consulting__cta">
-    <a href="{{ site.Params.bookingURL }}" class="btn btn--solid" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-calendar-check" aria-hidden="true"></i> Book a Call</a>
-    <a href="mailto:alex.djalali@gmail.com" class="btn"><i class="fa-solid fa-envelope" aria-hidden="true"></i> Get in Touch</a>
-    <a href="{{ "consulting/" | relURL }}" class="ul label consulting__more">What I offer →</a>
-  </div>
-  <div class="consulting__trust">
-    <p class="label">Trusted By</p>
-    <p class="consulting__names">
-      {{- range $i, $org := hugo.Data.trusted }}{{ if $i }}<span class="consulting__sep" aria-hidden="true">·</span>{{ end }}<a href="{{ $org.url }}" class="consulting__name" target="_blank" rel="noopener noreferrer">{{ $org.name }}</a>{{ end -}}
-    </p>
-  </div>
+<p class="thesis"><span class="label">Thesis.</span> {{ site.Params.thesis }}</p>
+
+{{- /* The door (ADR-0011): one card per side in params.sides order, each read from its landing page's
+     front matter (door_pitch, door_proof with {papers} and {patents} filled from research.json, cta). */ -}}
+{{- $glyphs := slice (dict "shape" "circle" "color" "red") (dict "shape" "square" "color" "yellow") (dict "shape" "triangle" "color" "blue") }}
+<section class="door" aria-labelledby="door-title">
+  <h2 id="door-title" class="visually-hidden">Three sides</h2>
+  {{- range $i, $side := site.Params.sides }}
+  {{- with site.GetPage (printf "/sides/%s" $side) }}
+  {{- $proof := replace (replace (.Params.door_proof | default "") "{papers}" (string $research.papers)) "{patents}" (string $research.patents) }}
+  <article class="card door__card">
+    {{ partial "glyph.html" (index $glyphs (mod $i (len $glyphs))) }}
+    <p class="label door__book">Book {{ partial "roman.html" (add $i 1) }}</p>
+    <h3 class="door__title"><a href="{{ .RelPermalink }}" class="ttl ul">{{ .Title }}</a></h3>
+    <p class="door__pitch">{{ .Params.door_pitch }}</p>
+    {{ with $proof }}<p class="door__proof">{{ . }}</p>{{ end }}
+    {{ partial "side-cta.html" .Params.cta }}
+  </article>
+  {{- else }}{{ errorf "home: side %q has no landing page (content/sides/%s/_index.md)" $side $side }}
+  {{- end }}
+  {{- end }}
 </section>
 
 <div aria-hidden="true" class="rule-black"></div>
 
 <section aria-labelledby="props" class="home-props">
   <div class="section-title">
-    <h2 id="props">Book I. &nbsp;Propositions</h2>
+    <h2 id="props">Writing</h2>
     <a href="{{ "posts/" | relURL }}" class="ul label">All {{ partial "roman.html" (len $posts) }} →</a>
   </div>
   <div class="card-grid">
@@ -45,22 +50,4 @@
     {{ partial "prop-card.html" . }}
     {{- end }}
   </div>
-</section>
-
-<section class="corollaries">
-  <a href="{{ "publications/" | relURL }}" class="card corollary">
-    {{ partial "glyph.html" (dict "shape" "circle" "color" "red") }}
-    <span><span class="label corollary__book">Book II</span><span class="ttl corollary__name">Research</span>
-    <span class="corollary__desc">{{ $research.papers }} papers, a dissertation, {{ $research.patents }} patents</span></span>
-  </a>
-  <a href="{{ "projects/" | relURL }}" class="card corollary">
-    {{ partial "glyph.html" (dict "shape" "square" "color" "yellow") }}
-    <span><span class="label corollary__book">Book III</span><span class="ttl corollary__name">Projects</span>
-    <span class="corollary__desc">Systems from Ask Data to open source, and courses taught</span></span>
-  </a>
-  <a href="{{ "about/" | relURL }}" class="card corollary">
-    {{ partial "glyph.html" (dict "shape" "triangle" "color" "blue") }}
-    <span><span class="label corollary__book">Book IV</span><span class="ttl corollary__name">About</span>
-    <span class="corollary__desc">{{ len hugo.Data.locations }} homes, one Indian Scout</span></span>
-  </a>
 </section>

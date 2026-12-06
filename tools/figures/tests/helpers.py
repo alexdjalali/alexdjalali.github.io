@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import re
+import shutil
+import subprocess
 from html.parser import HTMLParser
 from pathlib import Path
 
@@ -64,3 +66,32 @@ def nav_links(html: str) -> dict[str, list[str]]:
     parser = _NavLinks()
     parser.feed(html)
     return parser.navs
+
+
+def scratch_site(repo_root: Path, work: Path) -> Path:
+    """Copy enough of the site into ``work`` for ``hugo -s work`` to build it, and return ``work``.
+
+    Copies ``layouts``, ``assets``, ``data`` and ``i18n``, the posts, and ``content/sides`` when it
+    exists (posts carry sides, so their term pages must come along). Git info is switched off
+    because the copy is not a repository.
+    """
+    for name in ("layouts", "assets", "data", "i18n"):
+        shutil.copytree(repo_root / name, work / name)
+    config = (repo_root / "hugo.toml").read_text(encoding="utf-8")
+    (work / "hugo.toml").write_text(
+        config.replace("enableGitInfo = true", "enableGitInfo = false"), encoding="utf-8"
+    )
+    shutil.copytree(repo_root / "content" / "posts", work / "content" / "posts")
+    sides = repo_root / "content" / "sides"
+    if sides.is_dir():
+        shutil.copytree(sides, work / "content" / "sides")
+    return work
+
+
+def hugo_build(site: Path) -> subprocess.CompletedProcess[str]:
+    """Run the real ``hugo`` on ``site`` into ``site/public`` and return the finished process."""
+    hugo = shutil.which("hugo")
+    assert hugo, "hugo is required"
+    return subprocess.run(
+        [hugo, "-s", str(site), "-d", str(site / "public")], capture_output=True, text=True, check=False
+    )

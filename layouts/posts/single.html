@@ -1,5 +1,6 @@
 {{ define "title" }}{{ .Title }} · {{ .Site.Title }}{{ end }}
 {{ define "content" }}
+{{- partial "sides-guard.html" (dict "where" .File.Path "sides" .Params.sides) -}}
 {{- $numeral := partial "numeral.html" . -}}
 <div class="reading-progress" id="reading-progress" role="progressbar" aria-label="Reading progress" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
 <article class="article">
@@ -8,7 +9,7 @@
       <div class="frame">{{ partial "figure.html" (dict "kind" "posts" "key" .File.ContentBaseName) }}</div>
     </div>
     <div class="article-hero__text">
-      <p class="kicker">Book I. · Proposition {{ $numeral }}.</p>
+      <p class="kicker">Proposition {{ $numeral }}.</p>
       <h1 class="display">{{ partial "rise.html" .Title }}</h1>
       {{ with .Description }}<p class="lede"><em>To prove:</em> {{ . }}</p>{{ end }}
       <div class="article-meta label">

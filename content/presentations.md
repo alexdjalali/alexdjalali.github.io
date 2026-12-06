@@ -6,7 +6,7 @@ type: "presentations"
 description: "Talks, courses and conference presentations by AJ Djalali, from AI-assisted software engineering and engineering discipline to formal semantics, countability and experimental pragmatics."
 images:
   - "images/og/pages/presentations.png"
-kicker: "Book II. · Talks"
+kicker: "About · Talks"
 headline: "Talks: the same argument, said out loud."
 card: "talks/enforcing-engineering-discipline"
 ---

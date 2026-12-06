@@ -6,6 +6,7 @@ description: "That the gap between writing code and engineering production syste
 images:
   - "images/og/professional-software-engineering-for-ai-and-distributed-systems.png"
 tags: ["software-engineering", "education", "distributed-systems", "ai", "architecture"]
+sides: ["teaching", "business"]
 keywords: ["software engineering course", "distributed systems", "AI engineering", "production systems", "graduate course", "architecture decision records", "trunk-based development", "clean architecture"]
 series: ["AI-Assisted Engineering"]
 ---

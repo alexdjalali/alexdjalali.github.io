@@ -3,7 +3,8 @@
 .projects-content { padding: 1rem 0 1rem; }
 .projects-content .project-card:last-child { border-bottom: 0; }
 .projects-content > h2 { margin: 3.5rem 0 1rem; padding-bottom: .5rem; border-bottom: 1px solid var(--black); font-size: clamp(2.25rem, 4vw, 3.25rem); font-weight: 200; }
-.projects-content > h2::before { content: "Book III. "; font-family: var(--font-label); font-size: .75rem; letter-spacing: .18em; text-transform: uppercase; color: var(--red); vertical-align: middle; }
+.projects-content > h2::before { content: "Book I. "; font-family: var(--font-label); font-size: .75rem; letter-spacing: .18em; text-transform: uppercase; color: var(--red); vertical-align: middle; }
+.courses-content > h2::before { content: "Book II. "; }  /* Courses reuses this layout in Book II (ADR-0011) */
 
 .projects-content .project-card {
   display: grid; gap: 1.5rem 3rem; margin: 0; padding: 2.5rem 0;

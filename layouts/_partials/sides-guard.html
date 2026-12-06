@@ -1,0 +1,8 @@
+{{- /* Stop the build unless .sides lists one or more of site.Params.sides (ADR-0011).
+     Usage: partial "sides-guard.html" (dict "where" "<file or entry>" "sides" <slice>). Returns nothing. */ -}}
+{{- $allowed := site.Params.sides -}}
+{{- $sides := .sides | default slice -}}
+{{- $bad := complement $allowed $sides -}}
+{{- if or (eq (len $sides) 0) (gt (len $bad) 0) -}}
+  {{- errorf "%s: sides must list one or more of %s; got %v" .where (delimit $allowed ", ") $sides -}}
+{{- end -}}

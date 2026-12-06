@@ -1,4 +1,4 @@
-"""Story 1 truths: the in-repo theme builds, keeps every URL, and exposes four Books."""
+"""The in-repo theme builds, keeps every URL, and shows three sides plus Writing and About (ADR-0011)."""
 
 from __future__ import annotations
 
@@ -52,31 +52,46 @@ def test_every_pre_redesign_url_still_renders(built_site: Path, repo_root: Path)
         assert path.is_file() and path.stat().st_size > 0, rel
 
 
-def test_primary_nav_has_four_books(built_site: Path) -> None:
-    """The primary nav lists exactly Writing, Research, Projects, About, in order."""
+def test_primary_nav_has_three_sides_and_two_shared_books(built_site: Path) -> None:
+    """The primary nav numbers the three sides and leaves the shared Writing and About unnumbered.
+
+    Why this test is important: the numerals are the site's map (ADR-0011); a shared entry that
+    loses its ``shared`` flag would shift every numeral after it.
+    What it tests: the exact link texts, numerals included, in menu order.
+    """
     links = nav_links(read_html(built_site, "index.html"))["Primary"]
-    names = [re.sub(r"^[IVX]+\.\s*", "", t) for t in links]
-    assert names == ["Writing", "Research", "Projects", "About"]
+    assert links == ["I. Business", "II. Teaching", "III. Academic", "Writing", "About"]
+
+
+SUBNAV = {
+    "Business sections": ["Overview", "Consulting", "Systems", "Patents"],
+    "Teaching sections": ["Overview", "Courses"],
+    "Academic sections": ["Overview", "Publications"],
+    "About sections": ["About", "Resume", "Talks", "Media", "Gear", "AI disclosure"],
+}
 
 
 @pytest.mark.parametrize(
-    ("page", "label", "expected"),
+    ("page", "label"),
     [
-        ("publications/index.html", "Research sections", ["Publications", "Talks", "Patents"]),
-        ("presentations/index.html", "Research sections", ["Publications", "Talks", "Patents"]),
-        ("patents/index.html", "Research sections", ["Publications", "Talks", "Patents"]),
-        ("projects/index.html", "Projects sections", ["Systems", "Courses"]),
-        ("courses/index.html", "Projects sections", ["Systems", "Courses"]),
-        (
-            "gear/index.html",
-            "About sections",
-            ["About", "Consulting", "Resume", "Media", "Gear", "AI disclosure"],
-        ),
+        ("consulting/index.html", "Business sections"),
+        ("projects/index.html", "Business sections"),
+        ("patents/index.html", "Business sections"),
+        ("courses/index.html", "Teaching sections"),
+        ("publications/index.html", "Academic sections"),
+        ("presentations/index.html", "About sections"),
+        ("cv/index.html", "About sections"),
+        ("gear/index.html", "About sections"),
     ],
 )
-def test_book_pages_show_subnav(built_site: Path, page: str, label: str, expected: list[str]) -> None:
-    """Pages under Research, Projects and About render their Book's sub-navigation."""
-    assert nav_links(read_html(built_site, page)).get(label) == expected
+def test_book_pages_show_subnav(built_site: Path, page: str, label: str) -> None:
+    """A page under a side or under About renders that entry's sub-navigation.
+
+    Why this test is important: the sub-nav is how a reader moves within a side; ``match`` and
+    ``url`` live in different menu entries and drift apart silently.
+    What it tests: each page shows exactly its entry's children, in menu order.
+    """
+    assert nav_links(read_html(built_site, page)).get(label) == SUBNAV[label]
 
 
 def test_no_coder_artifacts_in_output(built_site: Path) -> None:

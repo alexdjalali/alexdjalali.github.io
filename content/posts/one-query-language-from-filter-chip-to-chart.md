@@ -6,6 +6,7 @@ description: "How a small, typed query language can carry a platform from the fi
 images:
   - "images/og/one-query-language-from-filter-chip-to-chart.png"
 tags: ["architecture", "design-patterns", "go", "system-design"]
+sides: ["business"]
 keywords: ["query language", "filter DSL", "intermediate representation", "visual algebra", "Polaris", "Tableau", "keyset pagination", "analytics engine", "go generics"]
 series: ["Software Architecture"]
 ---

@@ -84,14 +84,22 @@ def test_about_article_and_its_text_span_the_page(built_site: Path) -> None:
     assert "--measure" not in "".join(re.findall(r"\.about-content[^{]*\{([^}]*)\}", css))
 
 
-def test_projects_section_label_names_the_projects_book(built_site: Path) -> None:
-    """The Book label drawn before each Projects section heading matches the page's own kicker.
+@pytest.mark.parametrize(
+    ("page", "selector"),
+    [
+        ("projects/index.html", ".projects-content>h2::before"),
+        ("courses/index.html", ".courses-content>h2::before"),
+    ],
+)
+def test_section_label_names_the_pages_book(built_site: Path, page: str, selector: str) -> None:
+    """The Book label drawn before each section heading matches the page's own kicker.
 
-    Why: the label is a CSS string, so renumbering the Books can leave it naming the wrong Book.
-    What: the ``::before`` content's numeral equals the numeral in the Projects kicker.
+    Why: the label is a CSS string, so renumbering the Books can leave it naming the wrong Book;
+    Courses shares the Projects stylesheet but sits in a different Book (ADR-0011).
+    What: the ``::before`` content's numeral equals the numeral in the page's kicker.
     """
-    kicker = re.search(r'<p class="?kicker"?>(Book [IVX]+\.)', read_html(built_site, "projects/index.html"))
-    rule = _rule(site_stylesheet(built_site), ".projects-content>h2::before")
+    kicker = re.search(r'<p class="?kicker"?>(Book [IVX]+\.)', read_html(built_site, page))
+    rule = _rule(site_stylesheet(built_site), selector)
     assert kicker and f'content:"{kicker.group(1)} "' in rule
 
 

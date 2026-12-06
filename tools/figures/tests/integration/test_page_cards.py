@@ -1,4 +1,4 @@
-"""Every Book page shares its own social card, drawn from the same kicker and headline as its hero."""
+"""Every Book page and side landing page shares a social card drawn from its hero's kicker and headline."""
 
 from __future__ import annotations
 
@@ -15,6 +15,9 @@ pytestmark = pytest.mark.integration
 
 PAGES = (
     "about",
+    "academic",
+    "business",
+    "teaching",
     "ai-disclaimer",
     "courses",
     "cv",

@@ -7,6 +7,7 @@ description: "That Universal Dependencies parses, a Montague-style typed lambda 
 images:
   - "images/og/dependency-to-lambda.png"
 tags: ["nlp", "formal-semantics"]
+sides: ["academic"]
 keywords: ["natural language processing", "formal semantics", "lambda calculus", "dependency parsing", "computational linguistics"]
 ---
 

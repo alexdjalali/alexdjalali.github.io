@@ -6,6 +6,7 @@ description: "Why I went from skeptic of AI-assisted programming to building an 
 images:
   - "images/og/how-i-learned-to-love-the-bomb.png"
 tags: ["ai", "software-engineering", "developer-tools", "claude"]
+sides: ["business"]
 series: ["AI-Assisted Engineering"]
 keywords: ["ai tools", "software engineering", "developer productivity", "claude ai", "cursor editor"]
 ---

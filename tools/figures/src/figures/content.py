@@ -1,4 +1,8 @@
-"""Read the site: post titles (``content/posts``), page cards (``content/*.md``) and ``hugo.toml`` values."""
+"""Read the site: post titles, page cards and ``hugo.toml`` values.
+
+Post titles come from ``content/posts``; page cards from ``content/*.md`` and the side landing pages
+``content/sides/*/_index.md``.
+"""
 
 from __future__ import annotations
 
@@ -81,7 +85,7 @@ class PageCard:
     """A Book page's social card: the same kicker and headline its hero shows, over one page figure."""
 
     kicker: str
-    """The label above the headline, e.g. ``Book III. · Systems``."""
+    """The label above the headline, e.g. ``Book I. · Systems``."""
 
     headline: str
     """The hero headline; ``{homes}`` stands for the number of locations, filled in by the caller."""
@@ -90,20 +94,38 @@ class PageCard:
     """The ``<kind>/<key>`` of a page figure, or ``definition`` for the site's default figure."""
 
 
-def page_cards(content_dir: Path) -> dict[str, PageCard]:
-    """Return ``{page name: PageCard}`` for the top-level pages in ``content_dir`` that set ``card``.
+def _card_pages(content_dir: Path) -> list[tuple[str, str, dict[str, Any] | None]]:
+    """Return ``(name, file label, front matter)`` for the pages that may carry a card.
 
-    Raises ``ValueError`` naming the file when such a page lacks a string ``kicker`` or ``headline``.
+    These are the non-draft top-level ``*.md`` pages, then each non-draft side landing page
+    ``sides/<side>/_index.md`` (ADR-0011), named by its folder.
+    """
+    pages = [(name, f"{name}.md", front) for name, front in _posts(content_dir).items()]
+    for path in sorted(content_dir.glob("sides/*/_index.md")):
+        front = _front_matter(path)
+        if front and _is_draft(front):
+            continue
+        side = path.parent.name
+        pages.append((side, f"sides/{side}/_index.md", front))
+    return pages
+
+
+def page_cards(content_dir: Path) -> dict[str, PageCard]:
+    """Return ``{page name: PageCard}`` for the pages in ``content_dir`` that set ``card``.
+
+    Those are the top-level pages (named by file) and the side landing pages
+    ``sides/<side>/_index.md`` (named by side). Raises ``ValueError`` naming the file when such a
+    page lacks a string ``kicker`` or ``headline``.
     """
     cards: dict[str, PageCard] = {}
-    for name, front in _posts(content_dir).items():
+    for name, label, front in _card_pages(content_dir):
         if not front or "card" not in front:
             continue
         fields = {k: front.get(k) for k in ("kicker", "headline", "card")}
         values = {k: v.strip() for k, v in fields.items() if isinstance(v, str) and v.strip()}
         missing = [k for k in fields if k not in values]
         if missing:
-            raise ValueError(f"{name}.md: card needs a string {', '.join(missing)}")
+            raise ValueError(f"{label}: card needs a string {', '.join(missing)}")
         cards[name] = PageCard(kicker=values["kicker"], headline=values["headline"], figure=values["card"])
     return cards
 
@@ -144,7 +166,7 @@ class Site:
     definition_label: str
     """``params.definitionLabel``: the kicker above it."""
     posts_book: str
-    """The posts kicker, e.g. ``Book I · Writing``: the ``posts/`` Book's place and name in the main menu."""
+    """The posts kicker: the ``posts/`` entry's name, after ``Book <numeral> ·`` unless it is shared."""
 
 
 def _menu_order(entry: Mapping[str, Any]) -> tuple[bool, int, str, str, str]:
@@ -157,21 +179,31 @@ def _menu_order(entry: Mapping[str, Any]) -> tuple[bool, int, str, str, str]:
     return (weight == 0, weight, name.casefold(), name, str(entry.get("identifier", "")))
 
 
-def _posts_book(config: Mapping[str, Any]) -> str:
-    """Return ``Book <numeral> · <name>`` for the top-level main-menu entry for ``posts``.
+def _is_shared(entry: Mapping[str, Any]) -> bool:
+    """Return whether a main-menu entry sets ``params.shared`` (no numeral in the header, ADR-0011)."""
+    params = entry.get("params", {})
+    return isinstance(params, Mapping) and params.get("shared") is True
 
-    The entry is found by ``url`` or ``pageRef``; Books are numbered in Hugo's menu order, as the
-    header numbers them.
+
+def _posts_book(config: Mapping[str, Any]) -> str:
+    """Return the posts kicker for the top-level main-menu entry for ``posts``.
+
+    The entry is found by ``url`` or ``pageRef``. Entries are taken in Hugo's menu order and, as the
+    header does, only those without ``params.shared`` are numbered: a numbered posts entry gives
+    ``Book <numeral> · <name>``, a shared one just its ``name``.
     """
     lang = config.get("defaultContentLanguage", "en")
     where = f"hugo.toml: languages.{lang}.menu.main"
     entries = config.get("languages", {}).get(lang, {}).get("menu", {}).get("main", [])
-    books = sorted((e for e in entries if "parent" not in e), key=_menu_order)
-    for i, book in enumerate(books, start=1):
-        if str(book.get("url") or book.get("pageRef") or "").strip("/") == "posts":
-            if not book.get("name"):
-                raise ValueError(f"{where}: the posts/ entry has no name")
-            return f"Book {_roman(i)} · {book['name']}"
+    numeral = 0
+    for book in sorted((e for e in entries if "parent" not in e), key=_menu_order):
+        shared = _is_shared(book)
+        numeral += 0 if shared else 1
+        if str(book.get("url") or book.get("pageRef") or "").strip("/") != "posts":
+            continue
+        if not book.get("name"):
+            raise ValueError(f"{where}: the posts/ entry has no name")
+        return str(book["name"]) if shared else f"Book {_roman(numeral)} · {book['name']}"
     raise ValueError(f"{where}: no top-level entry with url or pageRef posts/")
 
 

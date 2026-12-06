@@ -3,6 +3,7 @@
 **Date**: 2026-10-30
 **Status**: Accepted
 **Status history**: Proposed 2026-10-30 → Accepted 2026-10-30
+**Superseded in part by**: [ADR-0011](0011-three-sides-business-teaching-academic.md) (the primary menu; the theme and generated figures stand)
 **Deciders**: Alex Djalali
 **Supersedes**: [ADR-0001](0001-blog-design-white-black-academic-theme.md)
 **Related**: [ADR-0002](0002-standard-blog-features.md), [ADR-0003](0003-timeline-components-and-ui-refinements.md), [ADR-0004](0004-publication-abstract-toggle.md), [ADR-0005](0005-publication-and-site-wide-ui-refinements.md), [ADR-0007](0007-geo-aeo-enhancements.md), [ADR-0008](0008-404-rss-series-responsive-enhancements.md)

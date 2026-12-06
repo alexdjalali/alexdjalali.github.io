@@ -8,9 +8,12 @@
 {{- if le $count 20 }}{{ $label = index $words $count }}{{ end -}}
 {{- $topics := hugo.Data.topics -}}
 <section class="page-hero">
-  <p class="kicker">Book I.</p>
+  <p class="kicker">Writing.</p>
   <h1 class="display">{{ partial "rise.html" (printf "Writing: %s propositions, in order of proof." $label) }}</h1>
   <p class="lede">Essays and field guides on engineering with AI, software architecture, distributed systems, and the semantics of natural language. Each carries a figure drawn from its own argument.</p>
+  <p class="side-links label">Read by side:
+    {{- range $i, $s := site.Params.sides }}{{ with site.GetPage (printf "/sides/%s" $s) }}{{ if $i }}<span aria-hidden="true"> ·</span>{{ end }} <a href="{{ .RelPermalink }}" class="ul">{{ .Title }}</a>{{ end }}{{ end }}
+  </p>
 </section>
 
 <div class="chips" role="group" aria-label="Filter by topic">

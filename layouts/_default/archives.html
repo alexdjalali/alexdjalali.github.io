@@ -2,7 +2,7 @@
 {{ define "content" }}
 {{- $pages := (sort (where .Site.RegularPages "Section" "posts") "File.Path") -}}
 <section class="page-hero list-page">
-  <p class="kicker">Book I. · Archive</p>
+  <p class="kicker">Writing · Archive</p>
   <h1 class="display">{{ partial "rise.html" "Archive" }}</h1>
   <p class="archive-count label">{{ len $pages }} posts</p>
   {{ range $pages.GroupByDate "2006" }}

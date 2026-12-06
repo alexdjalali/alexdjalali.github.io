@@ -73,8 +73,11 @@ via filename) unless asked; the `description` may be rewritten in the voice.
 
 - **File:** `content/posts/<slug>.md`. Front matter: `title`, `date` (ISO with offset), `draft`,
   `description` (rendered as the post's "To prove:" line), `images: ["images/og/<slug>.png"]`,
-  `tags`, `keywords`, and `series` when it fits (`Software Architecture` or `AI-Assisted
+  `tags`, `sides`, `keywords`, and `series` when it fits (`Software Architecture` or `AI-Assisted
   Engineering`). `math: true` opts into KaTeX.
+- **Sides (required):** `sides: ["business"]` lists one or more of `business`, `teaching`,
+  `academic` (`params.sides`, ADR-0011). The post then appears on each named side's landing page
+  and feed. The build fails on a post with no sides or an unknown one.
 - **Tags:** use existing slugs from `content/tags/`. A new tag needs `content/tags/<slug>/_index.md`
   and must group at least two posts (unless it's a topic's first post).
 - **Diagrams:** `{{< mermaid >}} … {{< /mermaid >}}`.
@@ -121,6 +124,7 @@ cd ../.. && hugo --quiet -d /tmp/site-check      # or `hugo server -D` to read i
 ## Where things are
 
 - `content/posts/` posts · `content/*.md` Book pages · `content/tags/` tag names
+- `content/sides/<side>/_index.md` the Business, Teaching and Academic landing pages (`/<side>/`)
 - `layouts/` the whole theme · `assets/` CSS/JS · `data/` timeline, technologies, schema.org
 - `tools/figures/` figure and social-card generator (uv, ruff, basedpyright, pytest)
 - `docs/adr/` design decisions for the site

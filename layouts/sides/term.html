@@ -1,0 +1,51 @@
+{{ define "title" }}{{ .Title }} · {{ .Site.Title }}{{ end }}
+{{ define "content" }}
+{{- /* A side's landing page (ADR-0011): the `sides` taxonomy term page, served at the `url` its
+     content/sides/<side>/_index.md sets. Hero with the side's card figure, the pitch, its calls to action,
+     the side's pages (its main-menu entry's children), and the posts tagged with the side, with a feed link. */ -}}
+{{- $side := .Data.Term -}}
+{{- $self := .RelPermalink -}}
+{{- $card := split .Params.card "/" -}}
+<header class="article-hero side-hero">
+  <div class="article-hero__fig">
+    <div class="frame">{{ partial "figure.html" (dict "kind" (index $card 0) "key" (index $card 1)) }}</div>
+  </div>
+  <div class="article-hero__text">
+    <p class="kicker">{{ .Params.kicker }}</p>
+    <h1 class="display">{{ partial "rise.html" .Params.headline }}</h1>
+    {{ with .Description }}<p class="lede">{{ . }}</p>{{ end }}
+  </div>
+</header>
+
+<article class="prose side-pitch">
+  {{ .Content }}
+</article>
+{{ partial "side-cta.html" .Params.cta }}
+
+{{- range site.Menus.main }}{{ if eq .Identifier $side }}
+<section class="side-pages" aria-labelledby="side-pages">
+  <div class="section-title"><h2 id="side-pages">In this Book</h2></div>
+  <ul class="side-pages__list">
+    {{- range .Children }}{{ if ne (.URL | relLangURL) $self }}
+    {{- $page := site.GetPage (printf "/%s" (strings.Trim .URL "/")) }}
+    <li class="side-pages__item">
+      <a class="side-pages__link" href="{{ .URL | relLangURL }}">{{ .Name }}</a>
+      {{ with $page }}{{ with .Description }}<span class="prove">{{ . }}</span>{{ end }}{{ end }}
+    </li>
+    {{- end }}{{ end }}
+  </ul>
+</section>
+{{- end }}{{ end }}
+
+{{- with .Pages.ByDate.Reverse }}
+<section class="side-writing" aria-labelledby="side-writing">
+  <div class="section-title"><h2 id="side-writing">Writing</h2></div>
+  <div class="card-grid">
+    {{- range . }}
+    {{ partial "prop-card.html" . }}
+    {{- end }}
+  </div>
+  {{ with $.OutputFormats.Get "rss" }}<p class="side-feed label"><a href="{{ .RelPermalink }}" class="ul">Follow {{ $.Title }} by RSS <i class="fa-solid fa-rss" aria-hidden="true"></i></a></p>{{ end }}
+</section>
+{{- end }}
+{{ end }}

@@ -6,6 +6,7 @@ description: "That a hundred design patterns, concurrency idioms, resilience str
 images:
   - "images/og/100-patterns-for-production-go-and-python.png"
 tags: ["architecture", "design-patterns", "go", "python", "distributed-systems"]
+sides: ["business"]
 keywords: ["go patterns", "python patterns", "design patterns", "concurrency", "resilience", "production systems", "distributed systems", "software architecture"]
 series: ["Software Architecture"]
 ---
