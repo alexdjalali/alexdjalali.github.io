@@ -88,7 +88,13 @@ def test_only_the_main_feed_carries_full_posts(built_site: Path) -> None:
 
 
 def test_consulting_page_is_reachable_and_books_a_call(built_site: Path, repo_root: Path) -> None:
-    """Consulting sits in Business: Home links ``/business/``, which links it; it ends in the booking link."""
+    """Consulting sits in Business: Home links ``/business/``, which links it; it ends in the booking link.
+
+    Why this test is important: consulting is how the site earns work; after the home band moved
+    to the Business landing page (ADR-0011), it must still be two clicks from Home.
+    What it tests: Home links ``/business/``, ``/business/`` links ``/consulting/``, the consulting
+    page carries the booking URL, and its social card exists.
+    """
     html = read_html(built_site, "consulting/index.html")
     assert "calendly.com/alex-djalali/30min" in html
     assert re.search(r'href="?/business/"?', read_html(built_site, "index.html"))

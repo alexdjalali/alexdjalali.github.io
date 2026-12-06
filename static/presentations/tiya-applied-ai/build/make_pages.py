@@ -342,7 +342,7 @@ def participants_day(key: str) -> str:
     <div class="mast-meta">
       <span><b>{d.label}</b>{d.short_date} · {d.hours}</span>
       <span><b>Tool</b>{d.tool}</span>
-      <span><b>Instructors</b>Alex Djalali, Alex Rhodeen</span>
+      <span><b>{'Instructors' if len(d.instructors) > 1 else 'Instructor'}</b>{', '.join(d.instructors)}</span>
     </div>
   </div>
   <div class="gold-rule"></div>

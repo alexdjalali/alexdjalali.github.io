@@ -188,15 +188,17 @@ what the build settled.
 
 ## Enforcement
 
-- Every post lists at least one side, and only the three known ones. The posts template stops the
-  build with `errorf` when a page in `posts/` has no `sides`, or a side outside `business`,
-  `teaching` and `academic`. CI's Hugo build fails, so the deploy never runs.
-- Every talk in `data/talks.yaml` has a known `side`. The talks partial stops the build with
-  `errorf` on a missing or unknown side.
-- Kickers match the menu. A new `figures check` rule compares each page's `kicker` front matter with
-  the menu position of the Book whose `match` covers that page's URL, and fails on a mismatch. The
-  generator already reads the menu for the posts kicker (`tools/figures/src/figures/content.py:147`).
-  This rule needs `/inspect` to add it.
+- Every post lists at least one side, and only the three known ones. The post template (`layouts/posts/single.html`) calls
+  `layouts/_partials/sides-guard.html`, which stops the build with `errorf` when a post has no
+  `sides`, a side outside `params.sides`, or a bare scalar instead of a list. CI's Hugo build fails,
+  so the deploy never runs. `test_sides.py::test_post_without_a_known_side_fails_the_build` proves it.
+- Every talk in `data/talks.yaml` has a `sides` list of known sides. The same partial stops the
+  build from the talks page and partial (`test_talk_without_a_known_side_fails_the_build`).
+- Kickers match the menu. An integration test over the built site,
+  `test_sides.py::test_kickers_match_their_book`, reads each page's kicker and its highlighted menu
+  entry and fails on a mismatch (see *Amendments*; it replaced the planned `figures check` rule).
+- `params.sides`, the numbered menu entries and the `content/sides/` folders agree
+  (`test_side_lists_agree`).
 - Whether each side's pitch, evidence and call to action are right is the author's judgment,
   reviewed when the landing pages are written.
 
@@ -240,7 +242,8 @@ what the build settled.
 - Every post gains a front-matter field, and every new post must set it (enforced by the build).
 - The Byrne-style "Book I–IV" sequence breaks: Writing and About lose their numerals, and every
   hard-coded kicker changes once.
-- Three new social cards and figures are needed for the landing pages.
+- Three new social cards are needed for the landing pages; their figures are reused (see
+  *Amendments*).
 
 ### Risks
 
@@ -272,15 +275,15 @@ what the build settled.
   | Layer | What changes |
   |---|---|
   | Config | `hugo.toml`: menu and `side` taxonomy |
-  | Templates | header, home, posts list and single, series, terms, archives, three new landing layouts, talks partial |
+  | Templates | header, home, posts list and single, series, terms, archives, one landing layout (`layouts/sides/term.html`), talks, trusted-by, call-to-action and sides-guard partials |
   | Content | 18 posts' front matter, 11 page kickers, three new landing pages |
   | Data | new `data/talks.yaml` |
-  | Generator | `tools/figures`: three page cards, kicker check, tests |
+  | Generator | `tools/figures`: three page cards and the shared Writing kicker; the kicker check is an integration test |
   | CSS | door cards, side landing layout |
   | Docs | `README.md` layout and Books description; `CLAUDE.md` *Writing a post* (the required `sides` field) and *Where things are* |
-  | CI | none: `.github/workflows/hugo.yml` already runs the build, figures check, link check and Lighthouse that cover the new pages |
+  | CI | `lighthouserc.json` gains the three landing URLs; `.github/workflows/hugo.yml` is unchanged, since its build, figures check, link check and Lighthouse steps cover the new pages |
   | Schema.org | `data/` structured data reviewed for page-type changes |
-  | Search | the home JSON index already covers every page, and no change is expected; verify the landing pages appear |
+  | Search | the home JSON index (`layouts/_default/index.json`) covers posts only, so the landing pages are not indexed and no change is made |
 
 ## Quality Checklist
 

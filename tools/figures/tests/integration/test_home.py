@@ -74,7 +74,12 @@ def test_layouts_take_the_email_from_config(repo_root: Path) -> None:
 
 
 def test_home_kicker_is_the_definition_label(built_site: Path, repo_root: Path) -> None:
-    """The kicker above the Definition is ``params.definitionLabel``, the label the default card uses."""
+    """The kicker above the Definition is ``params.definitionLabel``, the label the default card uses.
+
+    Why this test is important: the home kicker and the default social card must name the same
+    label; with the Books renumbered (ADR-0011) it no longer carries a Book number of its own.
+    What it tests: the first kicker in the home hero equals ``params.definitionLabel`` in ``hugo.toml``.
+    """
     params = _config(repo_root)["params"]
     assert isinstance(params, dict)
     html = read_html(built_site, "index.html")
@@ -148,7 +153,13 @@ def test_door_counts_come_from_generated_data(built_site: Path, repo_root: Path)
 
 
 def test_home_grid_opens_with_the_newest_proposition(built_site: Path, repo_root: Path) -> None:
-    """The Writing grid, headed "Writing", starts at the newest post."""
+    """The Writing grid, headed "Writing", starts at the newest post.
+
+    Why this test is important: below the door, the home page's only job is to show the latest
+    writing under the shared Book's name; a stale order or the old heading would hide it.
+    What it tests: the grid heading reads "Writing" and its first card links the post with the
+    latest ``date``.
+    """
 
     def date(post: Path) -> str:
         found = re.search(r"^date:\s*\"?([^\s\"]+)", post.read_text(encoding="utf-8"), re.MULTILINE)

@@ -67,7 +67,12 @@ def test_each_course_card_states_its_format_and_the_open_course_invites_instruct
 
 
 def test_the_tiya_materials_are_grouped_by_day(built_site: Path) -> None:
-    """Ten loose buttons become a kit row and one row per day, so the card reads like the other one."""
+    """Ten loose buttons become a kit row and one row per day, so the card reads like the other one.
+
+    Why this test is important: the TIYA card carries the most links on the page; without rows a
+    reader cannot tell which materials belong to which day, and the proposed Day 4 must sit apart.
+    What it tests: the card has five material rows: the kit, Days 1-3 and the proposed Day 4.
+    """
     tiya = _cards(built_site)[0]
     rows = re.findall(r'<(?:li|div) class="?course-materials__row', tiya)
     assert len(rows) == 5  # the kit, Days 1-3, and the proposed Day 4

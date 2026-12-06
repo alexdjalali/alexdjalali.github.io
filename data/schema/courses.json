@@ -2,7 +2,7 @@
   {
     "@type": "Course",
     "name": "Applied AI at TIYA Services",
-    "description": "A three-day onsite course, with a fourth day proposed: Generative AI for Daily Work with Microsoft 365 Copilot, Agentic AI with Microsoft Copilot using the Copilot agent builder, and Advanced Agents with Copilot Studio; the proposed fourth day is Build Your Own Agent Team in Copilot Studio. Days 1 and 2 ran in October 2026, co-taught with Alex Rhodeen; Days 2 and 3 ran again in December 2026.",
+    "description": "A three-day onsite course, with a fourth day proposed: Generative AI for Daily Work with Microsoft 365 Copilot, Agentic AI with Microsoft Copilot using the Copilot agent builder, and Advanced Agents with Copilot Studio; the proposed fourth day is Build Your Own Agent Team in Copilot Studio. Days 1 and 2 ran in October 2026, co-taught with Alex Rhodeen; Day 2 ran again on December 1, 2026, and Day 3 for the first time on December 2, 2026, both taught by AJ.",
     "hasPart": [
       {
         "@type": "Course",

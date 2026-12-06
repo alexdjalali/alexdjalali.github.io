@@ -1,8 +1,12 @@
-{{- /* Stop the build unless .sides lists one or more of site.Params.sides (ADR-0011).
-     Usage: partial "sides-guard.html" (dict "where" "<file or entry>" "sides" <slice>). Returns nothing. */ -}}
+{{- /* Stop the build unless .sides is a list naming one or more of site.Params.sides (ADR-0011).
+     Usage: partial "sides-guard.html" (dict "where" "<file or entry>" "sides" <slice>). Returns nothing.
+     A bare scalar (`sides: business`) gets the same message rather than a type error from complement. */ -}}
 {{- $allowed := site.Params.sides -}}
 {{- $sides := .sides | default slice -}}
-{{- $bad := complement $allowed $sides -}}
-{{- if or (eq (len $sides) 0) (gt (len $bad) 0) -}}
+{{- $ok := false -}}
+{{- if reflect.IsSlice $sides -}}
+  {{- $ok = and (gt (len $sides) 0) (eq (len (complement $allowed $sides)) 0) -}}
+{{- end -}}
+{{- if not $ok -}}
   {{- errorf "%s: sides must list one or more of %s; got %v" .where (delimit $allowed ", ") $sides -}}
 {{- end -}}

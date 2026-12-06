@@ -116,7 +116,12 @@ _OUTLINE = r'<rect[^>]*fill="none"'
 
 
 def test_days_two_three_washes_only_the_days_being_taught(ctx: FigureContext) -> None:
-    """The December delivery: days 2 and 3 washed and dated December 1 and 2; day 1 an outline."""
+    """The December delivery: days 2 and 3 washed and dated December 1 and 2; day 1 an outline.
+
+    Why this test is important: the two TIYA talks are different deliveries (ADR-0011); a figure
+    that dated the wrong days would contradict the citation beside it.
+    What it tests: two washes, one outline, both December dates and no October date.
+    """
     svg = days_two_three(ctx).svg
     assert len(re.findall(_WASH, svg)) == 2 * 2  # two washes, each a halo and a body
     assert len(re.findall(_OUTLINE, svg)) == 1
@@ -141,7 +146,12 @@ def test_days_one_two_washes_only_the_days_being_taught(ctx: FigureContext) -> N
 
 
 def test_three_days_is_undated(ctx: FigureContext) -> None:
-    """The course figure washes all three days and dates none of them: it describes the course."""
+    """The course figure washes all three days and dates none of them: it describes the course.
+
+    Why this test is important: the Courses card describes the course, which ran twice; a date on
+    it would credit one delivery and contradict the other.
+    What it tests: three washes and neither an October nor a December date.
+    """
     svg = three_days(ctx).svg
     assert len(re.findall(_WASH, svg)) == 3 * 2
     assert "Oct" not in svg and "Dec" not in svg

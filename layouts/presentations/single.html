@@ -2,7 +2,8 @@
 {{ define "content" }}
 {{- /* Talks, the speaker page (ADR-0011): a pitch and the "Invite me to speak" call to action from front matter,
      then every talk in data/talks.yaml grouped by side in params.sides order. A talk with two sides is listed
-     once, under its first. */ -}}
+     once, under its first. Each group heading prints its side's Book numeral from the landing page's kicker
+     ("Book I." gives "I."), so it stays right when a side has no talks; research.css drops the counter here. */ -}}
 <section class="page-hero">
   <p class="kicker">{{ .Params.kicker }}</p>
   <h1 class="display">{{ partial "rise.html" .Params.headline }}</h1>
@@ -21,7 +22,7 @@
   {{- with $group }}
   {{- with site.GetPage (printf "/sides/%s" $side) }}
   <section class="talks-group" aria-labelledby="talks-{{ $side }}">
-    <h2 id="talks-{{ $side }}">{{ .Title }}</h2>
+    <h2 id="talks-{{ $side }}"><span class="talks-group__num">{{ strings.TrimPrefix "Book " .Params.kicker }}</span> {{ .Title }}</h2>
     {{ partial "talks.html" (dict "talks" $group) }}
   </section>
   {{- end }}

@@ -880,7 +880,7 @@ DAY3: list[Slide] = [
             "Fill in the worksheet from what the agent did",
             "Call out what you'd change",
         ],
-        "Each block: demo, then a paper exercise on the demo's output, then debrief. Rhodeen keeps the worksheets moving.",
+        "Each block: demo, then a paper exercise on the demo's output, then debrief.",
     ),
     ("section", "Day 2 in Review · 8:10", ["15 min"], ""),
     (

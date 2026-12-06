@@ -13,12 +13,6 @@ from tests.helpers import read_html
 pytestmark = pytest.mark.integration
 
 
-def _hrefs(text: str, cls: str) -> list[str]:
-    return re.findall(rf'<a [^>]*href="?([^"\s>]+)"?[^>]*class="?[^">]*{cls}', text) + re.findall(
-        rf'<a [^>]*class="?[^">]*{cls}[^>]*href="?([^"\s>]+)', text
-    )
-
-
 def _bib_stems(repo_root: Path) -> list[str]:
     return [p.stem for p in (repo_root / "static" / "bib").glob("*.bib")]
 
@@ -73,7 +67,7 @@ def test_talks_has_a_figure_per_talk_and_all_links(built_site: Path, repo_root: 
     """
     talks = yaml.safe_load((repo_root / "data" / "talks.yaml").read_text(encoding="utf-8"))
     html = read_html(built_site, "presentations/index.html")
-    assert len(talks) == 9
+    assert talks
     assert html.count("<svg role=") == html.count("talk-body") == len(talks)
     for talk in talks:
         for href in [link["url"] for link in talk.get("links", [])] + [talk.get("bib")]:

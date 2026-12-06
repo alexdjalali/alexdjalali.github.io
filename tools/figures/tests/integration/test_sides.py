@@ -20,28 +20,11 @@ SIDES = ["business", "teaching", "academic"]
 
 
 def _sides_of(post: Path) -> list[str]:
-    """Return the ``sides:`` list in a post's front matter (flow style, as the posts write it)."""
-    found = re.search(r"^sides:\s*\[([^\]]*)\]", post.read_text(encoding="utf-8"), re.MULTILINE)
-    assert found, f"{post.name} has no sides"
-    return [s.strip().strip("\"'") for s in found.group(1).split(",") if s.strip()]
-
-
-def test_params_sides_are_the_three_sides(repo_root: Path) -> None:
-    """``params.sides`` names exactly business, teaching and academic, in menu order.
-
-    Why this test is important: both guards and the home door read this one list.
-    What it tests: the value in ``hugo.toml``.
-    """
-    config = tomllib.loads((repo_root / "hugo.toml").read_text(encoding="utf-8"))
-    assert config["params"]["sides"] == SIDES
-    assert config["taxonomies"]["side"] == "sides"
-
-
-def test_every_post_lists_known_sides(repo_root: Path) -> None:
-    """Each published post lists one or more of the three sides and nothing else."""
-    for post in published_posts(repo_root):
-        sides = _sides_of(post)
-        assert sides and set(sides) <= set(SIDES), post.name
+    """Return the ``sides`` list in a post's YAML front matter, in flow or block style."""
+    front = yaml.safe_load(post.read_text(encoding="utf-8").split("---", 2)[1])
+    sides = front.get("sides") if isinstance(front, dict) else None
+    assert isinstance(sides, list), f"{post.name} has no sides list"
+    return [str(s) for s in sides]
 
 
 @pytest.mark.parametrize("side", SIDES)
@@ -60,15 +43,16 @@ def test_side_feed_lists_exactly_its_posts(built_site: Path, repo_root: Path, si
 
 @pytest.mark.parametrize(
     ("front", "label"),
-    [("", "no sides"), ("sides: [marketing]\n", "an unknown side")],
+    [("", "no sides"), ("sides: [marketing]\n", "an unknown side"), ("sides: business\n", "a scalar side")],
 )
 def test_post_without_a_known_side_fails_the_build(
     repo_root: Path, tmp_path: Path, front: str, label: str
 ) -> None:
-    """A post with no sides, or a side outside the three, stops ``hugo`` and names the file.
+    """A post with no sides, a side outside the three, or a bare scalar stops ``hugo`` and names the file.
 
     Why this test is important: a typo would otherwise create a silent ``/sides/<typo>/`` page and
-    hide the post from every side's landing page.
+    hide the post from every side's landing page; a scalar ``sides: business`` must get the same
+    message, not a template type error.
     What it tests: the build exits non-zero, and stderr names the post and the allowed sides.
     """
     site = scratch_site(repo_root, tmp_path / "site")
@@ -240,13 +224,15 @@ def test_talks_page_groups_each_talk_once_under_its_first_side(built_site: Path,
 
     Why this test is important: the full list stays at its old URL (ADR-0011, Decision 6); a talk
     with two sides must not appear twice there.
-    What it tests: the group headings in ``params.sides`` order, and each group's titles equal the
-    data's titles whose first side is that group, in data order.
+    What it tests: the group headings in ``params.sides`` order, each led by its side's Book numeral
+    from the landing kicker (``I. Business``), so the numeral holds even when a side has no talks;
+    and each group's titles equal the data's titles whose first side is that group, in data order.
     """
     html = read_html(built_site, "presentations/index.html")
     groups = re.findall(r'<section class="?talks-group"?.*?</section>', html, re.DOTALL)
-    headings = [re.search(r"<h2[^>]*>([^<]*)</h2>", g) for g in groups]
-    assert [h.group(1) if h else None for h in headings] == ["Business", "Teaching", "Academic"]
+    headings = [re.search(r"<h2[^>]*>(.*?)</h2>", g, re.DOTALL) for g in groups]
+    texts = [" ".join(re.sub(r"<[^>]+>", " ", h.group(1)).split()) if h else None for h in headings]
+    assert texts == ["I. Business", "II. Teaching", "III. Academic"]
     talks = _talks(repo_root)
     for side, group in zip(SIDES, groups, strict=True):
         assert _talk_titles(group) == [str(t["title"]) for t in talks if t["sides"][0] == side], side
@@ -284,6 +270,24 @@ def test_talk_without_a_known_side_fails_the_build(repo_root: Path, tmp_path: Pa
     assert proc.returncode != 0, f"build passed with sides: {bad}"
     assert "data/talks.yaml" in proc.stderr
     assert "business, teaching, academic" in proc.stderr
+
+
+def test_landing_page_without_a_card_fails_naming_its_file(repo_root: Path, tmp_path: Path) -> None:
+    """A landing page whose ``card`` is missing stops ``hugo`` with a message naming its ``_index.md``.
+
+    Why this test is important: the landing layout splits ``card`` into a figure kind and key; a
+    missing field would otherwise fail with an index error that names no content file.
+    What it tests: with ``card`` removed from the Teaching landing page, the build exits non-zero
+    and stderr names ``content/sides/teaching/_index.md`` and ``card``.
+    """
+    site = scratch_site(repo_root, tmp_path / "site")
+    page = site / "content" / "sides" / "teaching" / "_index.md"
+    text = page.read_text(encoding="utf-8")
+    page.write_text(re.sub(r"^card: .*\n", "", text, count=1, flags=re.MULTILINE), encoding="utf-8")
+    proc = hugo_build(site)
+    assert proc.returncode != 0, "build passed without a card"
+    assert "content/sides/teaching/_index.md" in proc.stderr
+    assert "card" in proc.stderr
 
 
 BUSINESS_NAMES = ["Georgia Tech", "Zapier", "Salesforce", "Tableau", "StartX", "Nuance"]

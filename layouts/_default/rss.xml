@@ -18,7 +18,7 @@
       <link>{{ site.BaseURL }}</link>
     </image>
     {{ end }}
-    {{- /* The home feed carries every post in full; a tag or series feed lists its own posts as summaries. */ -}}
+    {{- /* The home feed carries every post in full; a tag, series or side feed (/<side>/index.xml, ADR-0011) lists its own posts as summaries. */ -}}
     {{ $full := .IsHome }}
     {{ $pages := cond .IsHome (where .Site.RegularPages "Section" "posts") (where .RegularPages "Section" "posts") }}
     {{ range $pages }}

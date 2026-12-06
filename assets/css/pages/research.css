@@ -8,5 +8,8 @@
 .research-content { padding: 2rem 0 4rem; counter-reset: part; }
 .research-content h2 { counter-increment: part; margin: 3.5rem 0 1rem; padding-bottom: .5rem; border-bottom: 1px solid var(--black); font-size: 2rem; font-weight: 200; }
 .research-content h2::before { content: counter(part, upper-roman) ". "; color: var(--red); }
+/* Talks groups print their side's Book numeral in the markup, so the counter would double it. */
+.talks-group h2::before { content: none; }
+.talks-group__num { color: var(--red); }
 .pub-badges { margin-bottom: 1.5rem; }
 .pub-badges img { display: inline-block; height: 1.75rem; width: auto; }

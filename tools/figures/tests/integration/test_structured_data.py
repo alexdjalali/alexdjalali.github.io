@@ -22,7 +22,13 @@ def _ld(html: str) -> list[dict[str, Any]]:
 
 
 def test_courses_page_emits_its_schema_objects(built_site: Path, repo_root: Path) -> None:
-    """Each object in ``data/schema/courses.json`` is emitted once, typed and with the schema.org context."""
+    """Each object in ``data/schema/courses.json`` is emitted once, typed and with the schema.org context.
+
+    Why this test is important: search engines read the Course markup as fact; an object dropped or
+    emitted on the wrong page misdescribes the courses.
+    What it tests: the Course names on ``/courses/`` equal those in the data, in order, each with
+    the schema.org context and the Courses URL.
+    """
     expected = json.loads((repo_root / "data" / "schema" / "courses.json").read_text(encoding="utf-8"))
     found = [o for o in _ld(read_html(built_site, "courses/index.html")) if o.get("@type") == "Course"]
     assert expected and [o["name"] for o in found] == [o["name"] for o in expected]

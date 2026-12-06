@@ -1,16 +1,18 @@
 {{ define "title" }}{{ .Title }} · {{ .Site.Title }}{{ end }}
 {{ define "content" }}
 {{- /* A side's landing page (ADR-0011): the `sides` taxonomy term page, served at the `url` its
-     content/sides/<side>/_index.md sets. Hero with the side's card figure, the pitch, its calls to action, its trusted-by row (when the page sets
-     `trusted_label`),
-     the side's pages (its main-menu entry's children), its talks from data/talks.yaml, and the posts tagged with
-     the side, with a feed link. */ -}}
+     content/sides/<side>/_index.md sets. Hero with the side's card figure (front matter `card`, "<kind>/<key>";
+     the build stops naming the file when it is missing or malformed), the pitch, its calls to action, its
+     trusted-by row (when the page sets `trusted_label`), the side's pages (its main-menu entry's children),
+     its talks from data/talks.yaml, and the posts tagged with the side, with a feed link. */ -}}
 {{- $side := .Data.Term -}}
 {{- $self := .RelPermalink -}}
-{{- $card := split .Params.card "/" -}}
+{{- $card := split (.Params.card | default "") "/" -}}
+{{- $cardOK := and (eq (len $card) 2) (ne (index $card 0) "") (ne (index $card 1) "") -}}
+{{- if not $cardOK }}{{ errorf "content/%s: card must be \"<kind>/<key>\"; got %q" .File.Path (.Params.card | default "") }}{{ end -}}
 <header class="article-hero side-hero">
   <div class="article-hero__fig">
-    <div class="frame">{{ partial "figure.html" (dict "kind" (index $card 0) "key" (index $card 1)) }}</div>
+    {{ if $cardOK }}<div class="frame">{{ partial "figure.html" (dict "kind" (index $card 0) "key" (index $card 1)) }}</div>{{ end }}
   </div>
   <div class="article-hero__text">
     <p class="kicker">{{ .Params.kicker }}</p>
