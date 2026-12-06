@@ -70,4 +70,31 @@ def test_the_tiya_materials_are_grouped_by_day(built_site: Path) -> None:
     """Ten loose buttons become a kit row and one row per day, so the card reads like the other one."""
     tiya = _cards(built_site)[0]
     rows = re.findall(r'<(?:li|div) class="?course-materials__row', tiya)
-    assert len(rows) == 4
+    assert len(rows) == 5  # the kit, Days 1-3, and the proposed Day 4
+
+
+def test_the_tiya_card_names_both_deliveries_and_a_proposed_fourth_day(built_site: Path) -> None:
+    """The TIYA card says who taught which days when, and lists Day 4 as proposed with working links.
+
+    Why this test is important: the course ran twice (Days 1-2 in October with Alex Rhodeen, Days
+    2-3 in December by AJ alone), and Day 4 is a proposal; the page must not claim it was taught.
+    What it tests: the format line says a fourth day is proposed; the text names October, December
+    and Rhodeen; a "Day 4 (proposed)" row links the outline, slides and workbook, and each link
+    resolves to a file in the built site.
+    """
+    tiya = _cards(built_site)[0]
+    meta = re.search(r'class="?course-meta label"?>([^<]*)<', tiya)
+    assert meta and "a fourth proposed" in meta.group(1)
+    text = re.sub(r"<[^>]+>", " ", tiya)
+    assert "October" in text and "December" in text and "Rhodeen" in text
+    day4 = r'<li class="?course-materials__row"?><span class="?label"?>Day 4 \(proposed\)</span>(.*?)</li>'
+    row = re.search(day4, tiya)
+    assert row
+    links = re.findall(r'href="?(/presentations/tiya-applied-ai/[^" >]+)', row.group(1))
+    assert [link.rsplit("/", 1)[1] for link in links] == [
+        "day4-outline.html",
+        "day4-slides.html",
+        "participant-workbook-day4.html",
+    ]
+    for link in links:
+        assert (built_site / link.lstrip("/")).is_file(), link

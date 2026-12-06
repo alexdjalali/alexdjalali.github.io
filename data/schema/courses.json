@@ -2,7 +2,7 @@
   {
     "@type": "Course",
     "name": "Applied AI at TIYA Services",
-    "description": "A three-day onsite course: Generative AI for Daily Work with Microsoft 365 Copilot, Agentic AI with Microsoft Copilot using the Copilot agent builder, and Advanced Agents with Copilot Studio.",
+    "description": "A three-day onsite course, with a fourth day proposed: Generative AI for Daily Work with Microsoft 365 Copilot, Agentic AI with Microsoft Copilot using the Copilot agent builder, and Advanced Agents with Copilot Studio; the proposed fourth day is Build Your Own Agent Team in Copilot Studio. Days 1 and 2 ran in October 2026, co-taught with Alex Rhodeen; Days 2 and 3 ran again in December 2026.",
     "hasPart": [
       {
         "@type": "Course",
@@ -17,26 +17,44 @@
         "name": "Advanced Agents with Copilot Studio"
       }
     ],
-    "hasCourseInstance": {
-      "@type": "CourseInstance",
-      "courseMode": "Onsite",
-      "startDate": "2026-10-20",
-      "location": {
-        "@type": "Place",
-        "name": "TIYA Services",
-        "address": "Ft. Benning, GA"
-      },
-      "instructor": [
-        {
-          "@type": "Person",
-          "name": "AJ Djalali"
+    "hasCourseInstance": [
+      {
+        "@type": "CourseInstance",
+        "courseMode": "Onsite",
+        "startDate": "2026-10-20",
+        "location": {
+          "@type": "Place",
+          "name": "TIYA Services",
+          "address": "Ft. Benning, GA"
         },
-        {
-          "@type": "Person",
-          "name": "Alex Rhodeen"
-        }
-      ]
-    }
+        "instructor": [
+          {
+            "@type": "Person",
+            "name": "AJ Djalali"
+          },
+          {
+            "@type": "Person",
+            "name": "Alex Rhodeen"
+          }
+        ]
+      },
+      {
+        "@type": "CourseInstance",
+        "courseMode": "Onsite",
+        "startDate": "2026-12-01",
+        "location": {
+          "@type": "Place",
+          "name": "TIYA Services",
+          "address": "Ft. Benning, GA"
+        },
+        "instructor": [
+          {
+            "@type": "Person",
+            "name": "AJ Djalali"
+          }
+        ]
+      }
+    ]
   },
   {
     "@type": "Course",

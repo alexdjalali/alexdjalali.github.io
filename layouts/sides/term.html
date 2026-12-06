@@ -1,7 +1,8 @@
 {{ define "title" }}{{ .Title }} · {{ .Site.Title }}{{ end }}
 {{ define "content" }}
 {{- /* A side's landing page (ADR-0011): the `sides` taxonomy term page, served at the `url` its
-     content/sides/<side>/_index.md sets. Hero with the side's card figure, the pitch, its calls to action,
+     content/sides/<side>/_index.md sets. Hero with the side's card figure, the pitch, its calls to action, its trusted-by row (when the page sets
+     `trusted_label`),
      the side's pages (its main-menu entry's children), its talks from data/talks.yaml, and the posts tagged with
      the side, with a feed link. */ -}}
 {{- $side := .Data.Term -}}
@@ -22,6 +23,7 @@
   {{ .Content }}
 </article>
 {{ partial "side-cta.html" .Params.cta }}
+{{ with .Params.trusted_label }}<div class="side-trust">{{ partial "trusted.html" (dict "side" $side "label" .) }}</div>{{ end }}
 
 {{- range site.Menus.main }}{{ if eq .Identifier $side }}
 <section class="side-pages" aria-labelledby="side-pages">

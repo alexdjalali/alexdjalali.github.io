@@ -14,20 +14,21 @@ card: "courses/tiya-applied-ai"
 <div class="project-card">
   {{< construction "courses/tiya-applied-ai" >}}
   <h2>Applied AI at TIYA Services</h2>
-  <p class="course-meta label">Onsite · Three days · 2026 · Co-taught</p>
+  <p class="course-meta label">Onsite · Three days, a fourth proposed · 2026</p>
   <div class="project-tech-list">
     <span class="project-tech">Microsoft 365 Copilot</span>
     <span class="project-tech">Copilot agent builder</span>
     <span class="project-tech">Copilot Studio</span>
   </div>
   <p>
-    A three-day onsite course at TIYA Services, Ft. Benning, GA (2026), co-taught with Alex Rhodeen. Each day stands alone, with its own slides, workbook, agenda, assessment kit, and exercise files: <em>Generative AI for Daily Work</em> with Microsoft 365 Copilot; <em>Agentic AI with Microsoft Copilot</em>, building agents with the Copilot agent builder; and <em>Advanced Agents with Copilot Studio</em>, covering triggered, scheduled, and multi-agent work. A facilitator guide covers all three days.
+    A three-day onsite course at TIYA Services, Ft. Benning, GA (2026). Days 1 and 2 were co-taught with Alex Rhodeen on October 20 and 21; Days 2 and 3 were taught again by AJ on December 1 and 2. Each day stands alone, with its own slides, workbook, agenda, assessment kit, and exercise files: <em>Generative AI for Daily Work</em> with Microsoft 365 Copilot; <em>Agentic AI with Microsoft Copilot</em>, building agents with the Copilot agent builder; and <em>Advanced Agents with Copilot Studio</em>, covering triggered, scheduled, and multi-agent work. A facilitator guide covers all three days. A fourth day, <em>Build Your Own Agent Team in Copilot Studio</em>, is proposed: each participant designs a multi-agent, triggered system for their own job.
   </p>
   <ul class="course-materials">
     <li class="course-materials__row"><span class="label">Kit</span> <a href="/presentations/tiya-applied-ai/" class="bib-link" target="_blank" rel="noopener noreferrer">Instructor kit</a> <a href="/presentations/tiya-applied-ai/participants.html" class="bib-link" target="_blank" rel="noopener noreferrer">Participant materials</a></li>
     <li class="course-materials__row"><span class="label">Day 1</span> <a href="/presentations/tiya-applied-ai/day1-slides.html" class="bib-link" target="_blank" rel="noopener noreferrer">Slides</a> <a href="/presentations/tiya-applied-ai/participant-workbook-day1.html" class="bib-link" target="_blank" rel="noopener noreferrer">Workbook</a></li>
     <li class="course-materials__row"><span class="label">Day 2</span> <a href="/presentations/tiya-applied-ai/day2-slides.html" class="bib-link" target="_blank" rel="noopener noreferrer">Slides</a> <a href="/presentations/tiya-applied-ai/participant-workbook-day2.html" class="bib-link" target="_blank" rel="noopener noreferrer">Workbook</a> <a href="/presentations/tiya-applied-ai/day2-sops.html" class="bib-link" target="_blank" rel="noopener noreferrer">SOPs</a> <a href="/presentations/tiya-applied-ai/day2-prompt-agent-tips.html" class="bib-link" target="_blank" rel="noopener noreferrer">Top 10 tips</a></li>
     <li class="course-materials__row"><span class="label">Day 3</span> <a href="/presentations/tiya-applied-ai/day3-slides.html" class="bib-link" target="_blank" rel="noopener noreferrer">Slides</a> <a href="/presentations/tiya-applied-ai/participant-workbook-day3.html" class="bib-link" target="_blank" rel="noopener noreferrer">Workbook</a> <a href="/presentations/tiya-applied-ai/day3-outline.html" class="bib-link" target="_blank" rel="noopener noreferrer">Outline</a> <a href="/presentations/tiya-applied-ai/day3-demo-script.html" class="bib-link" target="_blank" rel="noopener noreferrer">Demo script</a></li>
+    <li class="course-materials__row"><span class="label">Day 4 (proposed)</span> <a href="/presentations/tiya-applied-ai/day4-outline.html" class="bib-link" target="_blank" rel="noopener noreferrer">Outline</a> <a href="/presentations/tiya-applied-ai/day4-slides.html" class="bib-link" target="_blank" rel="noopener noreferrer">Slides</a> <a href="/presentations/tiya-applied-ai/participant-workbook-day4.html" class="bib-link" target="_blank" rel="noopener noreferrer">Workbook</a></li>
   </ul>
 </div>
 

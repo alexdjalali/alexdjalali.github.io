@@ -1,0 +1,13 @@
+{{- /* The trusted-by row for one side (ADR-0011): the data/trusted.json entries whose `sides` include it, in file order.
+     Usage: partial "trusted.html" (dict "side" "business" "label" "Trusted By"). Renders nothing when no entry matches. */ -}}
+{{- $side := .side -}}
+{{- $orgs := slice -}}
+{{- range hugo.Data.trusted }}{{ if in (.sides | default slice) $side }}{{ $orgs = $orgs | append . }}{{ end }}{{ end -}}
+{{- with $orgs }}
+<div class="consulting__trust">
+  <p class="label">{{ $.label }}</p>
+  <p class="consulting__names">
+    {{- range $i, $org := . }}{{ if $i }}<span class="consulting__sep" aria-hidden="true">·</span>{{ end }}<a href="{{ $org.url }}" class="consulting__name" target="_blank" rel="noopener noreferrer">{{ $org.name }}</a>{{ end -}}
+  </p>
+</div>
+{{- end }}

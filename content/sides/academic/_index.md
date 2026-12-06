@@ -7,6 +7,7 @@ images:
 kicker: "Book III."
 headline: "Academic: semantics, logic, and the meaning of comparatives."
 card: "projects/dissertation"
+trusted_label: "Education"
 door_pitch: "Formal semantics, natural logic and discourse, from a Stanford PhD in Linguistics."
 door_proof: "{papers} papers · a dissertation on comparatives · talks from the LSA to ESSLLI"
 cta:

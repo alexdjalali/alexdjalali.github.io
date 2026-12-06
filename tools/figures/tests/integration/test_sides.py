@@ -284,3 +284,36 @@ def test_talk_without_a_known_side_fails_the_build(repo_root: Path, tmp_path: Pa
     assert proc.returncode != 0, f"build passed with sides: {bad}"
     assert "data/talks.yaml" in proc.stderr
     assert "business, teaching, academic" in proc.stderr
+
+
+BUSINESS_NAMES = ["Georgia Tech", "Zapier", "Salesforce", "Tableau", "StartX", "Nuance"]
+
+
+@pytest.mark.parametrize(
+    ("page", "label", "names"),
+    [
+        ("business/index.html", "Trusted By", BUSINESS_NAMES),
+        ("consulting/index.html", "Trusted By", BUSINESS_NAMES),
+        ("academic/index.html", "Education", ["Stanford", "Northwestern"]),
+        ("teaching/index.html", None, []),
+    ],
+)
+def test_trust_row_names_only_its_sides_organizations(
+    built_site: Path, page: str, label: str | None, names: list[str]
+) -> None:
+    """Business and Consulting name clients and employers; Academic names its schools; Teaching none.
+
+    Why this test is important: a single "Trusted By" row mixed universities into a sales list
+    (ADR-0011); each side should show the proof its own audience cares about.
+    What it tests: the row's label and its linked names, in ``data/trusted.json`` order, or no row.
+    """
+    html = read_html(built_site, page)
+    row = re.search(r'<div class="?consulting__trust"?>(.*?)</div>', html, re.DOTALL)
+    if label is None:
+        assert row is None
+        return
+    assert row
+    shown = re.search(r'<p class="?label"?>([^<]*)</p>', row.group(1))
+    assert shown and shown.group(1) == label
+    found = re.findall(r'class="?consulting__name"?[^>]*>([^<]+)</a>', row.group(1))
+    assert [unescape(n) for n in found] == names

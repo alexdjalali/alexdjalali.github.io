@@ -52,3 +52,18 @@ def test_talks_page_emits_one_event_per_talk(built_site: Path, repo_root: Path) 
     days_two_three = next(o for o in found if o["name"].endswith("Days 2 and 3"))
     assert len(days_two_three["performer"]) == 1
     assert not (repo_root / "data" / "schema" / "presentations.json").exists()
+
+
+def test_tiya_course_schema_names_both_deliveries_and_a_proposed_day(built_site: Path) -> None:
+    """The TIYA Course says three days were taught and a fourth is proposed, with one instance per delivery.
+
+    Why this test is important: search engines read this markup as fact; it must say what the page says.
+    What it tests: the description mentions the proposed fourth day; the October instance names two
+    instructors and the December instance one.
+    """
+    found = [o for o in _ld(read_html(built_site, "courses/index.html")) if o.get("@type") == "Course"]
+    tiya = next(o for o in found if o["name"] == "Applied AI at TIYA Services")
+    assert "fourth" in tiya["description"] and "proposed" in tiya["description"]
+    instances = {i["startDate"]: i for i in tiya["hasCourseInstance"]}
+    assert len(instances["2026-10-20"]["instructor"]) == 2
+    assert [p["name"] for p in instances["2026-12-01"]["instructor"]] == ["AJ Djalali"]

@@ -7,6 +7,7 @@ images:
 kicker: "Book I."
 headline: "Business: AI products, built and sold."
 card: "projects/perceptivepanda"
+trusted_label: "Trusted By"
 door_pitch: "AI products built from the research lab to acquisition, and advice for the teams building the next ones."
 door_proof: "Ask Data at Tableau · PerceptivePanda, acquired by Zapier · {patents} patents"
 cta:

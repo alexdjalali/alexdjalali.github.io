@@ -5,6 +5,7 @@
 .side-pitch > :first-child { margin-top: 0; }
 
 .side-cta { display: flex; flex-wrap: wrap; gap: .75rem; padding: 2rem 0 3.5rem; }
+.side-trust { padding: 0 0 3rem; }  /* the row's own styles are in consulting.css */
 
 .side-pages, .side-talks, .side-writing { padding: 3rem 0; border-top: 1px solid var(--black); }
 .side-pages__list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(19rem, 100%), 1fr)); gap: 2rem 3rem; margin: 0; padding: 0; list-style: none; }
