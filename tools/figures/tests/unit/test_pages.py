@@ -10,7 +10,7 @@ from pathlib import Path
 import pytest
 
 from figures.bib import load_entries, patent_pending
-from figures.constructions import SCALEUPS, TIYA_DAYS, cohort, days_two_three
+from figures.constructions import SCALEUPS, cohort, days_one_two, days_two_three, three_days
 from figures.data import load_locations, load_timeline
 from figures.model import Figure, FigureContext
 from figures.pages import PAGE_FIGURES, career_lanes, lifeline, patent_output, research_output
@@ -111,13 +111,40 @@ def test_cohort_draws_ten_scaleups_around_one_campus(ctx: FigureContext) -> None
     assert len(re.findall(r'<rect[^>]*width="12.00" height="12.00"', svg)) == 2  # a wash: halo + body
 
 
+_WASH = r'<rect[^>]*width="24.00" height="24.00" fill="#'
+_OUTLINE = r'<rect[^>]*fill="none"'
+
+
 def test_days_two_three_washes_only_the_days_being_taught(ctx: FigureContext) -> None:
-    """Days 2 and 3 are washed in colour and dated; day 1 is drawn as an outline only."""
+    """The December delivery: days 2 and 3 washed and dated December 1 and 2; day 1 an outline."""
     svg = days_two_three(ctx).svg
-    assert len(re.findall(r'<rect[^>]*width="24.00" height="24.00" fill="#', svg)) == 2 * 2  # two washes
-    assert len(re.findall(r'<rect[^>]*fill="none"', svg)) == 1
-    for _, _, date in TIYA_DAYS[1:]:
-        assert f">{date}<" in svg
+    assert len(re.findall(_WASH, svg)) == 2 * 2  # two washes, each a halo and a body
+    assert len(re.findall(_OUTLINE, svg)) == 1
+    assert ">Dec 1<" in svg and ">Dec 2<" in svg
+    assert "Oct" not in svg
+
+
+def test_days_one_two_washes_only_the_days_being_taught(ctx: FigureContext) -> None:
+    """The October delivery: days 1 and 2 washed and dated October 20 and 21; day 3 an outline.
+
+    Why this test is important: the two TIYA talks are different deliveries (ADR-0011); a figure
+    that dated the wrong days would contradict the citation beside it.
+    What it tests: two washes, one outline, both October dates, no December date, and a caption
+    naming both dates.
+    """
+    figure = days_one_two(ctx)
+    assert len(re.findall(_WASH, figure.svg)) == 2 * 2
+    assert len(re.findall(_OUTLINE, figure.svg)) == 1
+    assert ">Oct 20<" in figure.svg and ">Oct 21<" in figure.svg
+    assert "Dec" not in figure.svg
+    assert "October 20" in figure.caption and "October 21" in figure.caption
+
+
+def test_three_days_is_undated(ctx: FigureContext) -> None:
+    """The course figure washes all three days and dates none of them: it describes the course."""
+    svg = three_days(ctx).svg
+    assert len(re.findall(_WASH, svg)) == 3 * 2
+    assert "Oct" not in svg and "Dec" not in svg
 
 
 @pytest.mark.parametrize("key", sorted(EXPECTED_KEYS))

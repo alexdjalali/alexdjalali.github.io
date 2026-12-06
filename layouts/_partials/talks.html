@@ -1,0 +1,29 @@
+{{- /* A list of talks from data/talks.yaml (ADR-0011). Usage: partial "talks.html" (dict "talks" <slice of entries>).
+     Each entry's `sides` must name one or more of params.sides (sides-guard.html stops the build otherwise).
+     Renders the figure beside the citation (authors, title, venue), then links, BibTeX and an abstract for the
+     toggle in assets/js/publication-abstract.js. Field reference: the comment at the top of data/talks.yaml. */ -}}
+<ul class="cv-list">
+  {{- range .talks }}
+  {{- partial "sides-guard.html" (dict "where" (printf "data/talks.yaml (%s)" .title) "sides" .sides) }}
+  {{- $parts := split .figure "/" }}
+  {{- $cites := slice }}
+  {{- range .authors }}{{ $cites = $cites | append (cond (eq .cite "Djalali, AJ") (printf "<strong>%s</strong>" .cite) .cite) }}{{ end }}
+  <li>{{ partial "figure.html" (dict "kind" (index $parts 0) "key" (index $parts 1)) }}
+  <div class="talk-body">
+  <span class="pub-authors">{{ if .et_al }}{{ index $cites 0 | safeHTML }} et al.{{ else }}{{ delimit $cites ", " " and " | safeHTML }}.{{ end }}</span>
+  <span class="pub-title">{{ if .title_url }}<a href="{{ .title_url }}" target="_blank" rel="noopener noreferrer">{{ end }}"{{ .title }}."{{ if .title_url }}</a>{{ end }}</span>
+  <span class="pub-extra">{{ .extra | safeHTML }}</span>
+  <br>
+  {{- range .links }}
+  <a href="{{ .url }}" class="bib-link"{{ if .download }} download{{ end }}{{ if .external }} target="_blank" rel="noopener noreferrer"{{ end }}>{{ .label }}</a>
+  {{- end }}
+  {{- with .bib }}
+  <a href="{{ . }}" class="bib-link" download target="_blank" rel="noopener noreferrer">BibTeX</a>
+  {{- end }}
+  {{- with .abstract }}
+  <span class="pub-abstract">{{ . | safeHTML }}</span>
+  {{- end }}
+  </div>
+  </li>
+  {{- end }}
+</ul>

@@ -1,10 +1,31 @@
 {{ define "title" }}{{ .Title }} · {{ .Site.Title }}{{ end }}
 {{ define "content" }}
+{{- /* Talks, the speaker page (ADR-0011): a pitch and the "Invite me to speak" call to action from front matter,
+     then every talk in data/talks.yaml grouped by side in params.sides order. A talk with two sides is listed
+     once, under its first. */ -}}
 <section class="page-hero">
   <p class="kicker">{{ .Params.kicker }}</p>
   <h1 class="display">{{ partial "rise.html" .Params.headline }}</h1>
 </section>
-<article class="research-content talks-content">
+<article class="prose talks-pitch">
   {{ .Content }}
+</article>
+{{ with .Params.cta }}{{ partial "side-cta.html" . }}{{ end }}
+{{- /* Guard every talk first: one with no side or only unknown ones would otherwise fall into no group. */ -}}
+{{- range hugo.Data.talks }}{{ partial "sides-guard.html" (dict "where" (printf "data/talks.yaml (%s)" .title) "sides" .sides) }}{{ end }}
+<article class="research-content talks-content">
+  {{- range site.Params.sides }}
+  {{- $side := . }}
+  {{- $group := slice }}
+  {{- range hugo.Data.talks }}{{ if eq (index (.sides | default (slice "")) 0) $side }}{{ $group = $group | append . }}{{ end }}{{ end }}
+  {{- with $group }}
+  {{- with site.GetPage (printf "/sides/%s" $side) }}
+  <section class="talks-group" aria-labelledby="talks-{{ $side }}">
+    <h2 id="talks-{{ $side }}">{{ .Title }}</h2>
+    {{ partial "talks.html" (dict "talks" $group) }}
+  </section>
+  {{- end }}
+  {{- end }}
+  {{- end }}
 </article>
 {{ end }}

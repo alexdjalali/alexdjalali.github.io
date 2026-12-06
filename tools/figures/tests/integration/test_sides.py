@@ -3,11 +3,14 @@
 from __future__ import annotations
 
 import re
+import shutil
 import tomllib
 from html import unescape
 from pathlib import Path
+from typing import Any
 
 import pytest
+import yaml
 
 from tests.helpers import hugo_build, published_posts, read_html, scratch_site
 
@@ -204,3 +207,80 @@ def test_kickers_match_their_book(built_site: Path) -> None:
             assert not kicker or "Book " not in kicker.group(1), rel
         checked += 1
     assert checked > 20, "expected most pages to highlight a Book"
+
+
+def _talks(repo_root: Path) -> list[dict[str, Any]]:
+    """Return the entries of ``data/talks.yaml``."""
+    talks: list[dict[str, Any]] = yaml.safe_load(
+        (repo_root / "data" / "talks.yaml").read_text(encoding="utf-8")
+    )
+    return talks
+
+
+def _talk_titles(html: str) -> list[str]:
+    """Return the talk titles on a page, in order, without quotes or the final period."""
+    titles = re.findall(r'class="?pub-title"?>(.*?)</span>', html, re.DOTALL)
+    return [unescape(re.sub(r"<[^>]+>", "", t)).strip().strip('"').rstrip(".") for t in titles]
+
+
+@pytest.mark.parametrize("side", SIDES)
+def test_landing_page_lists_its_talks(built_site: Path, repo_root: Path, side: str) -> None:
+    """``/<side>/`` lists exactly the talks whose ``sides`` include it.
+
+    Why this test is important: a talk that serves two audiences (the IDEaS talk) must reach both,
+    and a talk must never leak onto a side it does not belong to.
+    What it tests: the talk titles on the landing page equal the data's titles for that side.
+    """
+    expected = [str(t["title"]) for t in _talks(repo_root) if side in t["sides"]]
+    assert _talk_titles(read_html(built_site, f"{side}/index.html")) == expected
+
+
+def test_talks_page_groups_each_talk_once_under_its_first_side(built_site: Path, repo_root: Path) -> None:
+    """``/presentations/`` groups the talks under Business, Teaching, Academic, each talk once.
+
+    Why this test is important: the full list stays at its old URL (ADR-0011, Decision 6); a talk
+    with two sides must not appear twice there.
+    What it tests: the group headings in ``params.sides`` order, and each group's titles equal the
+    data's titles whose first side is that group, in data order.
+    """
+    html = read_html(built_site, "presentations/index.html")
+    groups = re.findall(r'<section class="?talks-group"?.*?</section>', html, re.DOTALL)
+    headings = [re.search(r"<h2[^>]*>([^<]*)</h2>", g) for g in groups]
+    assert [h.group(1) if h else None for h in headings] == ["Business", "Teaching", "Academic"]
+    talks = _talks(repo_root)
+    for side, group in zip(SIDES, groups, strict=True):
+        assert _talk_titles(group) == [str(t["title"]) for t in talks if t["sides"][0] == side], side
+
+
+def test_talks_page_invites_speaking_requests(built_site: Path, repo_root: Path) -> None:
+    """``/presentations/`` opens with a speaker pitch and an "Invite me to speak" email button.
+
+    Why this test is important: the talks page is the speaker page; without the button an
+    organizer has to hunt for an address.
+    What it tests: a solid button labelled "Invite me to speak" whose href is a mailto to
+    ``params.email`` with the subject ``Speaking inquiry``.
+    """
+    email = tomllib.loads((repo_root / "hugo.toml").read_text(encoding="utf-8"))["params"]["email"]
+    html = read_html(built_site, "presentations/index.html")
+    button = re.search(r'<a href="?([^" >]+)"? class="?btn btn--solid"?[^>]*>(.*?)</a>', html, re.DOTALL)
+    assert button and "Invite me to speak" in button.group(2)
+    assert button.group(1) == f"mailto:{email}?subject=Speaking%20inquiry"
+
+
+@pytest.mark.parametrize("bad", ["[]", "[marketing]"])
+def test_talk_without_a_known_side_fails_the_build(repo_root: Path, tmp_path: Path, bad: str) -> None:
+    """A talk with no sides, or an unknown one, stops ``hugo`` and names ``data/talks.yaml``.
+
+    Why this test is important: a talk with a bad side would vanish from every landing page and from
+    its group on ``/presentations/`` without a sound.
+    What it tests: the build exits non-zero, and stderr names the data file and the allowed sides.
+    """
+    site = scratch_site(repo_root, tmp_path / "site")
+    shutil.copy(repo_root / "content" / "presentations.md", site / "content" / "presentations.md")
+    talks = site / "data" / "talks.yaml"
+    text = talks.read_text(encoding="utf-8")
+    talks.write_text(text.replace("sides: [business]", f"sides: {bad}", 1), encoding="utf-8")
+    proc = hugo_build(site)
+    assert proc.returncode != 0, f"build passed with sides: {bad}"
+    assert "data/talks.yaml" in proc.stderr
+    assert "business, teaching, academic" in proc.stderr

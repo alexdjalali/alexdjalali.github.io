@@ -2,7 +2,8 @@
 {{ define "content" }}
 {{- /* A side's landing page (ADR-0011): the `sides` taxonomy term page, served at the `url` its
      content/sides/<side>/_index.md sets. Hero with the side's card figure, the pitch, its calls to action,
-     the side's pages (its main-menu entry's children), and the posts tagged with the side, with a feed link. */ -}}
+     the side's pages (its main-menu entry's children), its talks from data/talks.yaml, and the posts tagged with
+     the side, with a feed link. */ -}}
 {{- $side := .Data.Term -}}
 {{- $self := .RelPermalink -}}
 {{- $card := split .Params.card "/" -}}
@@ -36,6 +37,15 @@
   </ul>
 </section>
 {{- end }}{{ end }}
+
+{{- $talks := slice }}
+{{- range hugo.Data.talks }}{{ if in (.sides | default slice) $side }}{{ $talks = $talks | append . }}{{ end }}{{ end }}
+{{- with $talks }}
+<section class="side-talks" aria-labelledby="side-talks">
+  <div class="section-title"><h2 id="side-talks">Talks</h2><a href="{{ "presentations/" | relURL }}" class="ul label">All talks →</a></div>
+  <div class="research-content talks-content">{{ partial "talks.html" (dict "talks" .) }}</div>
+</section>
+{{- end }}
 
 {{- with .Pages.ByDate.Reverse }}
 <section class="side-writing" aria-labelledby="side-writing">

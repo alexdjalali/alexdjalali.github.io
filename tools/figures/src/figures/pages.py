@@ -134,7 +134,7 @@ PAGE_FIGURES: dict[str, FigureBuilder] = {
     "pages/not-found": c.not_found,
     "pages/scout": c.scout,
     "talks/enforcing-engineering-discipline": c.ratchet,
-    "talks/tiya-applied-ai": c.three_days,
+    "talks/tiya-applied-ai": c.days_one_two,
     "talks/gt-medellin-scaleups": c.cohort,
     "talks/tiya-applied-ai-days-2-3": c.days_two_three,
     "talks/esslli-2014-conceptual-epistemic": c.mediated,

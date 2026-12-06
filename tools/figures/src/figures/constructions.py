@@ -24,22 +24,26 @@ def ratchet(_ctx: FigureContext) -> Figure:
 
 
 TIYA_DAYS = (
-    (B, "Generative AI", ""),
-    (Y, "Agentic AI", "Dec 1"),
-    (R, "Advanced", "Dec 2"),
+    (B, "Generative AI"),
+    (Y, "Agentic AI"),
+    (R, "Advanced"),
 )
-"""``(colour, label, date)`` for each TIYA course day; the date is set only for scheduled sessions."""
+"""``(colour, label)`` for each TIYA course day."""
 
 
-def _course_days(taught: tuple[int, ...]) -> Fig:
-    """Draw the three TIYA days, washing the ``taught`` ones (1-based) and outlining the rest."""
+def _course_days(taught: tuple[int, ...], dates: tuple[str, ...] = ()) -> Fig:
+    """Draw the three TIYA days, washing the ``taught`` ones (1-based) and outlining the rest.
+
+    ``dates`` labels the taught days, in order, for one delivery; the course figure passes none.
+    """
+    when = dict(zip(taught, dates, strict=True)) if dates else {}
     f = Fig(LEAD)
-    for i, (c, label, date) in enumerate(TIYA_DAYS):
+    for i, (c, label) in enumerate(TIYA_DAYS):
         x = 10 + i * 28
         if i + 1 in taught:
             f.wash(rect(x, 30, 24, 24, c))
-            if date and len(taught) < len(TIYA_DAYS):
-                f.text(x + 12, 24, date, 3.2, italic=False)
+            if i + 1 in when:
+                f.text(x + 12, 24, when[i + 1], 3.2, italic=False)
         else:
             f.pop(
                 f'<rect x="{x:.2f}" y="30.00" width="24.00" height="24.00" fill="none" '
@@ -52,14 +56,24 @@ def _course_days(taught: tuple[int, ...]) -> Fig:
 
 
 def three_days(_ctx: FigureContext) -> Figure:
-    """Draw the TIYA course: three days, three squares."""
+    """Draw the TIYA course: three days, three squares, undated."""
     f = _course_days((1, 2, 3))
     return Figure(f.svg(), "Three squares for the three course days: generative AI, agentic AI, advanced")
 
 
+def days_one_two(_ctx: FigureContext) -> Figure:
+    """Draw the October TIYA delivery: days 1 and 2 washed and dated, day 3 outlined."""
+    f = _course_days((1, 2), ("Oct 20", "Oct 21"))
+    caption = (
+        "Three squares for the three TIYA course days; days 1 and 2, generative AI on October 20 and "
+        "agentic AI on October 21, are filled in, and day 3 is an outline"
+    )
+    return Figure(f.svg(), caption)
+
+
 def days_two_three(_ctx: FigureContext) -> Figure:
-    """Draw the TIYA days 2 and 3 sessions: day 1 outlined, days 2 and 3 washed and dated."""
-    f = _course_days((2, 3))
+    """Draw the December TIYA delivery: day 1 outlined, days 2 and 3 washed and dated."""
+    f = _course_days((2, 3), ("Dec 1", "Dec 2"))
     caption = (
         "Three squares for the three TIYA course days; day 1 is an outline, and days 2 and 3, "
         "agentic AI on December 1 and advanced agents on December 2, are filled in"

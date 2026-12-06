@@ -1,0 +1,147 @@
+# Talks, newest first (ADR-0011, Decision 3). Rendered by layouts/_partials/talks.html on /presentations/
+# (grouped by first side) and on each side's landing page; the Event JSON-LD in
+# layouts/_partials/head/json-ld.html is built from the same entries.
+#
+# Fields:
+#   figure     <kind>/<key> of the generated figure (layouts/_partials/figures/)
+#   sides      one or more of params.sides; the build stops on a missing or unknown side
+#   authors    [{cite, person}]: cite is shown ("Djalali, AJ" is bolded), person names the schema.org performer
+#   et_al      true to cite as "<first author> et al."
+#   title      the talk's title, without quotes or final period
+#   title_url  optional link on the title
+#   extra      venue line, HTML
+#   year, location {name, address}, event (optional schema.org superEvent name), description (plain)
+#   links      [{label, url, download, external}]
+#   bib        optional BibTeX path; abstract optional
+
+- figure: talks/tiya-applied-ai-days-2-3
+  sides: [teaching]
+  authors:
+    - {cite: "Djalali, AJ", person: "AJ Djalali"}
+  title: "Applied AI at TIYA Services, Days 2 and 3"
+  extra: "Days 2 and 3 of the three-day onsite course: <em>Agentic AI with Microsoft Copilot</em> (December 1) and <em>Advanced Agents with Copilot Studio</em> (December 2). TIYA Services, Ft. Benning, GA. 2026."
+  year: 2026
+  location: {name: "TIYA Services", address: "Ft. Benning, GA"}
+  description: "Days 2 and 3 of a three-day onsite course: Agentic AI with Microsoft Copilot and Advanced Agents with Copilot Studio."
+  links:
+    - {label: "Day 2 slides", url: "/presentations/tiya-applied-ai/day2-slides.html", external: true}
+    - {label: "Day 2 workbook", url: "/presentations/tiya-applied-ai/participant-workbook-day2.html", external: true}
+    - {label: "Day 3 slides", url: "/presentations/tiya-applied-ai/day3-slides.html", external: true}
+    - {label: "Day 3 workbook", url: "/presentations/tiya-applied-ai/participant-workbook-day3.html", external: true}
+    - {label: "Course and materials", url: "/courses/"}
+
+- figure: talks/gt-medellin-scaleups
+  sides: [business]
+  authors:
+    - {cite: "Djalali, AJ", person: "AJ Djalali"}
+  title: "From Startup to Acquisition: A Founder Session with the GT Medellín Scaleups"
+  extra: "Met with the second cohort of Medellín scaleups visiting Georgia Tech, hosted by EI2 Global and GT Medellín. Centergy, Georgia Institute of Technology, Atlanta, GA. 2026."
+  year: 2026
+  location: {name: "Centergy, Georgia Institute of Technology", address: "Atlanta, GA"}
+  description: "A founder session with the second cohort of Medellín scaleups visiting Georgia Tech, hosted by EI2 Global and GT Medellín."
+  links:
+    - {label: "GT Medellín", url: "https://gtmedellin.org/", external: true}
+
+- figure: talks/tiya-applied-ai
+  sides: [teaching]
+  authors:
+    - {cite: "Djalali, AJ", person: "AJ Djalali"}
+    - {cite: "Rhodeen, Alex", person: "Alex Rhodeen"}
+  title: "Applied AI at TIYA Services, Days 1 and 2"
+  extra: "Days 1 and 2 of the three-day onsite course: <em>Generative AI for Daily Work</em> (October 20) and <em>Agentic AI with Microsoft Copilot</em> (October 21). TIYA Services, Ft. Benning, GA. 2026."
+  year: 2026
+  location: {name: "TIYA Services", address: "Ft. Benning, GA"}
+  description: "Days 1 and 2 of a three-day onsite course: Generative AI for Daily Work and Agentic AI with Microsoft Copilot."
+  links:
+    - {label: "Day 1 slides", url: "/presentations/tiya-applied-ai/day1-slides.html", external: true}
+    - {label: "Day 1 workbook", url: "/presentations/tiya-applied-ai/participant-workbook-day1.html", external: true}
+    - {label: "Day 2 slides", url: "/presentations/tiya-applied-ai/day2-slides.html", external: true}
+    - {label: "Day 2 workbook", url: "/presentations/tiya-applied-ai/participant-workbook-day2.html", external: true}
+    - {label: "Course and materials", url: "/courses/"}
+
+- figure: talks/enforcing-engineering-discipline
+  sides: [teaching, business]
+  authors:
+    - {cite: "Djalali, AJ", person: "AJ Djalali"}
+  title: "Enforcing Engineering Discipline with AI"
+  extra: "<em>IDEaS Upskilling Workshop on AI for Research</em>, Georgia Institute of Technology, Atlanta, GA. 2026."
+  year: 2026
+  location: {name: "Georgia Institute of Technology", address: "Atlanta, GA"}
+  event: "IDEaS Upskilling Workshop on AI for Research"
+  description: "A talk at the IDEaS Upskilling Workshop on AI for Research: the software engineering lifecycle hasn't changed, but with AI it is now enforceable."
+  links:
+    - {label: "Slides", url: "/presentations/enforcing-engineering-discipline.html", external: true}
+    - {label: "Download HTML", url: "/presentations/enforcing-engineering-discipline.html", download: true, external: true}
+    - {label: "Download PDF", url: "/presentations/enforcing-engineering-discipline.pdf", download: true, external: true}
+    - {label: "Script", url: "/presentations/enforcing-engineering-discipline-script.md", download: true, external: true}
+
+- figure: talks/esslli-2014-conceptual-epistemic
+  sides: [academic]
+  authors:
+    - {cite: "Djalali, AJ", person: "AJ Djalali"}
+    - {cite: "Sven Lauer", person: "Sven Lauer"}
+  title: "A conceptual-epistemic perspective on model theory"
+  extra: "<em>Workshop on Models in Formal Semantics and Pragmatics, ESSLLI 2014</em>, University of Tübingen. 2014."
+  year: 2014
+  location: {name: "University of Tübingen", address: "Tübingen, Germany"}
+  event: "Workshop on Models in Formal Semantics and Pragmatics, ESSLLI 2014"
+  description: "The mass/count distinction as a contrast in conceptualization, with a level of conceptual representation mediating between language and the world."
+  bib: "/bib/talks/lauer2014conceptual.bib"
+  abstract: "This talk argues that the mass/count distinction is neither directly observed in the world nor a matter of arbitrary linguistic convention, but rather a contrast in conceptualization. The analysis develops a conceptual-epistemic perspective on model-theoretic semantics, proposing that a level of conceptual representation mediates the relation between natural language and the world, with implications for how formal models should be interpreted."
+
+- figure: talks/countability-2010
+  sides: [academic]
+  authors:
+    - {cite: "Djalali, AJ", person: "AJ Djalali"}
+  et_al: true
+  title: "Extension, ontological type, and morphosyntactic class: Three ingredients of countability"
+  extra: "<em>Conference on Empirical, Theoretical and Computational Approaches to Countability in Natural Language</em>, Ruhr-Universität Bochum. 2010."
+  year: 2010
+  location: {name: "Ruhr-Universität Bochum", address: "Bochum, Germany"}
+  event: "Conference on Empirical, Theoretical and Computational Approaches to Countability in Natural Language"
+  description: "Three factors that jointly determine whether a noun is count or mass."
+  bib: "/bib/talks/clausen2010extension.bib"
+  abstract: "This paper identifies three factors that jointly determine the mass/count status of nominals: the extension of a noun's denotation, the ontological type of the entities in that extension, and the morphosyntactic class of the noun. The analysis argues that no single factor is sufficient to predict countability, and that the interaction among all three ingredients is required to account for the full range of cross-linguistic variation in the mass/count distinction."
+
+- figure: talks/lsa-2008-bridging
+  sides: [academic]
+  authors:
+    - {cite: "Djalali, AJ", person: "AJ Djalali"}
+  et_al: true
+  title: "The effect of focus on bridging inferences"
+  title_url: "https://linguistics.northwestern.edu/documents/award-winners/linguistics-undergraduate-award-past-winner-djalali.pdf"
+  extra: "<em>LSA Annual Meeting</em>, Chicago, IL. 2008."
+  year: 2008
+  location: {name: "LSA Annual Meeting", address: "Chicago, IL"}
+  event: "LSA Annual Meeting"
+  description: "A perception experiment on how prosodic focus shifts the referents listeners choose for bridging inferences."
+  bib: "/bib/talks/djalali2008bridging.bib"
+  abstract: "This paper investigates how prosodic focus affects bridging inferences in discourse comprehension. A perception experiment tests the effects of shifting prosody on potentially ambiguous bridging inferences, finding that listeners systematically vary their referent assignment based on heavy focus on specific lexical items. The results suggest that bridging and contrastive inferences pattern similarly, indicating an underlying connection between the two phenomena that may be captured by a formal theory of discourse and context."
+
+- figure: talks/lsa-2008-scalar
+  sides: [academic]
+  authors:
+    - {cite: "Djalali, AJ", person: "AJ Djalali"}
+  et_al: true
+  title: "The effects of scale type and salience on the interpretation of scalar implicature"
+  extra: "<em>LSA Annual Meeting</em>, Linguistic Society of America. 2008."
+  year: 2008
+  location: {name: "Linguistic Society of America"}
+  event: "LSA Annual Meeting"
+  description: "An experiment on whether scale type and the salience of alternatives affect the strength of scalar implicature."
+  bib: "/bib/talks/baker2008scalar.bib"
+  abstract: "This paper investigates whether scale type (open vs. closed) and salience of alternatives affect the strength of scalar implicature. The experimental results show that expression type&mdash;numerals, quantifiers and modals, and gradable adjectives&mdash;is a more reliable predictor of implicature strength than boundedness. The gradience of the data challenges the assumption that scalar implicature is a uniform phenomenon and motivates a more nuanced account of the relationship between generalized conversational implicatures and truth conditions."
+
+- figure: talks/lsa-2007-said-implicated
+  sides: [academic]
+  authors:
+    - {cite: "Djalali, AJ", person: "AJ Djalali"}
+  et_al: true
+  title: "Distinguishing among contextually-determined aspects of utterance meaning: An empirical investigation"
+  extra: "<em>LSA Annual Meeting</em>, Linguistic Society of America, Anaheim, CA. 2007."
+  year: 2007
+  location: {name: "LSA Annual Meeting", address: "Anaheim, CA"}
+  event: "LSA Annual Meeting"
+  description: "An empirical study finding that the line between what is said and what is implicated is gradient rather than categorical."
+  bib: "/bib/talks/larson2007contextual.bib"
+  abstract: "This paper addresses the theoretical distinction between context-dependent and context-independent aspects of utterance interpretation, a standard assumption in current theories of meaning. The authors empirically investigate whether speakers can systematically distinguish these aspects, examining possible contextual and grammatical factors that influence the degree of incorporation and the strength of conversational implicatures. The findings suggest that the distinction between what is said and what is implicated is gradient rather than categorical."

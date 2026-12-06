@@ -142,10 +142,23 @@
 </script>
 {{- end -}}
 
-{{- /* Pages with data/schema/<page>.json (Courses, Talks): one schema.org object per entry, linked to the page. */ -}}
+{{- /* Pages with data/schema/<page>.json (Courses): one schema.org object per entry, linked to the page. */ -}}
 {{- $page := . }}
 {{- with .File }}{{ with index hugo.Data.schema .ContentBaseName }}
 {{- range . }}
 <script type="application/ld+json">{{ merge (dict "@context" "https://schema.org" "url" $page.Permalink) . | jsonify | safeJS }}</script>
 {{- end }}
 {{- end }}{{ end -}}
+
+{{- /* Talks: one schema.org Event per entry of data/talks.yaml (ADR-0011), one performer per author. */ -}}
+{{- if eq .Type "presentations" }}
+{{- range hugo.Data.talks }}
+{{- $performers := slice }}
+{{- range .authors }}{{ $performers = $performers | append (dict "@type" "Person" "name" .person) }}{{ end }}
+{{- $place := dict "@type" "Place" "name" .location.name }}
+{{- with .location.address }}{{ $place = merge $place (dict "address" .) }}{{ end }}
+{{- $event := dict "@context" "https://schema.org" "@type" "Event" "name" .title "description" .description "startDate" (string .year) "eventAttendanceMode" "https://schema.org/OfflineEventAttendanceMode" "location" $place "performer" $performers "url" $page.Permalink }}
+{{- with .event }}{{ $event = merge $event (dict "superEvent" (dict "@type" "Event" "name" .)) }}{{ end }}
+<script type="application/ld+json">{{ $event | jsonify | safeJS }}</script>
+{{- end }}
+{{- end -}}

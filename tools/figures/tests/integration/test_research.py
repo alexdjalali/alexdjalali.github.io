@@ -6,6 +6,7 @@ import re
 from pathlib import Path
 
 import pytest
+import yaml
 
 from tests.helpers import read_html
 
@@ -63,11 +64,20 @@ def test_abstract_toggle_selector_matches_each_abstract(built_site: Path, repo_r
 
 
 def test_talks_has_a_figure_per_talk_and_all_links(built_site: Path, repo_root: Path) -> None:
-    """Every talk's figure renders (one per construction in the source) and every bib-link href is present."""
+    """Every talk in ``data/talks.yaml`` renders once with its figure, its links and its BibTeX.
+
+    Why this test is important: the talks moved from hand-written HTML to data (ADR-0011); a field
+    the partial forgets to render would silently drop a slide deck or a citation.
+    What it tests: one figure and one ``talk-body`` per entry, every link URL and BibTeX path in
+    the data, and the Day 1 materials the October delivery added.
+    """
+    talks = yaml.safe_load((repo_root / "data" / "talks.yaml").read_text(encoding="utf-8"))
     html = read_html(built_site, "presentations/index.html")
-    source = (repo_root / "content" / "presentations.md").read_text(encoding="utf-8")
-    talks = source.count('{{< construction "talks/')
-    assert talks >= 1
-    assert html.count("<svg role=") == talks
-    for href in set(re.findall(r'href="([^"]+)" class="bib-link"', source)):
-        assert href in html, href
+    assert len(talks) == 9
+    assert html.count("<svg role=") == html.count("talk-body") == len(talks)
+    for talk in talks:
+        for href in [link["url"] for link in talk.get("links", [])] + [talk.get("bib")]:
+            if href:
+                assert re.search(rf'href="?{re.escape(href)}"?', html), href
+    for day1 in ("day1-slides.html", "participant-workbook-day1.html"):
+        assert f"/presentations/tiya-applied-ai/{day1}" in html

@@ -18,7 +18,7 @@ assets/
   css/tokens.css            Design tokens: palette, IBM Plex fonts (the only file with colour literals)
   css/*.css, css/pages/     Base, motion, components, content, syntax; one stylesheet per page type
   js/                       reveal.js (scroll reveal), topic-filter, search, timelines, card-deck, share, abstract toggle
-data/                       topics.json, trusted.json, locations.json, timeline.json, technologies.json, schema/<page>.json (schema.org objects for that page); figures/research.json is generated
+data/                       talks.yaml (every talk, its sides, and the source of the Talks Event JSON-LD), topics.json, trusted.json, locations.json, timeline.json, technologies.json, schema/<page>.json (schema.org objects for that page, e.g. courses); figures/research.json is generated
 tools/figures/              Python figure generator (uv, ruff, basedpyright, pytest)
 static/
   bib/                      25 individual BibTeX files (publications, dissertation, patents)
