@@ -91,6 +91,8 @@ def page(key: str, day: Day, logo: str) -> str:
         for s in day.sessions
     )
     outcomes = "".join(f"<li>{o}</li>" for o in day.outcomes)
+    # The lecturer is listed first; anyone else teaching the day gets an Instructor row.
+    assistants = "".join(f"      <div><dt>Instructor</dt><dd>{n}</dd></div>\n" for n in day.instructors[1:])
     css = (HERE / "agenda.css").read_text()
     return (
         HEAD.format(title=f"TIYA AI {day.label} Agenda · {day.title}", css=css)
@@ -110,7 +112,7 @@ def page(key: str, day: Day, logo: str) -> str:
       <div><dt>Hours</dt><dd>{day.hours}</dd></div>
       <div><dt>Tool</dt><dd>{day.tool}</dd></div>
       <div><dt>Location</dt><dd>TIYA Services Office</dd></div>
-      <div><dt>Instructors</dt><dd>Alex Djalali, Alex Rhodeen</dd></div>
+      <div><dt>{"Instructors" if len(day.instructors) > 1 else "Instructor"}</dt><dd>{", ".join(day.instructors)}</dd></div>
     </dl>
   </div>
   <div class="gold-rule"></div>
@@ -154,8 +156,7 @@ def page(key: str, day: Day, logo: str) -> str:
       <div><dt>Prerequisite</dt><dd>{day.prerequisite}</dd></div>
       <div><dt>Cohorts</dt><dd>About 30 participants per cohort. Cohorts attend on separate days for more individual attention.</dd></div>
       <div><dt>Program lecturer</dt><dd>Alex Djalali</dd></div>
-      <div><dt>Instructor</dt><dd>Alex Rhodeen</dd></div>
-      <div><dt>Materials</dt><dd>Lecture materials, presentations, and hands-on exercises.</dd></div>
+{assistants}      <div><dt>Materials</dt><dd>Lecture materials, presentations, and hands-on exercises.</dd></div>
       <div><dt>Room &amp; AV</dt><dd>Classroom at the TIYA Services Office for 30 participants, with AV for presentations, internet access, and support for remote students.</dd></div>
       <div><dt>Security requirements</dt><dd>None</dd></div>
       <div><dt>Certificates</dt><dd>Each participant who completes the day receives a certificate of attendance.</dd></div>

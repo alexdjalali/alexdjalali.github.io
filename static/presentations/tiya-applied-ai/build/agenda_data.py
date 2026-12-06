@@ -42,6 +42,8 @@ class Day(NamedTuple):
     prerequisite: str
     lab_total_label: str = "Keyboard time"
     """Label for the day strip's total of lab minutes; Day 3 is demos, so not keyboard time."""
+    instructors: tuple[str, ...] = ("Alex Djalali", "Alex Rhodeen")
+    """Who teaches the day, lecturer first; Day 3 (December 2, 2026) was taught by Alex Djalali alone."""
 
 
 DAYS: dict[str, Day] = {
@@ -240,8 +242,9 @@ DAYS: dict[str, Day] = {
     ),
     "day3": Day(
         label="Day 3",
-        date="[Date TBD]",
-        short_date="[Date TBD]",
+        date="Wednesday, December 2, 2026",
+        short_date="Wed, Dec 2, 2026",
+        instructors=("Alex Djalali",),
         hours="8:00 AM – 4:00 PM",
         title="Advanced Agents with Copilot Studio",
         tool="Microsoft Copilot Studio",

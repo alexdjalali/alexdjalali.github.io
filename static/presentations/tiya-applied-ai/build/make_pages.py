@@ -570,7 +570,7 @@ def index() -> str:
     <div class="prose"><ul>
       <li><strong>Presenting.</strong> <kbd>→</kbd> or <kbd>Space</kbd> next, <kbd>←</kbd> back, <kbd>N</kbd> speaker notes, <kbd>Home</kbd> and <kbd>End</kbd> first and last; or click the right or left half of a slide. The PowerPoint files are the safest choice for the room; the browser decks also work offline, with a fallback font.</li>
       <li><strong>Fonts.</strong> The slides use Roboto Slab and Roboto, Georgia Tech's web typefaces. Install both from Google Fonts on the presenting laptop, or PowerPoint will substitute a similar font.</li>
-      <li><strong>Before delivery.</strong> Replace the placeholder data rules with TIYA's written AI policy in each workbook, the guide, and the slides. Fill in "[TIYA contact]" on each deck's closing slide, and the Day 3 and Day 4 dates wherever they read "[Date TBD]".</li>
+      <li><strong>Before delivery.</strong> Replace the placeholder data rules with TIYA's written AI policy in each workbook, the guide, and the slides. Fill in "[TIYA contact]" on each deck's closing slide, and the Day 4 date wherever it reads "[Date TBD]".</li>
       <li><strong>Printing.</strong> Print each day's workbook from its PDF, double-sided. Print assessment kits for instructors only.</li>
       <li><strong>Old links.</strong> The combined participant link and the old agenda link now ask people to choose their day.</li>
     </ul></div>

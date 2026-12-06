@@ -24,7 +24,7 @@ DECKS: dict[str, dict[str, str]] = {
     },
     "day3": {
         "label": "Day 3",
-        "date": "[Date TBD]",
+        "date": "Wednesday, December 2, 2026",
         "title": "Advanced Agents with Copilot Studio",
         "tool": "Microsoft Copilot Studio",
     },
@@ -844,7 +844,7 @@ DAY3: list[Slide] = [
         "Advanced Agents with Copilot Studio",
         [
             "Triggered, scheduled, and multi-agent",
-            "[Date TBD] · Alex Djalali · Alex Rhodeen",
+            "Wednesday, December 2, 2026 · Alex Djalali",
         ],
         "On screen as people arrive. Everyone here completed Day 2.",
     ),
