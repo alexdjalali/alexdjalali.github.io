@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Enforcing Engineering Discipline with AI · Enforcing Engineering Discipline with AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;600;700&family=IBM+Plex+Serif:ital,wght@0,400;0,600;1,400&display=swap">
+<style>
+/* Kit pages in the site's Byrne's Euclid palette (assets/css/tokens.css): a masthead, one
+   reading column, typed callouts for facilitator cues; print-friendly for the PDFs. */
+:root {
+  --red: #D62718; --yellow: #F5C400; --blue: #1F4E9E; --black: #111111; --white: #FFFFFF;
+  --ink-2: #3A3A3A; --ink-3: #4A4A4A; --rule: #D9D9D9; --wash: #F7F7F5;
+  --green: #1E6B3A;
+  --f-display: "IBM Plex Sans", system-ui, sans-serif;
+  --f-body: "IBM Plex Serif", Georgia, serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--white); color: var(--black); font-family: var(--f-body); font-size: 17px; line-height: 1.6; }
+.wrap { max-width: 50rem; margin-inline: auto; padding-inline: clamp(16px, 4vw, 32px); }
+main.wrap { padding-block: 24px 64px; }
+h1, h2, h3, h4 { font-family: var(--f-display); line-height: 1.2; text-wrap: balance; }
+h2 { font-size: 1.6rem; margin: 2.4em 0 .6em; padding-top: .6em; border-top: 4px solid var(--black); }
+h3 { font-size: 1.2rem; margin: 1.8em 0 .4em; color: var(--blue); }
+h4 { font-size: 1rem; margin: 1.4em 0 .3em; }
+a { color: var(--blue); text-underline-offset: 3px; }
+a:focus-visible { outline: 2px solid var(--yellow); outline-offset: 2px; }
+code { font-family: var(--f-mono); font-size: .88em; background: var(--wash); padding: 1px 4px; }
+pre { background: var(--black); color: #f2f2f2; padding: 14px 16px; overflow-x: auto; border-left: 6px solid var(--blue); }
+pre code { background: none; padding: 0; color: inherit; }
+blockquote { margin: 1em 0; padding-left: 1em; border-left: 5px solid var(--yellow); font-style: italic; color: var(--ink-2); }
+table { border-collapse: collapse; width: 100%; font-size: .92rem; margin: 1em 0; }
+th, td { text-align: left; vertical-align: top; padding: 6px 8px; border-bottom: 1px solid var(--rule); }
+th { font-family: var(--f-display); background: var(--wash); }
+.scroll { overflow-x: auto; }
+.mast { border-bottom: 4px solid var(--black); padding-block: 22px 26px; }
+.mast .top { display: flex; align-items: center; gap: 14px; font-family: var(--f-mono); font-size: .85rem; margin: 0 0 18px; }
+.mast .top a { color: var(--ink-2); }
+.mark { display: inline-flex; gap: 5px; }
+.mark i { display: block; width: 16px; height: 16px; }
+.mark i:nth-child(1) { background: var(--red); } .mark i:nth-child(2) { background: var(--yellow); }
+.mark i:nth-child(3) { background: var(--blue); border-radius: 50%; }
+.kicker { font-family: var(--f-mono); font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; color: var(--red); margin: 0; }
+.mast h1 { font-size: clamp(1.8rem, 4vw, 2.6rem); margin: .2em 0 .3em; }
+.sub { margin: 0; color: var(--ink-2); max-width: 44rem; }
+.sched td.t { font-family: var(--f-mono); white-space: nowrap; }
+.sched td:nth-child(2) { font-family: var(--f-mono); color: var(--red); font-weight: 600; }
+.sched .k-break td { color: var(--ink-3); background: var(--wash); }
+.sched .k-lab td:nth-child(3) strong::before { content: "Lab · "; color: var(--red); font-family: var(--f-mono); font-size: .85em; }
+.cue { margin: 1em 0; padding: 10px 14px; border-left: 6px solid var(--blue); background: var(--wash); }
+.cue > :first-child { margin-top: 0; } .cue > :last-child { margin-bottom: 0; }
+.cue::before { display: block; font-family: var(--f-mono); font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; margin-bottom: 4px; }
+.cue.say { border-color: var(--blue); } .cue.say::before { content: "Say"; color: var(--blue); }
+.cue.do { border-color: var(--green); } .cue.do::before { content: "Do"; color: var(--green); }
+.cue.watch { border-color: var(--red); } .cue.watch::before { content: "Watch for"; color: var(--red); }
+.cue.key { border-color: var(--yellow); } .cue.key::before { content: "Answer key"; color: var(--ink-2); }
+.cue.done { border-color: var(--black); } .cue.done::before { content: "Done when"; color: var(--black); }
+.write { min-height: 5.5em; border: 1px dashed var(--ink-3); margin: .6em 0 1.2em; padding: 6px 10px; color: var(--ink-3); font-size: .85rem; }
+.docs { list-style: none; padding: 0; display: grid; gap: 10px; }
+.docs li { display: grid; grid-template-columns: 9rem 1fr; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--rule); }
+.docs .k { font-family: var(--f-mono); font-size: .8rem; text-transform: uppercase; letter-spacing: .1em; color: var(--red); }
+.docs a + a { margin-left: 12px; }
+@media print {
+  body { font-size: 11pt; }
+  .mast .top a { display: none; }
+  h2 { break-after: avoid; } pre, table, .cue { break-inside: avoid; }
+  a { color: inherit; }
+}
+</style>
+</head>
+<body>
+<header class='mast'><div class='wrap'><p class='top'><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><a href='index.html'>← Course kit</a></p><p class='kicker'>Course kit</p><h1>Enforcing Engineering Discipline with AI</h1><p class='sub'>A three-day, hands-on course for engineering teams. The software lifecycle hasn&#x27;t changed; AI makes it enforceable, if you write it down, keep it cheap to run, and let the checks do the policing.</p></div></header><main class='wrap'><p>The course grew out of a talk, <a href="../enforcing-engineering-discipline.html">Enforcing Engineering Discipline with AI</a>, and out of nine months of running (and repairing) the agent configuration it describes, written up in <a href="/posts/anatomy-revisited/">Anatomy, Revisited</a>. Each day is one phase of the lifecycle, and all three run in one small repository, Tally, that participants carry from a decision to three merged lanes of parallel work.</p>
+<table>
+<thead>
+<tr>
+<th>Day</th>
+<th>Phase</th>
+<th>Title</th>
+<th>You leave able to</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Decide</td>
+<td>The lifecycle, written down</td>
+<td>write the instructions, rules, decisions, stories and plan an agent works from</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Build &amp; Ship</td>
+<td>Checks that run once</td>
+<td>drive TDD and revert-proven fixes, set the cadence of checks, guard commands, review once</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Scale</td>
+<td>Many agents, one discipline</td>
+<td>generate configuration, put boundaries behind seams, survive compaction, run lanes</td>
+</tr>
+</tbody>
+</table>
+<p>The labs use Claude Code. Every idea carries to Cursor, GitHub Copilot and Codex, and the decks say how.</p>
+<h2 id="for-participants">For participants</h2>
+<ul class="docs">
+<li><span class="k">Before</span><span><a href="setup.html">Setup</a> · <a href="downloads/tally-lab.zip">tally-lab.zip</a></span></li>
+<li><span class="k">Day 1</span><span><a href="workbook-day1.html">Workbook</a> <a href="agenda-day1.html">Agenda</a> <a href="day1-slides.html">Slides</a></span></li>
+<li><span class="k">Day 2</span><span><a href="workbook-day2.html">Workbook</a> <a href="agenda-day2.html">Agenda</a> <a href="day2-slides.html">Slides</a></span></li>
+<li><span class="k">Day 3</span><span><a href="workbook-day3.html">Workbook</a> <a href="agenda-day3.html">Agenda</a> <a href="day3-slides.html">Slides</a></span></li>
+</ul>
+
+<h2 id="for-facilitators-and-buyers">For facilitators and buyers</h2>
+<ul class="docs">
+<li><span class="k">Overview</span><span><a href="outline.html">Course outline</a> (<a href="downloads/outline.pdf">PDF</a>)</span></li>
+<li><span class="k">Teaching</span><span><a href="facilitator-guide.html">Facilitator guide</a> (<a href="downloads/facilitator-guide.pdf">PDF</a>)</span></li>
+<li><span class="k">Assessment</span><span><a href="assessment-kit-day1.html">Day 1</a> <a href="assessment-kit-day2.html">Day 2</a> <a href="assessment-kit-day3.html">Day 3</a></span></li>
+<li><span class="k">Print</span><span><a href="downloads/day1-slides.pdf">Day 1 slides</a> <a href="downloads/day2-slides.pdf">Day 2 slides</a> <a href="downloads/day3-slides.pdf">Day 3 slides</a></span></li>
+<li><span class="k">Print</span><span><a href="downloads/workbook-day1.pdf">Day 1 workbook</a> <a href="downloads/workbook-day2.pdf">Day 2 workbook</a> <a href="downloads/workbook-day3.pdf">Day 3 workbook</a></span></li>
+<li><span class="k">Print</span><span><a href="downloads/agenda-day1.pdf">Day 1 agenda</a> <a href="downloads/agenda-day2.pdf">Day 2 agenda</a> <a href="downloads/agenda-day3.pdf">Day 3 agenda</a></span></li>
+</ul>
+
+<p>Slides: arrow keys or space to move, <kbd>N</kbd> for speaker notes, <kbd>F</kbd> for full screen.</p>
+<p>To book the course for your team, <a href="https://calendly.com/alex-djalali/30min">book a call</a>.</p></main>
+</body>
+</html>

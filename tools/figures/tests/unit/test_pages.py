@@ -10,7 +10,14 @@ from pathlib import Path
 import pytest
 
 from figures.bib import load_entries, patent_pending
-from figures.constructions import SCALEUPS, cohort, days_one_two, days_two_three, three_days
+from figures.constructions import (
+    SCALEUPS,
+    cohort,
+    days_one_two,
+    days_two_three,
+    discipline_days,
+    three_days,
+)
 from figures.data import load_locations, load_timeline
 from figures.model import Figure, FigureContext
 from figures.pages import PAGE_FIGURES, career_lanes, lifeline, patent_output, research_output
@@ -36,6 +43,7 @@ EXPECTED_KEYS = {
     "talks/lsa-2007-said-implicated",
     "courses/tiya-applied-ai",
     "courses/professional-software-engineering",
+    "courses/enforcing-engineering-discipline",
     "projects/conversational-document-intelligence",
     "projects/knowledge-engine-toolkit",
     "projects/house-proceedings-corpus",
@@ -155,6 +163,20 @@ def test_three_days_is_undated(ctx: FigureContext) -> None:
     svg = three_days(ctx).svg
     assert len(re.findall(_WASH, svg)) == 3 * 2
     assert "Oct" not in svg and "Dec" not in svg
+
+
+def test_discipline_days_washes_three_named_days(ctx: FigureContext) -> None:
+    """The discipline course figure names its three days by lifecycle phase.
+
+    Why this test is important: the card encodes the course's structure, one phase of the
+    lifecycle per day; a missing or misnamed day misdescribes it.
+    What it tests: three washed squares, the labels Decide, Build &amp; Ship and Scale in
+    order, and the lab count from the course.
+    """
+    svg = discipline_days(ctx).svg
+    assert len(re.findall(_WASH, svg)) == 3 * 2
+    assert svg.index(">Decide<") < svg.index(">Build &amp; Ship<") < svg.index(">Scale<")
+    assert ">14 labs · one repository<" in svg
 
 
 @pytest.mark.parametrize("key", sorted(EXPECTED_KEYS))

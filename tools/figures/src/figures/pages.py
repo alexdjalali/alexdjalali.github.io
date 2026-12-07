@@ -146,6 +146,7 @@ PAGE_FIGURES: dict[str, FigureBuilder] = {
     "projects/knowledge-engine-toolkit": c.toolkit,
     "courses/tiya-applied-ai": c.three_days,
     "courses/professional-software-engineering": c.semester,
+    "courses/enforcing-engineering-discipline": c.discipline_days,
     "projects/house-proceedings-corpus": c.corpus,
     "projects/enterprise-search-ingestion": c.knn,
     "projects/perceptivepanda": c.interview,

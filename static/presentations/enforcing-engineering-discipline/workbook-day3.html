@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Many agents, one discipline · Enforcing Engineering Discipline with AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;600;700&family=IBM+Plex+Serif:ital,wght@0,400;0,600;1,400&display=swap">
+<style>
+/* Kit pages in the site's Byrne's Euclid palette (assets/css/tokens.css): a masthead, one
+   reading column, typed callouts for facilitator cues; print-friendly for the PDFs. */
+:root {
+  --red: #D62718; --yellow: #F5C400; --blue: #1F4E9E; --black: #111111; --white: #FFFFFF;
+  --ink-2: #3A3A3A; --ink-3: #4A4A4A; --rule: #D9D9D9; --wash: #F7F7F5;
+  --green: #1E6B3A;
+  --f-display: "IBM Plex Sans", system-ui, sans-serif;
+  --f-body: "IBM Plex Serif", Georgia, serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--white); color: var(--black); font-family: var(--f-body); font-size: 17px; line-height: 1.6; }
+.wrap { max-width: 50rem; margin-inline: auto; padding-inline: clamp(16px, 4vw, 32px); }
+main.wrap { padding-block: 24px 64px; }
+h1, h2, h3, h4 { font-family: var(--f-display); line-height: 1.2; text-wrap: balance; }
+h2 { font-size: 1.6rem; margin: 2.4em 0 .6em; padding-top: .6em; border-top: 4px solid var(--black); }
+h3 { font-size: 1.2rem; margin: 1.8em 0 .4em; color: var(--blue); }
+h4 { font-size: 1rem; margin: 1.4em 0 .3em; }
+a { color: var(--blue); text-underline-offset: 3px; }
+a:focus-visible { outline: 2px solid var(--yellow); outline-offset: 2px; }
+code { font-family: var(--f-mono); font-size: .88em; background: var(--wash); padding: 1px 4px; }
+pre { background: var(--black); color: #f2f2f2; padding: 14px 16px; overflow-x: auto; border-left: 6px solid var(--blue); }
+pre code { background: none; padding: 0; color: inherit; }
+blockquote { margin: 1em 0; padding-left: 1em; border-left: 5px solid var(--yellow); font-style: italic; color: var(--ink-2); }
+table { border-collapse: collapse; width: 100%; font-size: .92rem; margin: 1em 0; }
+th, td { text-align: left; vertical-align: top; padding: 6px 8px; border-bottom: 1px solid var(--rule); }
+th { font-family: var(--f-display); background: var(--wash); }
+.scroll { overflow-x: auto; }
+.mast { border-bottom: 4px solid var(--black); padding-block: 22px 26px; }
+.mast .top { display: flex; align-items: center; gap: 14px; font-family: var(--f-mono); font-size: .85rem; margin: 0 0 18px; }
+.mast .top a { color: var(--ink-2); }
+.mark { display: inline-flex; gap: 5px; }
+.mark i { display: block; width: 16px; height: 16px; }
+.mark i:nth-child(1) { background: var(--red); } .mark i:nth-child(2) { background: var(--yellow); }
+.mark i:nth-child(3) { background: var(--blue); border-radius: 50%; }
+.kicker { font-family: var(--f-mono); font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; color: var(--red); margin: 0; }
+.mast h1 { font-size: clamp(1.8rem, 4vw, 2.6rem); margin: .2em 0 .3em; }
+.sub { margin: 0; color: var(--ink-2); max-width: 44rem; }
+.sched td.t { font-family: var(--f-mono); white-space: nowrap; }
+.sched td:nth-child(2) { font-family: var(--f-mono); color: var(--red); font-weight: 600; }
+.sched .k-break td { color: var(--ink-3); background: var(--wash); }
+.sched .k-lab td:nth-child(3) strong::before { content: "Lab · "; color: var(--red); font-family: var(--f-mono); font-size: .85em; }
+.cue { margin: 1em 0; padding: 10px 14px; border-left: 6px solid var(--blue); background: var(--wash); }
+.cue > :first-child { margin-top: 0; } .cue > :last-child { margin-bottom: 0; }
+.cue::before { display: block; font-family: var(--f-mono); font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; margin-bottom: 4px; }
+.cue.say { border-color: var(--blue); } .cue.say::before { content: "Say"; color: var(--blue); }
+.cue.do { border-color: var(--green); } .cue.do::before { content: "Do"; color: var(--green); }
+.cue.watch { border-color: var(--red); } .cue.watch::before { content: "Watch for"; color: var(--red); }
+.cue.key { border-color: var(--yellow); } .cue.key::before { content: "Answer key"; color: var(--ink-2); }
+.cue.done { border-color: var(--black); } .cue.done::before { content: "Done when"; color: var(--black); }
+.write { min-height: 5.5em; border: 1px dashed var(--ink-3); margin: .6em 0 1.2em; padding: 6px 10px; color: var(--ink-3); font-size: .85rem; }
+.docs { list-style: none; padding: 0; display: grid; gap: 10px; }
+.docs li { display: grid; grid-template-columns: 9rem 1fr; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--rule); }
+.docs .k { font-family: var(--f-mono); font-size: .8rem; text-transform: uppercase; letter-spacing: .1em; color: var(--red); }
+.docs a + a { margin-left: 12px; }
+@media print {
+  body { font-size: 11pt; }
+  .mast .top a { display: none; }
+  h2 { break-after: avoid; } pre, table, .cue { break-inside: avoid; }
+  a { color: inherit; }
+}
+</style>
+</head>
+<body>
+<header class='mast'><div class='wrap'><p class='top'><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><a href='index.html'>← Course kit</a></p><p class='kicker'>Participant workbook · Day 3 · Scale</p><h1>Many agents, one discipline</h1><p class='sub'>More agents, more repositories, more tools. Today the discipline has to be generated, portable, and cheap enough to run on every one of them.</p></div></header><main class='wrap'><div class="toc">
+<ul>
+<li><a href="#l11">L11 · The rates seam</a></li>
+<li><a href="#l12">L12 · Survive compaction</a></li>
+<li><a href="#m12">M12 · One checkout per story (demo, follow along)</a></li>
+<li><a href="#l13">L13 · Three lanes, one epic</a></li>
+<li><a href="#l14">L14 · Capstone: your own repository</a></li>
+<li><a href="#monday-morning">Monday morning</a></li>
+<li><a href="#check">Course check</a></li>
+</ul>
+</div>
+<h2 id="l11">L11 · The rates seam</h2>
+<p><strong>Goal.</strong> Tally's exchange-rate call behind an interface, with a stub that needs no network, a real backend with a timeout, and the choice made by configuration. This is the decision from your Day 1 ADR, now in code.</p>
+<ol>
+<li>Re-read your ADR. If the code you're about to write disagrees with it, change one of them on purpose, not by accident.</li>
+<li>Plan it with <code>/plan</code> (a one-story plan is fine), approve it, and <code>/implement</code> it. The plan should end up with:<ul>
+<li><code>RatesProvider</code>, a <code>Protocol</code> with <code>rate(currency: str) -&gt; Decimal</code>;</li>
+<li><code>StubRates</code>: fixed rates from config, no I/O, the default;</li>
+<li><code>HttpRates</code>: <code>urllib</code> with an explicit timeout, the base URL from config, a clear error when the service is down or slow;</li>
+<li><code>RatesKind</code> (<code>stub</code>, <code>http</code>), a frozen <code>RatesConfig</code>, and <code>rates_from_config(cfg)</code> that fails loudly on an unknown kind;</li>
+<li><code>convert(amount, currency, provider)</code> taking the provider as a parameter.</li>
+</ul>
+</li>
+<li>Tests: <code>HttpRates</code> is tested with <code>urlopen</code> mocked where <code>rates</code> imports it (<code>tally.rates.urllib.request.urlopen</code>), including a timeout. Nothing in <code>tests/unit</code> touches the network. Time the suite: anything over a second is doing real I/O.</li>
+<li>The CLI builds the provider once, from configuration, and passes it in.</li>
+</ol>
+<div class="write">Where does the timeout live, and what does the user see when it fires?</div>
+
+<div class="cue done">
+<p>The gate is green with the network unplugged (try it: turn Wi-Fi off and run it); the URL isn't a module constant; an unknown kind raises.</p>
+</div>
+<p><strong>Other tools.</strong> Write rules once and render each tool's format, instead of keeping four copies in step by hand. With what you've built, a script that writes <code>.cursor/rules/python.mdc</code> (frontmatter <code>globs</code>) and <code>.github/instructions/python.instructions.md</code> (frontmatter <code>applyTo</code>) from <code>.claude/rules/python.md</code> is about twenty lines. Try it if you finish early.</p>
+<h2 id="l12">L12 · Survive compaction</h2>
+<p><strong>Goal.</strong> A long session that compacts still knows which plan, which story and which commit it's on.</p>
+<ol>
+<li>Write <code>.claude/hooks/compact_anchor.py</code>: find the newest plan in <code>docs/local/plans/</code> under <code>$CLAUDE_PROJECT_DIR</code> and print everything above its first <code>##</code> heading. SessionStart output is added to the agent's context.</li>
+<li>Wire it in <code>.claude/settings.json</code> under <code>SessionStart</code> with <code>"matcher": "compact|resume"</code>.</li>
+<li>Test it with a temporary plans folder: it picks the newest plan and stops at the first second-level heading.</li>
+<li>Add a <code>model:</code> line to each of your skills' frontmatter, by role: planning and review on your strongest model, mechanical work on a fast one, and implementation on the same model as planning. Why the same?</li>
+<li>Mid-task, run <code>/compact</code>, then ask Claude which plan, story and commit it's on.</li>
+</ol>
+<div class="write">What did it remember after compaction? What did it forget?</div>
+
+<h2 id="m12">M12 · One checkout per story (demo, follow along)</h2>
+<p>Run these in your own repository while the demo runs on screen:</p>
+<pre class="highlight"><code class="language-sh">git worktree add ../tally-settle -b feat/settle-demo
+ls ../tally-settle/docs/local          # the plan is missing: it's gitignored</code></pre>
+<p>git copies tracked files only. Make your own list of what Tally keeps outside git (the plan, <code>.venv</code>, any <code>.env</code>), then carry what a session needs:</p>
+<pre class="highlight"><code class="language-sh">mkdir -p ../tally-settle/docs &amp;&amp; cp -R docs/local ../tally-settle/docs/
+(cd ../tally-settle &amp;&amp; uv sync -q)</code></pre>
+<p><a href="https://worktrunk.dev">Worktrunk</a> automates this (<code>wt step copy-ignored</code>) and removes a worktree's branch only once it is merged. When you're done: copy the plan back if it changed, then <code>git worktree remove ../tally-settle</code>.</p>
+<div class="write">What does my own project keep outside git that a new checkout would need?</div>
+
+<h2 id="l13">L13 · Three lanes, one epic</h2>
+<p><strong>Goal.</strong> The three multi-currency stories built in parallel, one agent each, merged in a stated order.</p>
+<p>In threes. Each person takes one lane, with your Day 1 stories:</p>
+<table>
+<thead>
+<tr>
+<th>Lane</th>
+<th>Story</th>
+<th>Files it should own</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>convert amounts through the rates seam when an expense is added</td>
+<td><code>rates.py</code>, <code>cli.py</code> (the <code>add</code> command), their tests</td>
+</tr>
+<tr>
+<td>B</td>
+<td>export the ledger as CSV for finance</td>
+<td>a new <code>export.py</code>, its test, <code>cli.py</code> (a new <code>export</code> command)</td>
+</tr>
+<tr>
+<td>C</td>
+<td>warn when someone's share passes their budget</td>
+<td>a new <code>budget.py</code>, its test, <code>cli.py</code> (the <code>balances</code> output)</td>
+</tr>
+</tbody>
+</table>
+<ol>
+<li>Agree the merge order before anyone starts, and how you'll handle <code>cli.py</code>, which all three lanes touch. (Is that a gap you scored on Day 1?) And lane B's date column: what did the product owner say?</li>
+<li>Each lane: a worktree (<code>git worktree add ../tally-&lt;lane&gt; -b feat/&lt;lane&gt;</code>), the plan copied in, a <code>claude</code> session there, then <code>/plan</code>, approval, <code>/implement</code>, <code>/verify</code>.</li>
+<li>Keep a shared status table on the whiteboard: lane, story, status, gate SHA.</li>
+<li>Merge in order. After each merge, the next lane rebases and runs its gate once.</li>
+<li>Remove the worktrees.</li>
+</ol>
+<div class="write">What collided that we thought was disjoint? What did a lane need that git didn't carry?</div>
+
+<div class="cue done">
+<p><code>main</code> has all three stories, each verified with a gate SHA, and the gate is green after the last merge.</p>
+</div>
+<h2 id="l14">L14 · Capstone: your own repository</h2>
+<p><strong>Goal.</strong> Leave with the start of this discipline in a repository you actually work in.</p>
+<ol>
+<li><strong>Measure.</strong> What does your agent load on every turn today? Count the characters of every always-loaded file.</li>
+<li><strong>Write.</strong> A <code>CLAUDE.md</code> (or <code>AGENTS.md</code>, or your tool's equivalent) under 60 lines, and one path-scoped rule for the language you write most.</li>
+<li><strong>Enforce.</strong> One guard, with a test that it asks and a test that it stays quiet.</li>
+<li><strong>Gate.</strong> One command that runs every check, reports every failure in one run, and is saved to a log.</li>
+<li><strong>Pick one.</strong> The check your team skips most often under a deadline (from Day 1's flip chart): make it a hook or a gate.</li>
+</ol>
+<div class="write">Always-loaded before: ______ characters. After: ______. The skipped check, and what now enforces it:</div>
+
+<h2 id="monday-morning">Monday morning</h2>
+<ul>
+<li>Measure your always-loaded context, and cut it.</li>
+<li>Turn your most-skipped check into a gate that runs once.</li>
+<li>Put one dangerous command behind a guard that asks.</li>
+<li>Write the next decision down before the agent writes the code.</li>
+</ul>
+<h2 id="check">Course check</h2>
+<ol>
+<li>What is a seam, and when should an internal collaborator <em>not</em> get one?</li>
+<li>Why does the stub backend come first and act as the default?</li>
+<li>Where do timeouts and retries go, and where must they not go?</li>
+<li>Why keep one chain on one model, even if a cheaper model could do the implementation?</li>
+<li>What does compaction lose, and how does the anchor hook restore it?</li>
+<li>Why does a new git worktree arrive without the plan?</li>
+<li>What makes two stories safe to run as parallel lanes?</li>
+<li>Why merge lanes in a stated order and run the gate after each merge?</li>
+<li>A rule told the agent to "end with one concrete next action". What did it cost, and what replaced it?</li>
+<li>Grice's maxim of quantity has two halves. Which half was most of this course about?</li>
+</ol></main>
+</body>
+</html>

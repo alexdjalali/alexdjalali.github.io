@@ -23,8 +23,8 @@ tools/figures/              Python figure generator (uv, ruff, basedpyright, pyt
 static/
   bib/                      25 individual BibTeX files (publications, dissertation, patents)
   images/, fonts/           Portrait, generated favicons and social cards (images/og/), vendored Font Awesome fonts
-  presentations/            Compiled slide decks; tiya-applied-ai/ is a full course kit (rebuild with its build/make.sh)
-presentations/              Presentation source files (Markdown, demos)
+  presentations/            Compiled slide decks and two course kits: tiya-applied-ai/ (rebuild with its build/make.sh) and enforcing-engineering-discipline/ (generated; see below)
+presentations/              Presentation source files (Markdown, demos); enforcing-engineering-discipline/ holds that course's kit sources, its Tally lab repository and the answer key
 resume/                     Resume source (LaTeX) and compiled PDF
 hugo.toml                   Site configuration, menu (three sides + Writing, About), params.sides, social links, KaTeX, Google Analytics
 ```
@@ -93,3 +93,5 @@ The deploy fails on a broken internal link: [lychee](https://lychee.cli.rs/) che
 The deploy also fails when Lighthouse (desktop, median of three runs over six representative pages in `lighthouserc.json`) scores below 1.0 accessibility, 0.95 best practices or 0.9 SEO; performance below 0.9 is only a warning, since shared CI runners score it 15–20 points lower than a workstation; the reports are attached to the run as `lighthouse-reports`. Run it locally with `npx -y @lhci/cli@0.15.1 autorun` after `hugo --minify`.
 
 The course kit's generator sources (`static/presentations/tiya-applied-ai/build/`) live beside the kit they write but are excluded from publishing by the `static` mount in `hugo.toml`.
+
+The three-day *Enforcing Engineering Discipline with AI* kit is generated from `presentations/enforcing-engineering-discipline/kit/` (its own uv project) into `static/presentations/enforcing-engineering-discipline/`, which is never hand-edited. `course.py` is the single source for the schedule (agendas, outline tables and each deck's "Today" slide), `slides.py` holds the decks, and `pages/*.md` the workbooks, assessment kits, facilitator guide, outline, setup page and index. `kit/make.sh` rebuilds the HTML, prints every page to PDF with Chrome, and zips `lab/` (the Tally repository participants use, with its `reference/` configuration and hook tests) into `downloads/tally-lab.zip`. Opening a deck with `?check` lists slides whose content overflows. `solutions/answer-key.patch` applies the fixes for every planted gap to `lab/` (the gate passes with it applied); it isn't linked from the site, but this repository is public.

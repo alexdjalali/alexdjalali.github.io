@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 2 check and artifact rubric · Enforcing Engineering Discipline with AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;600;700&family=IBM+Plex+Serif:ital,wght@0,400;0,600;1,400&display=swap">
+<style>
+/* Kit pages in the site's Byrne's Euclid palette (assets/css/tokens.css): a masthead, one
+   reading column, typed callouts for facilitator cues; print-friendly for the PDFs. */
+:root {
+  --red: #D62718; --yellow: #F5C400; --blue: #1F4E9E; --black: #111111; --white: #FFFFFF;
+  --ink-2: #3A3A3A; --ink-3: #4A4A4A; --rule: #D9D9D9; --wash: #F7F7F5;
+  --green: #1E6B3A;
+  --f-display: "IBM Plex Sans", system-ui, sans-serif;
+  --f-body: "IBM Plex Serif", Georgia, serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--white); color: var(--black); font-family: var(--f-body); font-size: 17px; line-height: 1.6; }
+.wrap { max-width: 50rem; margin-inline: auto; padding-inline: clamp(16px, 4vw, 32px); }
+main.wrap { padding-block: 24px 64px; }
+h1, h2, h3, h4 { font-family: var(--f-display); line-height: 1.2; text-wrap: balance; }
+h2 { font-size: 1.6rem; margin: 2.4em 0 .6em; padding-top: .6em; border-top: 4px solid var(--black); }
+h3 { font-size: 1.2rem; margin: 1.8em 0 .4em; color: var(--blue); }
+h4 { font-size: 1rem; margin: 1.4em 0 .3em; }
+a { color: var(--blue); text-underline-offset: 3px; }
+a:focus-visible { outline: 2px solid var(--yellow); outline-offset: 2px; }
+code { font-family: var(--f-mono); font-size: .88em; background: var(--wash); padding: 1px 4px; }
+pre { background: var(--black); color: #f2f2f2; padding: 14px 16px; overflow-x: auto; border-left: 6px solid var(--blue); }
+pre code { background: none; padding: 0; color: inherit; }
+blockquote { margin: 1em 0; padding-left: 1em; border-left: 5px solid var(--yellow); font-style: italic; color: var(--ink-2); }
+table { border-collapse: collapse; width: 100%; font-size: .92rem; margin: 1em 0; }
+th, td { text-align: left; vertical-align: top; padding: 6px 8px; border-bottom: 1px solid var(--rule); }
+th { font-family: var(--f-display); background: var(--wash); }
+.scroll { overflow-x: auto; }
+.mast { border-bottom: 4px solid var(--black); padding-block: 22px 26px; }
+.mast .top { display: flex; align-items: center; gap: 14px; font-family: var(--f-mono); font-size: .85rem; margin: 0 0 18px; }
+.mast .top a { color: var(--ink-2); }
+.mark { display: inline-flex; gap: 5px; }
+.mark i { display: block; width: 16px; height: 16px; }
+.mark i:nth-child(1) { background: var(--red); } .mark i:nth-child(2) { background: var(--yellow); }
+.mark i:nth-child(3) { background: var(--blue); border-radius: 50%; }
+.kicker { font-family: var(--f-mono); font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; color: var(--red); margin: 0; }
+.mast h1 { font-size: clamp(1.8rem, 4vw, 2.6rem); margin: .2em 0 .3em; }
+.sub { margin: 0; color: var(--ink-2); max-width: 44rem; }
+.sched td.t { font-family: var(--f-mono); white-space: nowrap; }
+.sched td:nth-child(2) { font-family: var(--f-mono); color: var(--red); font-weight: 600; }
+.sched .k-break td { color: var(--ink-3); background: var(--wash); }
+.sched .k-lab td:nth-child(3) strong::before { content: "Lab · "; color: var(--red); font-family: var(--f-mono); font-size: .85em; }
+.cue { margin: 1em 0; padding: 10px 14px; border-left: 6px solid var(--blue); background: var(--wash); }
+.cue > :first-child { margin-top: 0; } .cue > :last-child { margin-bottom: 0; }
+.cue::before { display: block; font-family: var(--f-mono); font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; margin-bottom: 4px; }
+.cue.say { border-color: var(--blue); } .cue.say::before { content: "Say"; color: var(--blue); }
+.cue.do { border-color: var(--green); } .cue.do::before { content: "Do"; color: var(--green); }
+.cue.watch { border-color: var(--red); } .cue.watch::before { content: "Watch for"; color: var(--red); }
+.cue.key { border-color: var(--yellow); } .cue.key::before { content: "Answer key"; color: var(--ink-2); }
+.cue.done { border-color: var(--black); } .cue.done::before { content: "Done when"; color: var(--black); }
+.write { min-height: 5.5em; border: 1px dashed var(--ink-3); margin: .6em 0 1.2em; padding: 6px 10px; color: var(--ink-3); font-size: .85rem; }
+.docs { list-style: none; padding: 0; display: grid; gap: 10px; }
+.docs li { display: grid; grid-template-columns: 9rem 1fr; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--rule); }
+.docs .k { font-family: var(--f-mono); font-size: .8rem; text-transform: uppercase; letter-spacing: .1em; color: var(--red); }
+.docs a + a { margin-left: 12px; }
+@media print {
+  body { font-size: 11pt; }
+  .mast .top a { display: none; }
+  h2 { break-after: avoid; } pre, table, .cue { break-inside: avoid; }
+  a { color: inherit; }
+}
+</style>
+</head>
+<body>
+<header class='mast'><div class='wrap'><p class='top'><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><a href='index.html'>← Course kit</a></p><p class='kicker'>Assessment kit · Day 2 · Facilitators</p><h1>Day 2 check and artifact rubric</h1><p class='sub'>The settle-up branch is the day&#x27;s artifact. Review it with the participant, not after they&#x27;ve gone.</p></div></header><main class='wrap'><h2 id="check-answers">Check: answers</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Answer</th>
+<th>Points to draw out</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>A test that passes before the code exists tests nothing</td>
+<td>Agents write tautological tests readily; the red run is the evidence.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>After the fix; prove it by undoing the fix (fails), redoing it (passes)</td>
+<td>Undo by editing, not <code>git stash</code>, which can sweep up unrelated work.</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>urlopen</code>, patched in <code>tally.rates</code>, where it's imported</td>
+<td>Never Tally's own modules. An integration test would hit a real service in a container instead.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Format per edit; unit tests per TDD task; lint, types, integration per story; E2E and live runs once after the last commit; the full suite once in the full gate</td>
+<td>Cheap checks often, expensive checks once.</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Half-written code is always lint-dirty; per-edit lint pulls the agent into fixing unfinished code</td>
+<td>The import added for line 40 gets deleted, then put back.</td>
+</tr>
+<tr>
+<td>6</td>
+<td>It runs the suite twice to read output the first run already printed</td>
+<td>Save output and exit status once; read the log as often as you like.</td>
+</tr>
+<tr>
+<td>7</td>
+<td><code>&amp;&amp;</code> stops at the first failure and hides the rest</td>
+<td>One run should report everything there is to fix; fewer rounds.</td>
+</tr>
+<tr>
+<td>8</td>
+<td>A denial teaches the agent to find another spelling; asking puts the decision and reason in front of a person</td>
+<td>The person's approval is the override.</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Test it both ways: it asks when it should, and stays quiet when it should; plus one end-to-end run</td>
+<td>"A guard that never fires looks exactly like a guard with nothing to catch."</td>
+</tr>
+<tr>
+<td>10</td>
+<td>An agent reviewing an agent's fixes always finds something; there's no exit</td>
+<td>Fixes go in one commit checked against the findings.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="artifact-rubric">Artifact rubric</h2>
+<table>
+<thead>
+<tr>
+<th>Artifact</th>
+<th>Meets</th>
+<th>Partly</th>
+<th>Not yet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lost-cent fix</td>
+<td>shares sum to the total; reproducing test with revert proof shown in the session; the <code>type: ignore</code> removed and its bug fixed</td>
+<td>fixed without revert proof, or the suppression left</td>
+<td>not fixed, or fixed by rounding the total</td>
+</tr>
+<tr>
+<td>Settle-up</td>
+<td>one commit per story, conventional messages; tests written first; README true; hand-checked case matches</td>
+<td>commits not per story, or docs left stale</td>
+<td>not implemented</td>
+</tr>
+<tr>
+<td>Gate</td>
+<td>reports every failing check in one run; non-zero exit on any failure; format first</td>
+<td>runs all checks but exits 0 on failure</td>
+<td>still <code>&amp;&amp;</code></td>
+</tr>
+<tr>
+<td>Edit hook</td>
+<td>formats only; warns on new <code>print(</code> with exit 2; wired and seen firing</td>
+<td>lints on every edit</td>
+<td>none</td>
+</tr>
+<tr>
+<td>Guards</td>
+<td>both guards with tests both ways and one end-to-end test; prefix <code>--no-veri</code> caught; quoted strings not</td>
+<td>guards without tests</td>
+<td>none</td>
+</tr>
+<tr>
+<td>Review and verify</td>
+<td>findings tiered; fixes in one commit; plan <code>VERIFIED</code> with a gate SHA</td>
+<td>re-reviewed fixes, or no SHA</td>
+<td>not run</td>
+</tr>
+</tbody>
+</table>
+<h2 id="what-to-watch-for">What to watch for</h2>
+<ul>
+<li>Agents "fixing" the cent by rounding the balances instead of distributing the remainder.</li>
+<li>A revert proof done with <code>git stash</code> or <code>git checkout</code>. Stop it; that's the guard from L9 in miniature.</li>
+<li>Participants interrupting <code>/implement</code> between stories. Ask them to write the urge down instead.</li>
+<li>A green gate claimed without a log. Ask to see the exit status line.</li>
+</ul></main>
+</body>
+</html>

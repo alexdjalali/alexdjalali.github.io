@@ -3,7 +3,7 @@ title: "Courses"
 date: 2026-10-31
 draft: false
 type: "courses"
-description: "Courses by AJ Djalali: applied AI with Microsoft Copilot, and a graduate course in software engineering for AI and distributed systems."
+description: "Courses by AJ Djalali: enforcing engineering discipline with AI coding agents, applied AI with Microsoft Copilot, and a graduate course in software engineering for AI and distributed systems."
 images:
   - "images/og/pages/courses.png"
 kicker: "Book II. · Courses"
@@ -54,5 +54,30 @@ card: "courses/tiya-applied-ai"
     <a href="https://github.com/alexdjalali/professional-software-engineering" class="bib-link" target="_blank" rel="noopener noreferrer">Course repository</a>
     <a href="https://github.com/alexdjalali/orion" class="bib-link" target="_blank" rel="noopener noreferrer">Orion template</a>
     <a href="/posts/professional-software-engineering-for-ai-and-distributed-systems/" class="bib-link">The design of the course</a>
+  </p>
+</div>
+
+<div class="project-card">
+  {{< construction "courses/enforcing-engineering-discipline" >}}
+  <h2>Enforcing Engineering Discipline with AI</h2>
+  <p class="course-meta label">Onsite or remote · Three days · For engineering teams</p>
+  <div class="project-tech-list">
+    <span class="project-tech">Claude Code</span>
+    <span class="project-tech">Hooks and skills</span>
+    <span class="project-tech">Python</span>
+    <span class="project-tech">TDD</span>
+    <span class="project-tech">Git worktrees</span>
+  </div>
+  <p>
+    A three-day, hands-on course for engineering teams, grown out of the talk of the same name and the nine months of running (and repairing) an agent configuration written up in <a href="/posts/anatomy-revisited/">Anatomy, Revisited</a>. Each day is one phase of the lifecycle. <em>Decide</em> writes down the instructions, rules, decisions, stories and plan an agent works from, and keeps the always-loaded part small. <em>Build &amp; Ship</em> drives test-first work and revert-proven fixes, runs every check once at the right cadence, guards dangerous commands with hooks that ask, and reviews once. <em>Scale</em> puts external calls behind seams, survives compaction, and runs independent stories as parallel lanes in their own worktrees. All fourteen labs run in one small repository, Tally, with gaps planted for participants to find; the capstone runs on each participant's own.
+  </p>
+  <ul class="course-materials">
+    <li class="course-materials__row"><span class="label">Kit</span> <a href="/presentations/enforcing-engineering-discipline/" class="bib-link" target="_blank" rel="noopener noreferrer">Course kit</a> <a href="/presentations/enforcing-engineering-discipline/outline.html" class="bib-link" target="_blank" rel="noopener noreferrer">Outline</a> <a href="/presentations/enforcing-engineering-discipline/facilitator-guide.html" class="bib-link" target="_blank" rel="noopener noreferrer">Facilitator guide</a> <a href="/presentations/enforcing-engineering-discipline/downloads/tally-lab.zip" class="bib-link">Lab repository</a></li>
+    <li class="course-materials__row"><span class="label">Day 1</span> <a href="/presentations/enforcing-engineering-discipline/day1-slides.html" class="bib-link" target="_blank" rel="noopener noreferrer">Slides</a> <a href="/presentations/enforcing-engineering-discipline/workbook-day1.html" class="bib-link" target="_blank" rel="noopener noreferrer">Workbook</a></li>
+    <li class="course-materials__row"><span class="label">Day 2</span> <a href="/presentations/enforcing-engineering-discipline/day2-slides.html" class="bib-link" target="_blank" rel="noopener noreferrer">Slides</a> <a href="/presentations/enforcing-engineering-discipline/workbook-day2.html" class="bib-link" target="_blank" rel="noopener noreferrer">Workbook</a></li>
+    <li class="course-materials__row"><span class="label">Day 3</span> <a href="/presentations/enforcing-engineering-discipline/day3-slides.html" class="bib-link" target="_blank" rel="noopener noreferrer">Slides</a> <a href="/presentations/enforcing-engineering-discipline/workbook-day3.html" class="bib-link" target="_blank" rel="noopener noreferrer">Workbook</a></li>
+  </ul>
+  <p>
+    To bring the course to your team, <a href="https://calendly.com/alex-djalali/30min" target="_blank" rel="noopener noreferrer">book a call</a>.
   </p>
 </div>

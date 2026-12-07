@@ -1,4 +1,4 @@
-"""The Courses page presents the software engineering course; the post explaining it names no school."""
+"""The Courses page presents its three courses; the post explaining the graduate course names no school."""
 
 from __future__ import annotations
 
@@ -35,9 +35,9 @@ def test_the_post_names_no_institution_and_links_both_public_repositories(repo_r
 
 
 def test_the_new_course_card_follows_the_existing_one_and_is_neutral_and_linked(built_site: Path) -> None:
-    """TIYA keeps the first card; the new card is second, names no school, and links repos and post."""
+    """TIYA keeps the first card; the graduate course is second, names no school, and links repos and post."""
     cards = _cards(built_site)
-    assert len(cards) == 2
+    assert len(cards) == 3
     assert "Applied AI at TIYA Services" in cards[0]
     new = cards[1]
     assert NAME in new
@@ -59,7 +59,7 @@ def test_the_course_has_structured_data_with_a_provider_and_no_institution(repo_
 
 def test_each_course_card_states_its_format_and_the_open_course_invites_instructors(built_site: Path) -> None:
     """Both cards open with a format line; the open course tells instructors how to get the solutions."""
-    tiya, course = _cards(built_site)
+    tiya, course, _ = _cards(built_site)
     for card in (tiya, course):
         assert re.search(r'class="?course-meta', card)
     assert "Onsite" in tiya and "Graduate" in course
@@ -103,3 +103,30 @@ def test_the_tiya_card_names_both_deliveries_and_a_proposed_fourth_day(built_sit
     ]
     for link in links:
         assert (built_site / link.lstrip("/")).is_file(), link
+
+
+DISCIPLINE = "Enforcing Engineering Discipline with AI"
+KIT = "/presentations/enforcing-engineering-discipline/"
+
+
+def test_the_discipline_course_card_is_last_and_links_a_working_kit(built_site: Path) -> None:
+    """The three-day discipline course gets the third card, with its figure, format and kit.
+
+    Why this test is important: the card is how a buyer finds the course; a dead kit link or a
+    missing format line sells a course that can't be inspected.
+    What it tests: the third card names the course, draws one figure, opens with a format line
+    saying three days, links the post it grew out of and a booking call, and every kit link on it
+    resolves to a file in the built site, the lab zip included.
+    """
+    card = _cards(built_site)[2]
+    assert DISCIPLINE in card
+    assert len(re.findall(r"<svg\b", card)) == 1
+    meta = re.search(r'class="?course-meta label"?>([^<]*)<', card)
+    assert meta and "Three days" in meta.group(1)
+    assert "/posts/anatomy-revisited/" in card
+    assert "calendly.com/alex-djalali/30min" in card
+    links = re.findall(rf'href="?({re.escape(KIT)}[^" >]*)', card)
+    assert any(link.endswith("tally-lab.zip") for link in links)
+    for link in links:
+        target = built_site / link.lstrip("/")
+        assert (target / "index.html" if link.endswith("/") else target).is_file(), link

@@ -64,5 +64,14 @@
       "@type": "Person",
       "name": "AJ Djalali"
     }
+  },
+  {
+    "@type": "Course",
+    "name": "Enforcing Engineering Discipline with AI",
+    "description": "A three-day, hands-on course for engineering teams on making AI coding agents follow the software lifecycle: Decide (instructions, scoped rules, ADRs, scored stories and an approved plan), Build & Ship (test-first work, revert-proven fixes, checks at the right cadence, guards that ask, one review), and Scale (seams, compaction, worktrees and parallel lanes). Fourteen labs in one lab repository, Tally.",
+    "provider": {
+      "@type": "Person",
+      "name": "AJ Djalali"
+    }
   }
 ]

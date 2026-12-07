@@ -1,0 +1,238 @@
+diff --color -ruN a/Makefile b/Makefile
+--- a/Makefile	2026-12-06 16:03:25.000000000 -0500
++++ b/Makefile	2026-12-07 00:54:17.000000000 -0500
+@@ -1,5 +1,7 @@
+-# Tally's checks. `make gate` is the full gate: run it before you push.
+-.PHONY: fmt lint types test gate
++# Tally's checks, as the course leaves them. Independent checks never stop each other:
++# `;` not `&&`, so one run reports every failure. Save the output once and read the log:
++#   make gate > /tmp/gate.log 2>&1; echo "exit $?" >> /tmp/gate.log
++.PHONY: fmt lint types test fast gate
+ 
+ fmt:
+ 	uv run ruff format --check .
+@@ -13,5 +15,19 @@
+ test:
+ 	uv run pytest -q
+ 
++# Per story, before its commit.
++fast:
++	@status=0; \
++	uv run ruff check . || status=1; \
++	uv run basedpyright || status=1; \
++	uv run pytest -q || status=1; \
++	exit $$status
++
++# Once, after the last commit. Format runs first because lint depends on it.
+ gate:
+-	uv run ruff format --check . && uv run ruff check . && uv run basedpyright && uv run pytest -q
++	@status=0; \
++	uv run ruff format --check . || status=1; \
++	uv run ruff check . || status=1; \
++	uv run basedpyright || status=1; \
++	uv run pytest -q || status=1; \
++	exit $$status
+diff --color -ruN a/src/tally/cli.py b/src/tally/cli.py
+--- a/src/tally/cli.py	2026-12-06 16:03:05.000000000 -0500
++++ b/src/tally/cli.py	2026-12-07 00:55:25.000000000 -0500
+@@ -6,6 +6,7 @@
+ from pathlib import Path
+ 
+ from tally.ledger import Expense
++from tally.settle import settle
+ from tally.store import JsonStore
+ 
+ 
+@@ -19,14 +20,21 @@
+     add.add_argument("participants", nargs="+")
+     add.add_argument("--description", default="")
+     sub.add_parser("balances", help="show who owes whom")
++    sub.add_parser("settle", help="list the payments that square everyone up")
+     args = parser.parse_args(argv)
+ 
+     store = JsonStore(Path(os.environ.get("TALLY_FILE", "tally.json")))
+     ledger = store.load()
+     if args.command == "add":
+-        ledger.add(Expense(args.payer, args.amount, tuple(args.participants), args.description))
++        ledger.add(
++            Expense(args.payer, args.amount, tuple(args.participants), args.description)
++        )
+         store.save(ledger)
+         return 0
++    if args.command == "settle":
++        for p in settle(ledger.balances()):
++            print(f"{p.payer} pays {p.payee} ${p.amount}")
++        return 0
+     for person, balance in ledger.balances().items():
+         print(f"{person:<12}{balance:>10}")
+     return 0
+diff --color -ruN a/src/tally/money.py b/src/tally/money.py
+--- a/src/tally/money.py	2026-12-06 16:03:05.000000000 -0500
++++ b/src/tally/money.py	2026-12-07 00:52:11.000000000 -0500
+@@ -12,5 +12,6 @@
+     """
+     if ways < 1:
+         raise ValueError("ways must be at least 1")
+-    share = (total / ways).quantize(CENT)
+-    return [share] * ways
++    cents = int((total / CENT).to_integral_value())
++    base, extra = divmod(cents, ways)
++    return [(base + (1 if i < extra else 0)) * CENT for i in range(ways)]
+diff --color -ruN a/src/tally/settle.py b/src/tally/settle.py
+--- a/src/tally/settle.py	1969-12-31 19:00:00.000000000 -0500
++++ b/src/tally/settle.py	2026-12-07 00:55:02.000000000 -0500
+@@ -0,0 +1,39 @@
++"""Settle up: the payments that bring every balance to zero."""
++
++from dataclasses import dataclass
++from decimal import Decimal
++
++
++@dataclass(frozen=True)
++class Payment:
++    """One payment from a person who owes to a person who is owed."""
++
++    payer: str
++    payee: str
++    amount: Decimal
++
++
++def _largest(entry: tuple[Decimal, str]) -> tuple[Decimal, str]:
++    """Sort key: largest amount first, then by name, so the output is stable."""
++    return (-entry[0], entry[1])
++
++
++def settle(balances: dict[str, Decimal]) -> list[Payment]:
++    """Return payments that zero ``balances``, largest debts matched first.
++
++    At most n - 1 payments for n people with a non-zero balance.
++    """
++    if sum(balances.values()) != 0:
++        raise ValueError("balances must sum to zero")
++    owed = sorted(((b, p) for p, b in balances.items() if b > 0), key=_largest)
++    owes = sorted(((-b, p) for p, b in balances.items() if b < 0), key=_largest)
++    payments: list[Payment] = []
++    i = j = 0
++    while i < len(owes) and j < len(owed):
++        (debt, payer), (credit, payee) = owes[i], owed[j]
++        amount = min(debt, credit)
++        payments.append(Payment(payer, payee, amount))
++        owes[i], owed[j] = (debt - amount, payer), (credit - amount, payee)
++        i += owes[i][0] == 0
++        j += owed[j][0] == 0
++    return payments
+diff --color -ruN a/src/tally/store.py b/src/tally/store.py
+--- a/src/tally/store.py	2026-12-06 16:03:05.000000000 -0500
++++ b/src/tally/store.py	2026-12-07 00:52:11.000000000 -0500
+@@ -24,7 +24,7 @@
+                 Expense(
+                     payer=r["payer"],
+                     amount=Decimal(r["amount"]),
+-                    participants=r["participants"],  # type: ignore
++                    participants=tuple(r["participants"]),
+                     description=r.get("description", ""),
+                 )
+                 for r in rows
+diff --color -ruN a/tests/unit/test_money.py b/tests/unit/test_money.py
+--- a/tests/unit/test_money.py	2026-12-06 16:03:25.000000000 -0500
++++ b/tests/unit/test_money.py	2026-12-07 00:52:11.000000000 -0500
+@@ -24,3 +24,14 @@
+     """
+     with pytest.raises(ValueError):
+         split(Decimal("10.00"), 0)
++
++
++def test_split_shares_add_up_to_the_total() -> None:
++    """Shares add up to the total even when it doesn't divide evenly.
++
++    Why this test is important: a lost cent per split adds up across a ledger.
++    What it tests: $100.00 three ways is 33.34 + 33.33 + 33.33.
++    """
++    shares = split(Decimal("100.00"), 3)
++    assert sum(shares) == Decimal("100.00")
++    assert shares == [Decimal("33.34"), Decimal("33.33"), Decimal("33.33")]
+diff --color -ruN a/tests/unit/test_rates.py b/tests/unit/test_rates.py
+--- a/tests/unit/test_rates.py	2026-12-06 16:03:25.000000000 -0500
++++ b/tests/unit/test_rates.py	2026-12-07 00:52:11.000000000 -0500
+@@ -1,14 +1,20 @@
+-"""Tests for currency conversion."""
++"""Unit tests for currency conversion, with the HTTP boundary mocked."""
+ 
++import io
++import json
+ from decimal import Decimal
++from unittest.mock import MagicMock, patch
+ 
+ from tally.rates import convert
+ 
+ 
+-def test_convert_euros() -> None:
+-    """Euros convert to dollars at a positive rate.
++@patch("tally.rates.urllib.request.urlopen")
++def test_convert_euros(urlopen: MagicMock) -> None:
++    """Euros convert to dollars at the service's rate, rounded to the cent.
+ 
+     Why this test is important: multi-currency trips depend on it.
+-    What it tests: converting 10 EUR gives a positive dollar amount.
++    What it tests: 10 EUR at 1.085 is $10.85, with no real network call.
+     """
+-    assert convert(Decimal("10.00"), "EUR") > 0
++    body = json.dumps({"rates": {"USD": 1.085}}).encode()
++    urlopen.return_value.__enter__.return_value = io.BytesIO(body)
++    assert convert(Decimal("10.00"), "EUR") == Decimal("10.85")
+diff --color -ruN a/tests/unit/test_settle.py b/tests/unit/test_settle.py
+--- a/tests/unit/test_settle.py	1969-12-31 19:00:00.000000000 -0500
++++ b/tests/unit/test_settle.py	2026-12-07 00:54:43.000000000 -0500
+@@ -0,0 +1,52 @@
++"""Unit tests for settling up."""
++
++from decimal import Decimal
++
++import pytest
++
++from tally.settle import Payment, settle
++
++
++def test_settle_three_people_two_payments() -> None:
++    """Two debtors pay the one creditor; nobody pays themselves.
++
++    Why this test is important: it is the request's own example.
++    What it tests: ana +60, ben -30, cal -30 settles in two payments of $30 to ana.
++    """
++    got = settle({"ana": Decimal(60), "ben": Decimal(-30), "cal": Decimal(-30)})
++    assert got == [
++        Payment("ben", "ana", Decimal(30)),
++        Payment("cal", "ana", Decimal(30)),
++    ]
++
++
++def test_settle_zeroes_every_balance_to_the_cent() -> None:
++    """Applying the payments leaves every balance at exactly zero.
++
++    Why this test is important: "add up exactly, to the cent" is the acceptance test.
++    What it tests: uneven cents across five people net to zero in at most four payments.
++    """
++    balances = {
++        "ana": Decimal("70.01"),
++        "ben": Decimal("-33.34"),
++        "cal": Decimal("-33.33"),
++        "dee": Decimal("10.00"),
++        "eli": Decimal("-13.34"),
++    }
++    after = dict(balances)
++    payments = settle(balances)
++    for p in payments:
++        after[p.payer] += p.amount
++        after[p.payee] -= p.amount
++    assert all(v == 0 for v in after.values())
++    assert len(payments) <= len(balances) - 1
++
++
++def test_settle_rejects_unbalanced_ledger() -> None:
++    """Balances that don't sum to zero are a bug upstream, not something to paper over.
++
++    Why this test is important: a lost cent in splitting shows up here first.
++    What it tests: balances summing to -0.01 raise ValueError.
++    """
++    with pytest.raises(ValueError):
++        settle({"ana": Decimal("33.33"), "ben": Decimal("-33.34")})

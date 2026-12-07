@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Course check and capstone rubric · Enforcing Engineering Discipline with AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;600;700&family=IBM+Plex+Serif:ital,wght@0,400;0,600;1,400&display=swap">
+<style>
+/* Kit pages in the site's Byrne's Euclid palette (assets/css/tokens.css): a masthead, one
+   reading column, typed callouts for facilitator cues; print-friendly for the PDFs. */
+:root {
+  --red: #D62718; --yellow: #F5C400; --blue: #1F4E9E; --black: #111111; --white: #FFFFFF;
+  --ink-2: #3A3A3A; --ink-3: #4A4A4A; --rule: #D9D9D9; --wash: #F7F7F5;
+  --green: #1E6B3A;
+  --f-display: "IBM Plex Sans", system-ui, sans-serif;
+  --f-body: "IBM Plex Serif", Georgia, serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--white); color: var(--black); font-family: var(--f-body); font-size: 17px; line-height: 1.6; }
+.wrap { max-width: 50rem; margin-inline: auto; padding-inline: clamp(16px, 4vw, 32px); }
+main.wrap { padding-block: 24px 64px; }
+h1, h2, h3, h4 { font-family: var(--f-display); line-height: 1.2; text-wrap: balance; }
+h2 { font-size: 1.6rem; margin: 2.4em 0 .6em; padding-top: .6em; border-top: 4px solid var(--black); }
+h3 { font-size: 1.2rem; margin: 1.8em 0 .4em; color: var(--blue); }
+h4 { font-size: 1rem; margin: 1.4em 0 .3em; }
+a { color: var(--blue); text-underline-offset: 3px; }
+a:focus-visible { outline: 2px solid var(--yellow); outline-offset: 2px; }
+code { font-family: var(--f-mono); font-size: .88em; background: var(--wash); padding: 1px 4px; }
+pre { background: var(--black); color: #f2f2f2; padding: 14px 16px; overflow-x: auto; border-left: 6px solid var(--blue); }
+pre code { background: none; padding: 0; color: inherit; }
+blockquote { margin: 1em 0; padding-left: 1em; border-left: 5px solid var(--yellow); font-style: italic; color: var(--ink-2); }
+table { border-collapse: collapse; width: 100%; font-size: .92rem; margin: 1em 0; }
+th, td { text-align: left; vertical-align: top; padding: 6px 8px; border-bottom: 1px solid var(--rule); }
+th { font-family: var(--f-display); background: var(--wash); }
+.scroll { overflow-x: auto; }
+.mast { border-bottom: 4px solid var(--black); padding-block: 22px 26px; }
+.mast .top { display: flex; align-items: center; gap: 14px; font-family: var(--f-mono); font-size: .85rem; margin: 0 0 18px; }
+.mast .top a { color: var(--ink-2); }
+.mark { display: inline-flex; gap: 5px; }
+.mark i { display: block; width: 16px; height: 16px; }
+.mark i:nth-child(1) { background: var(--red); } .mark i:nth-child(2) { background: var(--yellow); }
+.mark i:nth-child(3) { background: var(--blue); border-radius: 50%; }
+.kicker { font-family: var(--f-mono); font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; color: var(--red); margin: 0; }
+.mast h1 { font-size: clamp(1.8rem, 4vw, 2.6rem); margin: .2em 0 .3em; }
+.sub { margin: 0; color: var(--ink-2); max-width: 44rem; }
+.sched td.t { font-family: var(--f-mono); white-space: nowrap; }
+.sched td:nth-child(2) { font-family: var(--f-mono); color: var(--red); font-weight: 600; }
+.sched .k-break td { color: var(--ink-3); background: var(--wash); }
+.sched .k-lab td:nth-child(3) strong::before { content: "Lab · "; color: var(--red); font-family: var(--f-mono); font-size: .85em; }
+.cue { margin: 1em 0; padding: 10px 14px; border-left: 6px solid var(--blue); background: var(--wash); }
+.cue > :first-child { margin-top: 0; } .cue > :last-child { margin-bottom: 0; }
+.cue::before { display: block; font-family: var(--f-mono); font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; margin-bottom: 4px; }
+.cue.say { border-color: var(--blue); } .cue.say::before { content: "Say"; color: var(--blue); }
+.cue.do { border-color: var(--green); } .cue.do::before { content: "Do"; color: var(--green); }
+.cue.watch { border-color: var(--red); } .cue.watch::before { content: "Watch for"; color: var(--red); }
+.cue.key { border-color: var(--yellow); } .cue.key::before { content: "Answer key"; color: var(--ink-2); }
+.cue.done { border-color: var(--black); } .cue.done::before { content: "Done when"; color: var(--black); }
+.write { min-height: 5.5em; border: 1px dashed var(--ink-3); margin: .6em 0 1.2em; padding: 6px 10px; color: var(--ink-3); font-size: .85rem; }
+.docs { list-style: none; padding: 0; display: grid; gap: 10px; }
+.docs li { display: grid; grid-template-columns: 9rem 1fr; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--rule); }
+.docs .k { font-family: var(--f-mono); font-size: .8rem; text-transform: uppercase; letter-spacing: .1em; color: var(--red); }
+.docs a + a { margin-left: 12px; }
+@media print {
+  body { font-size: 11pt; }
+  .mast .top a { display: none; }
+  h2 { break-after: avoid; } pre, table, .cue { break-inside: avoid; }
+  a { color: inherit; }
+}
+</style>
+</head>
+<body>
+<header class='mast'><div class='wrap'><p class='top'><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><a href='index.html'>← Course kit</a></p><p class='kicker'>Assessment kit · Day 3 · Facilitators</p><h1>Course check and capstone rubric</h1><p class='sub'>The capstone is the course&#x27;s real assessment: a participant who leaves with a measured, gated, guarded repository of their own has the course.</p></div></header><main class='wrap'><h2 id="check-answers">Check: answers</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Answer</th>
+<th>Points to draw out</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>An interface at an external boundary (or for a component with two real backends), with backends chosen by config. An internal collaborator with one implementation stays concrete</td>
+<td>Interfaces have a cost; spend it at boundaries.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>The graph boots with zero infrastructure; tests and new checkouts work offline</td>
+<td>The stub is production code selected by config, not a test double.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>As decorators wrapping the interface at the composition root; never inside a backend, never doubled over an SDK that already retries</td>
+<td>Retry only transient errors, with backoff and jitter.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>A chain that hops models rebuilds its context on each hop</td>
+<td>Counting context as the budget, the cheaper model wasn't the cheaper choice.</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Specifics: which plan, story, commit, next task. The SessionStart hook on <code>compact</code> re-injects the plan's header</td>
+<td>The window story: ~17K of room after ~150K reloaded.</td>
+</tr>
+<tr>
+<td>6</td>
+<td>git checks out tracked files only, and the plan is gitignored</td>
+<td>List what your project keeps outside git.</td>
+</tr>
+<tr>
+<td>7</td>
+<td>They own disjoint files, and none depends on another's output</td>
+<td><code>cli.py</code> in L13 is the counterexample.</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Each merge changes what the next lane builds on; the gate after each proves the combination</td>
+<td>Rebase, gate once, merge.</td>
+</tr>
+<tr>
+<td>9</td>
+<td>One prompt in twenty-five was "keep going" (65 of 1,608); now the agent finishes the authorized block</td>
+<td>Stop only for the user's decision, a destructive step, or a blocker.</td>
+</tr>
+<tr>
+<td>10</td>
+<td>The second: no more informative than required</td>
+<td>A rule on a turn that doesn't need it, a lint run on unfinished code, a review of a review.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="capstone-rubric">Capstone rubric</h2>
+<table>
+<thead>
+<tr>
+<th>Element</th>
+<th>Meets</th>
+<th>Partly</th>
+<th>Not yet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Measure</td>
+<td>always-loaded characters counted before and after</td>
+<td>estimated</td>
+<td>not measured</td>
+</tr>
+<tr>
+<td>Instructions</td>
+<td>under 60 lines, facts not advice; one path-scoped rule</td>
+<td>over 60 lines, or no rule</td>
+<td>none</td>
+</tr>
+<tr>
+<td>Guard</td>
+<td>asks for a real risk in that repository; tested both ways</td>
+<td>untested, or denies</td>
+<td>none</td>
+</tr>
+<tr>
+<td>Gate</td>
+<td>one command, every failure in one run, saved to a log with its exit status</td>
+<td>stops at the first failure</td>
+<td>none</td>
+</tr>
+<tr>
+<td>Skipped check</td>
+<td>the team's most-skipped check is now a hook or a gate step</td>
+<td>identified, not yet enforced</td>
+<td>not identified</td>
+</tr>
+</tbody>
+</table>
+<p>A participant completes the course with Meets on four of five capstone elements and on four of five artifacts on each of Days 1 and 2.</p>
+<h2 id="lanes-what-to-watch-for">Lanes: what to watch for</h2>
+<ul>
+<li>Three lanes editing <code>cli.py</code> and discovering it at merge. Good. Ask what the Day 1 story should have said.</li>
+<li>Lane B inventing a date (today's date at export) without asking the product owner. The facilitator plays the product owner: "the date the expense happened, so you'll need to store it."</li>
+<li>A lane session that can't find its plan. Ask what they copied into the worktree.</li>
+</ul></main>
+</body>
+</html>

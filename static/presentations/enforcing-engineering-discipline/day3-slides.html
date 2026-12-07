@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 3 slides · Enforcing Engineering Discipline with AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;600;700&family=IBM+Plex+Serif:ital,wght@0,400;0,600;1,400&display=swap">
+<style>
+/* Decks in the site's Byrne's Euclid palette (assets/css/tokens.css): one 16:9 slide at a
+   time, scaled to the window; notes and controls below; one slide per page in print. */
+:root {
+  --red: #D62718; --yellow: #F5C400; --blue: #1F4E9E; --black: #111111; --white: #FFFFFF;
+  --ink-2: #3A3A3A; --ink-3: #4A4A4A; --rule: #D9D9D9; --wash: #F7F7F5;
+  --f-display: "IBM Plex Sans", system-ui, sans-serif;
+  --f-body: "IBM Plex Serif", Georgia, serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+html, body { margin: 0; height: 100%; background: #1b1b1b; color: #ddd; font-family: var(--f-display); }
+.deck { display: grid; place-items: center; min-height: calc(100dvh - 56px); padding: 12px; box-sizing: border-box; }
+.slide { display: none; position: relative; width: min(100%, calc((100dvh - 90px) * 16 / 9)); aspect-ratio: 16 / 9;
+  container-type: inline-size; background: var(--white); color: var(--black); overflow: hidden;
+  box-shadow: 0 20px 60px -20px rgba(0,0,0,.7); }
+.slide.on { display: block; }
+.notes-on .slide { width: min(100%, calc((100dvh - 250px) * 16 / 9)); }
+.in { position: absolute; inset: 0; padding: 6cqw 7cqw 7cqw; display: grid; align-content: start; gap: 2.2cqw; }
+h1, h2, h3 { margin: 0; font-family: var(--f-display); line-height: 1.12; text-wrap: balance; }
+h2 { font-size: 4.2cqw; font-weight: 700; }
+h3 { font-size: 2.2cqw; font-weight: 600; color: var(--blue); }
+p { margin: 0; }
+ul, ol { margin: 0; padding-left: 3cqw; display: grid; gap: 1.3cqw; font-family: var(--f-body); font-size: 2.45cqw; line-height: 1.35; }
+li::marker { color: var(--red); font-family: var(--f-mono); }
+code { font-family: var(--f-mono); font-size: .9em; background: var(--wash); padding: 0 .3em; }
+footer { position: absolute; left: 7cqw; right: 7cqw; bottom: 2.4cqw; display: flex; font-family: var(--f-mono);
+  font-size: 1.1cqw; color: var(--ink-3); border-top: .12cqw solid var(--rule); padding-top: .8cqw; }
+footer span { margin-left: auto; }
+.mark { display: inline-flex; gap: .6cqw; }
+.mark i { width: 2.4cqw; height: 2.4cqw; display: block; }
+.mark i:nth-child(1) { background: var(--red); } .mark i:nth-child(2) { background: var(--yellow); }
+.mark i:nth-child(3) { background: var(--blue); border-radius: 50%; }
+.s-title .in, .s-section .in { align-content: center; }
+.s-title h1 { font-size: 6cqw; max-width: 18ch; }
+.s-section { background: var(--wash); }
+.s-section h1 { font-size: 5.4cqw; max-width: 20ch; }
+.s-section .in::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 2.2cqw; background: var(--red); }
+.meta { display: grid; gap: .5cqw; font-family: var(--f-mono); font-size: 1.9cqw; color: var(--ink-2); }
+.meta p:first-child { color: var(--red); font-weight: 600; }
+.cols { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 2.2cqw; }
+.cols > div { border-top: .5cqw solid var(--blue); padding-top: 1.2cqw; display: grid; gap: 1cqw; align-content: start; }
+.cols > div:nth-child(2) { border-color: var(--red); } .cols > div:nth-child(3) { border-color: var(--yellow); }
+.cols > div:nth-child(4) { border-color: var(--black); } .cols > div:nth-child(5) { border-color: var(--ink-3); }
+.cols p { font-family: var(--f-body); font-size: 2cqw; line-height: 1.35; overflow-wrap: anywhere; }
+.cols[style*="--n:4"] p, .cols[style*="--n:5"] p { font-size: 1.6cqw; }
+.cols[style*="--n:4"] h3, .cols[style*="--n:5"] h3 { font-size: 1.8cqw; }
+.label { font-family: var(--f-mono); font-size: 1.5cqw; letter-spacing: .12em; text-transform: uppercase; color: var(--red); }
+.big { font-size: 13cqw; font-weight: 700; line-height: 1; color: var(--blue); }
+.cap { font-family: var(--f-body); font-size: 2.3cqw; max-width: 60ch; color: var(--ink-2); }
+blockquote { margin: 0; font-family: var(--f-body); font-style: italic; font-size: 4cqw; line-height: 1.25; max-width: 30ch;
+  border-left: 1cqw solid var(--yellow); padding-left: 2.4cqw; }
+pre { margin: 0; background: var(--black); color: #f2f2f2; padding: 2cqw 2.4cqw; font-family: var(--f-mono);
+  font-size: 1.5cqw; line-height: 1.45; white-space: pre; overflow: hidden; border-left: 1cqw solid var(--blue); }
+pre code { background: none; padding: 0; font-size: 1em; }
+.flow { display: flex; flex-wrap: wrap; align-items: center; gap: 1cqw; margin-top: 3cqw; }
+.flow span { border: .3cqw solid var(--black); padding: 1.4cqw 1.6cqw; font-size: 2.1cqw; font-weight: 600; }
+.flow span:nth-of-type(3n+1) { background: var(--blue); color: var(--white); border-color: var(--blue); }
+.flow span:nth-of-type(3n+2) { background: var(--yellow); border-color: var(--yellow); }
+.flow i { font-style: normal; font-size: 2.6cqw; color: var(--red); }
+.agenda { list-style: none; padding: 0; display: block; columns: 2; column-gap: 4cqw; font-size: 1.75cqw; font-family: var(--f-display); }
+.agenda li { display: grid; grid-template-columns: 6cqw 4.5cqw 1fr; padding: .7cqw 0; border-bottom: .1cqw solid var(--rule); break-inside: avoid; }
+.agenda span { font-family: var(--f-mono); color: var(--ink-3); }
+.agenda b { font-family: var(--f-mono); color: var(--red); }
+.agenda .k-lab { font-weight: 600; } .agenda .k-break { color: var(--ink-3); font-style: italic; }
+.tag { justify-self: start; font-family: var(--f-mono); font-size: 1.4cqw; letter-spacing: .14em; text-transform: uppercase;
+  padding: .4cqw 1.2cqw; background: var(--red); color: var(--white); }
+.s-lab { background: var(--wash); }
+.s-demo .tag { background: var(--blue); }
+.min { position: absolute; top: 6cqw; right: 7cqw; font-family: var(--f-mono); font-size: 1.8cqw; background: var(--yellow); padding: .4cqw 1cqw; }
+.note { display: none; }
+#noteview { display: none; max-width: 1100px; margin: 0 auto 8px; padding: 10px 16px; background: #2a2a2a; color: #eee;
+  font-family: var(--f-body); font-size: 17px; line-height: 1.45; min-height: 110px; }
+.notes-on #noteview { display: block; }
+.bar { position: sticky; bottom: 0; display: flex; gap: 10px; justify-content: center; align-items: center; padding: 10px; font-family: var(--f-mono); font-size: 13px; }
+.bar button { background: #333; color: #eee; border: 1px solid #555; padding: 6px 12px; cursor: pointer; font: inherit; }
+.bar button:focus-visible { outline: 2px solid var(--yellow); }
+@media print {
+  @page { size: 13.333in 7.5in; margin: 0; }
+  html, body { background: var(--white); height: auto; }
+  .deck { display: block; padding: 0; min-height: 0; }
+  .slide { display: block !important; width: 13.333in; height: 7.5in; aspect-ratio: auto; box-shadow: none; break-after: page; }
+  .bar, #noteview { display: none !important; }
+}
+</style>
+</head>
+<body>
+<main class='deck'><section class='slide s-title' data-n='1'><div class='in'><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><h1>Enforcing Engineering Discipline with AI</h1><div class='meta'><p>Day 3 · Scale</p><p>Many agents, one discipline</p><p>AJ Djalali</p></div></div><footer>Enforcing Engineering Discipline with AI · Day 3 · Scale<span>1</span></footer><aside class='note'></aside></section><section class='slide s-agenda' data-n='2'><div class='in'><h2>Today</h2><ol class='agenda'><li class='k-talk'><span>9:00</span><b>M10</b>Generate, don&#x27;t hand-write</li><li class='k-lab'><span>9:30</span><b>L11</b>The rates seam</li><li class='k-break'><span>10:30</span><b></b>Break</li><li class='k-talk'><span>10:45</span><b>M11</b>Models by role, and compaction</li><li class='k-lab'><span>11:05</span><b>L12</b>Survive compaction</li><li class='k-demo'><span>11:30</span><b>M12</b>One checkout per story</li><li class='k-break'><span>12:15</span><b></b>Lunch</li><li class='k-talk'><span>1:15</span><b>M13</b>Lanes</li><li class='k-lab'><span>1:30</span><b>L13</b>Three lanes, one epic</li><li class='k-break'><span>2:45</span><b></b>Break</li><li class='k-talk'><span>3:00</span><b>M14</b>Keep going</li><li class='k-lab'><span>3:15</span><b>L14</b>Capstone: your own repository</li><li class='k-assess'><span>4:10</span><b></b>Show and tell, check, close</li></ol></div><footer>Enforcing Engineering Discipline with AI · Day 3 · Scale<span>2</span></footer><aside class='note'>Scale means more agents, more repos and more tools. The discipline has to be generated, portable, and cheap to run.</aside></section><section class='slide s-section' data-n='3'><div class='in'><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><h1>Generate, don&#x27;t hand-write</h1><div class='meta'><p>M10</p></div></div><footer>Enforcing Engineering Discipline with AI · Day 3 · Scale<span>3</span></footer><aside class='note'></aside></section><section class='slide s-content' data-n='4'><div class='in'><h2>The rules are generated now</h2><ul><li>A small generator renders every rule and skill from a typed source</li><li>Frontmatter as YAML, bodies as templates, validated against JSON Schemas</li><li>A check mode fails the build when a generated file drifts from its source</li><li>Migration: 17 of 17 rules came out identical apart from the generated marker</li></ul></div><footer>Enforcing Engineering Discipline with AI · Day 3 · Scale<span>4</span></footer><aside class='note'>October 30. A hook also asks before an agent edits a generated file.</aside></section><section class='slide s-content' data-n='5'><div class='in'><h2>What generation bought</h2><ul><li>Cursor, Kilocode and Codex mirrors of the same rules, for free</li><li>Structured data rendered three ways: prose, a hook table, a tool config</li><li>Trigger evals: 34 of 36 for generated skills, 33 for hand-written</li><li>No worse, and now testable</li></ul></div><footer>Enforcing Engineering Discipline with AI · Day 3 · Scale<span>5</span></footer><aside class='note'>A one-query improvement isn&#x27;t something I&#x27;d put on a slide. (I realize the irony.)</aside></section><section class='slide s-columns' data-n='6'><div class='in'><h2>Same idea, other tools</h2><div class='cols' style='--n:4'><div><h3>Claude Code</h3><p> CLAUDE.md, .claude/rules/*.md with paths, skills, hooks</p></div><div><h3>Cursor</h3><p> .cursor/rules/*.mdc with globs and alwaysApply</p></div><div><h3>GitHub Copilot</h3><p> .github/copilot-instructions.md; .github/instructions/*.instructions.md with applyTo; AGENTS.md</p></div><div><h3>Codex</h3><p> AGENTS.md</p></div></div></div><footer>Enforcing Engineering Discipline with AI · Day 3 · Scale<span>6</span></footer><aside class='note'>Write the source once and render each format; don&#x27;t keep four copies in step by hand.</aside></section><section class='slide s-content' data-n='7'><div class='in'><h2>Seams are declared shapes too</h2><ul><li>An external boundary gets an interface (a Protocol in Python)</li><li>Backends: a stub (the default, zero I/O) and the real one</li><li>A Kind and a frozen Config choose the backend; a factory builds it</li><li>Timeouts and retries wrap it as decorators, never inside the backend</li></ul></div><footer>Enforcing Engineering Discipline with AI · Day 3 · Scale<span>7</span></footer><aside class='note'>One implementation of an internal collaborator stays concrete. Seams are for boundaries and for things with two real backends.</aside></section><section class='slide s-lab' data-n='8'><div class='in'><p class='tag'>Lab</p><h2>L11 · The rates seam</h2><ol><li>RatesProvider Protocol; StubRates (fixed rates); HttpRates (urllib, explicit timeout)</li><li>RatesKind + RatesConfig + rates_from_config, failing loudly on an unknown kind</li><li>Unit tests mock urlopen where rates imports it; none touch the network</li><li>The URL comes from config, not a module constant</li><li>Your ADR from Day 1 says which option; does the code match it?</li></ol><p class='min'>60 min</p></div><footer>Enforcing Engineering Discipline with AI · Day 3 · Scale<span>8</span></footer><aside class='note'>60 min. Workbook L11.</aside></section><section class='slide s-section' data-n='9'><div class='in'><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><h1>Models by role, and compaction</h1><div class='meta'><p>M11</p></div></div><footer>Enforcing Engineering Discipline with AI · Day 3 · Scale<span>9</span></footer><aside class='note'></aside></section><section class='slide s-code' data-n='10'><div class='in'><h2>Models are declared once, by role</h2><pre data-lang='yaml'><code>review:     {model: claude-fable-5-1, effort: xhigh}
+plan:       {model: opus, effort: xhigh}
+diagnose:   {model: opus, effort: high}
+execute:    {model: opus, effort: high}
+mechanical: {model: sonnet, effort: low}</code></pre></div><footer>Enforcing Engineering Discipline with AI · Day 3 · Scale<span>10</span></footer><aside class='note'>Every skill names a role; the role picks the model and the effort.</aside></section><section class='slide s-content' data-n='11'><div class='in'><h2>One chain, one model</h2><ul><li>February: plan on Opus, implement on Sonnet</li><li>November: implementation moved onto the planning model</li><li>A chain that hops models rebuilds its context on each hop</li><li>Effort lasts for the rest of the turn: every phase pins its own</li></ul></div><footer>Enforcing Engineering Discipline with AI · Day 3 · Scale<span>11</span></footer><aside class='note'>Counting context as the budget, the cheaper model turned out not to be the cheaper choice.</aside></section><section class='slide s-stat' data-n='12'><div class='in'><p class='label'>Room after compaction</p><p class='big'>~17K</p><p class='cap'>tokens of room: ~150K reloaded after each compaction, in a window that compacted at ~167K, so it re-compacted every minute or two</p></div><footer>Enforcing Engineering Discipline with AI · Day 3 · Scale<span>12</span></footer><aside class='note'>200K, then 500K, then 200K, then 400K. I had built a machine that spent its life summarizing itself.</aside></section><section class='slide s-content' data-n='13'><div class='in'><h2>The anchor</h2><ul><li>Compaction summarizes the conversation; summaries forget specifics</li><li>A SessionStart hook on compact re-injects the plan&#x27;s header</li><li>Which plan, which story, which commit, what&#x27;s next</li><li>Survived every change to the window size</li></ul></div><footer>Enforcing Engineering Discipline with AI · Day 3 · Scale<span>13</span></footer><aside class='note'></aside></section><section class='slide s-lab' data-n='14'><div class='in'><p class='tag'>Lab</p><h2>L12 · Survive compaction</h2><ol><li>Write compact_anchor.py: print the newest plan&#x27;s header</li><li>Wire it to SessionStart with matcher compact|resume</li><li>Test it with a temporary plans folder</li><li>Run /compact mid-task and ask Claude where it is</li></ol><p class='min'>25 min</p></div><footer>Enforcing Engineering Discipline with AI · Day 3 · Scale<span>14</span></footer><aside class='note'>25 min. Workbook L12.</aside></section><section class='slide s-section' data-n='15'><div class='in'><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><h1>One checkout per story</h1><div class='meta'><p>M12</p></div></div><footer>Enforcing Engineering Discipline with AI · Day 3 · Scale<span>15</span></footer><aside class='note'></aside></section><section class='slide s-content' data-n='16'><div class='in'><h2>The worktree that couldn&#x27;t find its own plan</h2><ul><li>Plans live in a gitignored folder on purpose</li><li>git worktree add checks out tracked files only</li><li>So the new session arrived without the plan, .env, the venv or the index</li><li>And merged worktrees piled up, some still holding a dev server&#x27;s port</li></ul></div><footer>Enforcing Engineering Discipline with AI · Day 3 · Scale<span>16</span></footer><aside class='note'>In &#x27;One Checkout Per Story&#x27; I told readers to list what their project keeps outside git. I hadn&#x27;t done it for my own.</aside></section><section class='slide s-demo' data-n='17'><div class='in'><p class='tag'>Demo</p><h2>Worktrees, carried and cleaned up</h2><ul><li>git worktree add ../tally-settle -b feat/settle: what&#x27;s missing?</li><li>Copy the gitignored files in (Worktrunk: wt step copy-ignored)</li><li>Run the session there; merge; remove the worktree and its branch</li><li>Copy the plan back before removing it: it&#x27;s the live one</li></ul></div><footer>Enforcing Engineering Discipline with AI · Day 3 · Scale<span>17</span></footer><aside class='note'>That last step was a gap I introduced myself; an audit caught it an hour later.</aside></section><section class='slide s-section' data-n='18'><div class='in'><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><h1>Lanes</h1><div class='meta'><p>M13</p></div></div><footer>Enforcing Engineering Discipline with AI · Day 3 · Scale<span>18</span></footer><aside class='note'></aside></section><section class='slide s-content' data-n='19'><div class='in'><h2>Stories in parallel</h2><ul><li>Split an epic&#x27;s open stories into lanes that share no files</li><li>One approval for all the plans</li><li>Each lane: its own worktree, its own session</li><li>One status table across all of them; merge in a stated order</li></ul></div><footer>Enforcing Engineering Discipline with AI · Day 3 · Scale<span>19</span></footer><aside class='note'>Honest status: /lanes is the newest and least tested part of my system. It hasn&#x27;t run a real epic end to end. You&#x27;re about to run it on a small one.</aside></section><section class='slide s-lab' data-n='20'><div class='in'><p class='tag'>Lab</p><h2>L13 · Three lanes, one epic</h2><ol><li>Your Day 1 multi-currency stories: confirm each owns its files</li><li>One worktree and one Claude session per lane</li><li>Each lane: plan approved, implement, verify, gate once</li><li>Merge in order; resolve anything that wasn&#x27;t as disjoint as you thought</li><li>What did the lanes need that git didn&#x27;t carry?</li></ol><p class='min'>75 min</p></div><footer>Enforcing Engineering Discipline with AI · Day 3 · Scale<span>20</span></footer><aside class='note'>75 min. Workbook L13. Groups of three, one lane each.</aside></section><section class='slide s-section' data-n='21'><div class='in'><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><h1>Keep going</h1><div class='meta'><p>M14</p></div></div><footer>Enforcing Engineering Discipline with AI · Day 3 · Scale<span>21</span></footer><aside class='note'></aside></section><section class='slide s-stat' data-n='22'><div class='in'><p class='label'>Keep going</p><p class='big'>65</p><p class='cap'>of 1,608 prompts were some version of &#x27;keep going&#x27;: one in twenty-five</p></div><footer>Enforcing Engineering Discipline with AI · Day 3 · Scale<span>22</span></footer><aside class='note'>Caused by a rule I wrote myself: end with one concrete next action. It sounds courteous.</aside></section><section class='slide s-content' data-n='23'><div class='in'><h2>Attention is a cost too</h2><ul><li>Once asked for a piece of work, finish it in the same turn</li><li>Stop for a decision that&#x27;s yours, a destructive step, or a blocker</li><li>Questions one at a time; the next waits for the answer</li><li>Picking an option in the question prompt counts as typing it</li></ul></div><footer>Enforcing Engineering Discipline with AI · Day 3 · Scale<span>23</span></footer><aside class='note'></aside></section><section class='slide s-quote' data-n='24'><div class='in'><p class='label'>Grice, again</p><blockquote>Make your contribution as informative as is required, and no more informative than is required.</blockquote><p class='cap'>The maxim of quantity</p></div><footer>Enforcing Engineering Discipline with AI · Day 3 · Scale<span>24</span></footer><aside class='note'>February was the first half: enough constraint. Everything since was the second: a rule on a turn that doesn&#x27;t need it, a lint run on unfinished code, a review of a review. The cost falls on whoever has to listen.</aside></section><section class='slide s-lab' data-n='25'><div class='in'><p class='tag'>Lab</p><h2>L14 · Capstone: your own repository</h2><ol><li>Measure: what is always loaded today, and how big?</li><li>Write: a CLAUDE.md under 60 lines and one path-scoped rule</li><li>Enforce: one guard, tested both ways</li><li>Gate: one command that reports every failure, saved to a log</li><li>Pick the one check your team skips and make it a hook or a gate</li></ol><p class='min'>55 min</p></div><footer>Enforcing Engineering Discipline with AI · Day 3 · Scale<span>25</span></footer><aside class='note'>55 min. Workbook L14. Three volunteers show theirs at 4:10.</aside></section><section class='slide s-content' data-n='26'><div class='in'><h2>Monday morning</h2><ul><li>Measure your always-loaded context and cut it</li><li>Turn your most-skipped check into a gate that runs once</li><li>Put one dangerous command behind a guard that asks</li><li>Write the next decision down before the agent writes the code</li></ul></div><footer>Enforcing Engineering Discipline with AI · Day 3 · Scale<span>26</span></footer><aside class='note'></aside></section><section class='slide s-quote' data-n='27'><div class='in'><p class='label'>The lifecycle hasn&#x27;t changed</p><blockquote>AI just makes it enforceable.</blockquote><p class='cap'>Course check in the workbook · materials stay online</p></div><footer>Enforcing Engineering Discipline with AI · Day 3 · Scale<span>27</span></footer><aside class='note'></aside></section></main><nav class='bar'><button id='prev' aria-label='Previous'>←</button><span id='pos'></span><button id='next' aria-label='Next'>→</button><button id='notes'>Notes (N)</button><button id='full'>Full screen (F)</button></nav><script>// Slide navigation: arrows, space, PageUp/PageDown, Home/End; N toggles notes, F full screen.
+// The slide number lives in the URL hash so a reload or a shared link lands on the same slide.
+(() => {
+  const slides = [...document.querySelectorAll(".slide")];
+  const pos = document.getElementById("pos");
+  const view = document.createElement("div");
+  view.id = "noteview";
+  document.querySelector(".bar").before(view);
+  let i = Math.min(Math.max(parseInt(location.hash.slice(1), 10) || 1, 1), slides.length) - 1;
+  const show = (n) => {
+    i = Math.min(Math.max(n, 0), slides.length - 1);
+    slides.forEach((s, k) => s.classList.toggle("on", k === i));
+    pos.textContent = `${i + 1} / ${slides.length}`;
+    view.textContent = slides[i].querySelector(".note").textContent || "(no notes)";
+    history.replaceState(null, "", `#${i + 1}`);
+  };
+  const notes = () => document.body.classList.toggle("notes-on");
+  const full = () => (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen());
+  document.getElementById("prev").onclick = () => show(i - 1);
+  document.getElementById("next").onclick = () => show(i + 1);
+  document.getElementById("notes").onclick = notes;
+  document.getElementById("full").onclick = full;
+  document.addEventListener("keydown", (ev) => {
+    const k = ev.key;
+    if (["ArrowRight", "PageDown", " "].includes(k)) { ev.preventDefault(); show(i + 1); }
+    else if (["ArrowLeft", "PageUp"].includes(k)) { ev.preventDefault(); show(i - 1); }
+    else if (k === "Home") show(0);
+    else if (k === "End") show(slides.length - 1);
+    else if (k === "n" || k === "N") notes();
+    else if (k === "f" || k === "F") full();
+  });
+  show(i);
+  // ?check: list slides whose content overflows, for the build's layout check (make.sh).
+  if (location.search.includes("check")) {
+    const bad = slides.filter((s) => {
+      s.classList.add("on");
+      const inner = s.querySelector(".in");
+      const over = inner.scrollHeight > inner.clientHeight + 1 || inner.scrollWidth > inner.clientWidth + 1
+        || [...inner.querySelectorAll("pre, .cols > div, .flow")].some((el) => el.scrollWidth > el.clientWidth + 1
+          || el.getBoundingClientRect().bottom > s.querySelector("footer").getBoundingClientRect().top);
+      s.classList.remove("on");
+      return over;
+    }).map((s) => s.dataset.n);
+    document.body.dataset.overflow = bad.join(",") || "none";
+    show(i);
+  }
+})();
+</script>
+</body>
+</html>

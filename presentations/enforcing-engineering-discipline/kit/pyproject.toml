@@ -1,0 +1,24 @@
+[project]
+name = "eed-course-kit"
+version = "0.1.0"
+description = "Builds the Enforcing Engineering Discipline course kit into static/presentations/."
+requires-python = ">=3.12"
+dependencies = ["markdown>=3.7", "pymdown-extensions>=10.0"]
+
+[dependency-groups]
+dev = ["ruff>=0.8", "basedpyright>=1.20", "types-markdown>=3.7"]
+
+[tool.uv]
+package = false
+
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "D"]
+ignore = ["D203", "D213"]
+
+[tool.basedpyright]
+pythonVersion = "3.12"
+typeCheckingMode = "standard"

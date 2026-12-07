@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 2 slides · Enforcing Engineering Discipline with AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;600;700&family=IBM+Plex+Serif:ital,wght@0,400;0,600;1,400&display=swap">
+<style>
+/* Decks in the site's Byrne's Euclid palette (assets/css/tokens.css): one 16:9 slide at a
+   time, scaled to the window; notes and controls below; one slide per page in print. */
+:root {
+  --red: #D62718; --yellow: #F5C400; --blue: #1F4E9E; --black: #111111; --white: #FFFFFF;
+  --ink-2: #3A3A3A; --ink-3: #4A4A4A; --rule: #D9D9D9; --wash: #F7F7F5;
+  --f-display: "IBM Plex Sans", system-ui, sans-serif;
+  --f-body: "IBM Plex Serif", Georgia, serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+html, body { margin: 0; height: 100%; background: #1b1b1b; color: #ddd; font-family: var(--f-display); }
+.deck { display: grid; place-items: center; min-height: calc(100dvh - 56px); padding: 12px; box-sizing: border-box; }
+.slide { display: none; position: relative; width: min(100%, calc((100dvh - 90px) * 16 / 9)); aspect-ratio: 16 / 9;
+  container-type: inline-size; background: var(--white); color: var(--black); overflow: hidden;
+  box-shadow: 0 20px 60px -20px rgba(0,0,0,.7); }
+.slide.on { display: block; }
+.notes-on .slide { width: min(100%, calc((100dvh - 250px) * 16 / 9)); }
+.in { position: absolute; inset: 0; padding: 6cqw 7cqw 7cqw; display: grid; align-content: start; gap: 2.2cqw; }
+h1, h2, h3 { margin: 0; font-family: var(--f-display); line-height: 1.12; text-wrap: balance; }
+h2 { font-size: 4.2cqw; font-weight: 700; }
+h3 { font-size: 2.2cqw; font-weight: 600; color: var(--blue); }
+p { margin: 0; }
+ul, ol { margin: 0; padding-left: 3cqw; display: grid; gap: 1.3cqw; font-family: var(--f-body); font-size: 2.45cqw; line-height: 1.35; }
+li::marker { color: var(--red); font-family: var(--f-mono); }
+code { font-family: var(--f-mono); font-size: .9em; background: var(--wash); padding: 0 .3em; }
+footer { position: absolute; left: 7cqw; right: 7cqw; bottom: 2.4cqw; display: flex; font-family: var(--f-mono);
+  font-size: 1.1cqw; color: var(--ink-3); border-top: .12cqw solid var(--rule); padding-top: .8cqw; }
+footer span { margin-left: auto; }
+.mark { display: inline-flex; gap: .6cqw; }
+.mark i { width: 2.4cqw; height: 2.4cqw; display: block; }
+.mark i:nth-child(1) { background: var(--red); } .mark i:nth-child(2) { background: var(--yellow); }
+.mark i:nth-child(3) { background: var(--blue); border-radius: 50%; }
+.s-title .in, .s-section .in { align-content: center; }
+.s-title h1 { font-size: 6cqw; max-width: 18ch; }
+.s-section { background: var(--wash); }
+.s-section h1 { font-size: 5.4cqw; max-width: 20ch; }
+.s-section .in::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 2.2cqw; background: var(--red); }
+.meta { display: grid; gap: .5cqw; font-family: var(--f-mono); font-size: 1.9cqw; color: var(--ink-2); }
+.meta p:first-child { color: var(--red); font-weight: 600; }
+.cols { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 2.2cqw; }
+.cols > div { border-top: .5cqw solid var(--blue); padding-top: 1.2cqw; display: grid; gap: 1cqw; align-content: start; }
+.cols > div:nth-child(2) { border-color: var(--red); } .cols > div:nth-child(3) { border-color: var(--yellow); }
+.cols > div:nth-child(4) { border-color: var(--black); } .cols > div:nth-child(5) { border-color: var(--ink-3); }
+.cols p { font-family: var(--f-body); font-size: 2cqw; line-height: 1.35; overflow-wrap: anywhere; }
+.cols[style*="--n:4"] p, .cols[style*="--n:5"] p { font-size: 1.6cqw; }
+.cols[style*="--n:4"] h3, .cols[style*="--n:5"] h3 { font-size: 1.8cqw; }
+.label { font-family: var(--f-mono); font-size: 1.5cqw; letter-spacing: .12em; text-transform: uppercase; color: var(--red); }
+.big { font-size: 13cqw; font-weight: 700; line-height: 1; color: var(--blue); }
+.cap { font-family: var(--f-body); font-size: 2.3cqw; max-width: 60ch; color: var(--ink-2); }
+blockquote { margin: 0; font-family: var(--f-body); font-style: italic; font-size: 4cqw; line-height: 1.25; max-width: 30ch;
+  border-left: 1cqw solid var(--yellow); padding-left: 2.4cqw; }
+pre { margin: 0; background: var(--black); color: #f2f2f2; padding: 2cqw 2.4cqw; font-family: var(--f-mono);
+  font-size: 1.5cqw; line-height: 1.45; white-space: pre; overflow: hidden; border-left: 1cqw solid var(--blue); }
+pre code { background: none; padding: 0; font-size: 1em; }
+.flow { display: flex; flex-wrap: wrap; align-items: center; gap: 1cqw; margin-top: 3cqw; }
+.flow span { border: .3cqw solid var(--black); padding: 1.4cqw 1.6cqw; font-size: 2.1cqw; font-weight: 600; }
+.flow span:nth-of-type(3n+1) { background: var(--blue); color: var(--white); border-color: var(--blue); }
+.flow span:nth-of-type(3n+2) { background: var(--yellow); border-color: var(--yellow); }
+.flow i { font-style: normal; font-size: 2.6cqw; color: var(--red); }
+.agenda { list-style: none; padding: 0; display: block; columns: 2; column-gap: 4cqw; font-size: 1.75cqw; font-family: var(--f-display); }
+.agenda li { display: grid; grid-template-columns: 6cqw 4.5cqw 1fr; padding: .7cqw 0; border-bottom: .1cqw solid var(--rule); break-inside: avoid; }
+.agenda span { font-family: var(--f-mono); color: var(--ink-3); }
+.agenda b { font-family: var(--f-mono); color: var(--red); }
+.agenda .k-lab { font-weight: 600; } .agenda .k-break { color: var(--ink-3); font-style: italic; }
+.tag { justify-self: start; font-family: var(--f-mono); font-size: 1.4cqw; letter-spacing: .14em; text-transform: uppercase;
+  padding: .4cqw 1.2cqw; background: var(--red); color: var(--white); }
+.s-lab { background: var(--wash); }
+.s-demo .tag { background: var(--blue); }
+.min { position: absolute; top: 6cqw; right: 7cqw; font-family: var(--f-mono); font-size: 1.8cqw; background: var(--yellow); padding: .4cqw 1cqw; }
+.note { display: none; }
+#noteview { display: none; max-width: 1100px; margin: 0 auto 8px; padding: 10px 16px; background: #2a2a2a; color: #eee;
+  font-family: var(--f-body); font-size: 17px; line-height: 1.45; min-height: 110px; }
+.notes-on #noteview { display: block; }
+.bar { position: sticky; bottom: 0; display: flex; gap: 10px; justify-content: center; align-items: center; padding: 10px; font-family: var(--f-mono); font-size: 13px; }
+.bar button { background: #333; color: #eee; border: 1px solid #555; padding: 6px 12px; cursor: pointer; font: inherit; }
+.bar button:focus-visible { outline: 2px solid var(--yellow); }
+@media print {
+  @page { size: 13.333in 7.5in; margin: 0; }
+  html, body { background: var(--white); height: auto; }
+  .deck { display: block; padding: 0; min-height: 0; }
+  .slide { display: block !important; width: 13.333in; height: 7.5in; aspect-ratio: auto; box-shadow: none; break-after: page; }
+  .bar, #noteview { display: none !important; }
+}
+</style>
+</head>
+<body>
+<main class='deck'><section class='slide s-title' data-n='1'><div class='in'><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><h1>Enforcing Engineering Discipline with AI</h1><div class='meta'><p>Day 2 · Build &amp; Ship</p><p>Checks that run once</p><p>AJ Djalali</p></div></div><footer>Enforcing Engineering Discipline with AI · Day 2 · Build &amp; Ship<span>1</span></footer><aside class='note'></aside></section><section class='slide s-agenda' data-n='2'><div class='in'><h2>Today</h2><ol class='agenda'><li class='k-open'><span>9:00</span><b></b>Recap: plausible is not correct</li><li class='k-talk'><span>9:15</span><b>M6</b>TDD with an agent</li><li class='k-lab'><span>9:40</span><b>L6</b>Fix the lost cent</li><li class='k-break'><span>10:30</span><b></b>Break</li><li class='k-lab'><span>10:45</span><b>L7</b>Build settle-up</li><li class='k-talk'><span>11:45</span><b>M7</b>Run it once</li><li class='k-break'><span>12:15</span><b></b>Lunch</li><li class='k-lab'><span>1:15</span><b>L8</b>One gate, every failure</li><li class='k-talk'><span>2:00</span><b>M8</b>Guards that ask</li><li class='k-lab'><span>2:15</span><b>L9</b>Two guards, tested both ways</li><li class='k-break'><span>2:45</span><b></b>Break</li><li class='k-talk'><span>3:00</span><b>M9</b>Review once, docs first, ship</li><li class='k-lab'><span>3:20</span><b>L10</b>Review and verify settle-up</li><li class='k-assess'><span>4:15</span><b></b>Day 2 check and close</li></ol></div><footer>Enforcing Engineering Discipline with AI · Day 2 · Build &amp; Ship<span>2</span></footer><aside class='note'>Yesterday was decisions. Today the agent writes code, and every check we add has to earn its running cost.</aside></section><section class='slide s-quote' data-n='3'><div class='in'><p class='label'>Plausible is not correct</p><blockquote>AI-generated code is a statistical approximation of what you asked for. Tests are encoded invariants: they don&#x27;t approximate, they assert.</blockquote><p class='cap'>From the talk</p></div><footer>Enforcing Engineering Discipline with AI · Day 2 · Build &amp; Ship<span>3</span></footer><aside class='note'></aside></section><section class='slide s-section' data-n='4'><div class='in'><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><h1>TDD with an agent</h1><div class='meta'><p>M6</p></div></div><footer>Enforcing Engineering Discipline with AI · Day 2 · Build &amp; Ship<span>4</span></footer><aside class='note'></aside></section><section class='slide s-flow' data-n='5'><div class='in'><h2>Red, green, refactor</h2><div class='flow'><span>Failing test</span><i>→</i><span>Verify it fails for the right reason</span><i>→</i><span>Least code</span><i>→</i><span>Verify green</span><i>→</i><span>Refactor</span></div></div><footer>Enforcing Engineering Discipline with AI · Day 2 · Build &amp; Ship<span>5</span></footer><aside class='note'>Verify red matters most with an agent: a test that passes immediately tests nothing.</aside></section><section class='slide s-content' data-n='6'><div class='in'><h2>The bug-fix exception</h2><ul><li>Reproduce, find the root cause, fix it</li><li>Then write the test that fails because the bug existed</li><li>Prove it: undo the fix (the test fails), redo it (the test passes)</li><li>A test that passes with the fix reverted is pinning nothing</li></ul></div><footer>Enforcing Engineering Discipline with AI · Day 2 · Build &amp; Ship<span>6</span></footer><aside class='note'>The order moves; the test is still mandatory.</aside></section><section class='slide s-columns' data-n='7'><div class='in'><h2>The test-double policy</h2><div class='cols' style='--n:2'><div><h3>Unit</h3><p> The code under test, real. Mock only the external boundary (HTTP, clock, file system, database) where it&#x27;s imported.</p></div><div><h3>Integration</h3><p> The code and the real dependency in a throwaway container. No mocks, no in-memory lookalikes.</p></div></div></div><footer>Enforcing Engineering Discipline with AI · Day 2 · Build &amp; Ship<span>7</span></footer><aside class='note'>Tally&#x27;s test_rates.py breaks this policy. It hits the network. That&#x27;s why the gate fails when the Wi-Fi does.</aside></section><section class='slide s-lab' data-n='8'><div class='in'><p class='tag'>Lab</p><h2>L6 · Fix the lost cent</h2><ol><li>uv run tally add ana 100 ana ben cal, then balances: where did the cent go?</li><li>Write a /fix skill (or use reference/&#x27;s after a first attempt)</li><li>Run it: root cause in one sentence, smallest fix, then the test</li><li>Revert proof: undo the fix by editing, test fails; redo, test passes</li><li>Same treatment for the type: ignore in store.py: what is it hiding?</li></ol><p class='min'>50 min</p></div><footer>Enforcing Engineering Discipline with AI · Day 2 · Build &amp; Ship<span>8</span></footer><aside class='note'>50 min. Workbook L6.</aside></section><section class='slide s-lab' data-n='9'><div class='in'><p class='tag'>Lab</p><h2>L7 · Build settle-up</h2><ol><li>Create /implement: per task, failing test, least code, refactor</li><li>Run it on yesterday&#x27;s approved plan</li><li>One commit per story, after make fast passes</li><li>Docs in the same commit: the README already promises settle</li><li>Don&#x27;t interrupt it between stories; note where you wanted to</li></ol><p class='min'>60 min</p></div><footer>Enforcing Engineering Discipline with AI · Day 2 · Build &amp; Ship<span>9</span></footer><aside class='note'>60 min. Workbook L7. The README line they found yesterday becomes true today.</aside></section><section class='slide s-section' data-n='10'><div class='in'><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><h1>Run it once</h1><div class='meta'><p>M7</p></div></div><footer>Enforcing Engineering Discipline with AI · Day 2 · Build &amp; Ship<span>10</span></footer><aside class='note'></aside></section><section class='slide s-content' data-n='11'><div class='in'><h2>The hook that manufactured busywork</h2><ul><li>Every edit: format the file, then lint the whole package (90 s timeout)</li><li>Half-written code is always lint-dirty</li><li>Import added on line 3 for line 40: flagged unused, deleted, put back</li><li>Now the edit hook formats, warns about a stray print, and stops</li></ul></div><footer>Enforcing Engineering Discipline with AI · Day 2 · Build &amp; Ship<span>11</span></footer><aside class='note'>On the face of it, catch the violation on the edit that made it. Upon closer investigation, a disaster any human programmer could have predicted.</aside></section><section class='slide s-code' data-n='12'><div class='in'><h2>The cadence</h2><pre data-lang='text'><code>Check                                     When it runs
+Format                                    every edit
+Unit tests                                the TDD loop, per task
+Lint, type check, integration tests       once per story, before its commit
+E2E, browser, live execution              once, after the last commit
+Full suite                                once, in the full gate</code></pre></div><footer>Enforcing Engineering Discipline with AI · Day 2 · Build &amp; Ship<span>12</span></footer><aside class='note'>Integration tests were the worst offenders: Postgres in a container on every cycle.</aside></section><section class='slide s-content' data-n='13'><div class='in'><h2>Capture once, read many</h2><ul><li>Habit: just test | tail, see &#x27;3 failed&#x27;, rerun the suite to see which three</li><li>Rule: run it once, save the full output and the exit status, read the log</li><li>make gate &gt; gate.log 2&gt;&amp;1; echo &quot;exit $?&quot; &gt;&gt; gate.log</li><li>Never rerun a check on unchanged code to see more of its output</li></ul></div><footer>Enforcing Engineering Discipline with AI · Day 2 · Build &amp; Ship<span>13</span></footer><aside class='note'>I learned the exit-status half the hard way: zsh has pipestatus, lowercase, not PIPESTATUS, and my gate&#x27;s exit code came back blank.</aside></section><section class='slide s-content' data-n='14'><div class='in'><h2>Never fail fast</h2><ul><li>CI watched with --fail-fast and three repair rounds</li><li>Three independent failures: each hidden one costs a push-and-wait</li><li>The cap ran out before the last failure was even visible</li><li>Independent checks: a; b; c, not a &amp;&amp; b &amp;&amp; c. One run reports everything</li></ul></div><footer>Enforcing Engineering Discipline with AI · Day 2 · Build &amp; Ship<span>14</span></footer><aside class='note'>Fail-fast suits a human who wants to start fixing. It&#x27;s wrong when the thing you minimize is rounds.</aside></section><section class='slide s-content' data-n='15'><div class='in'><h2>Never run it twice</h2><ul><li>A costly step records the SHA it passed on</li><li>Later steps reuse it unless something changed underneath</li><li>One review over the whole chain; the full gate once, last</li><li>Hooks were 40 to 70 ms each; the time was in the skills</li></ul></div><footer>Enforcing Engineering Discipline with AI · Day 2 · Build &amp; Ship<span>15</span></footer><aside class='note'>I timed the hooks first because my instinct said they were the problem. They weren&#x27;t.</aside></section><section class='slide s-lab' data-n='16'><div class='in'><p class='tag'>Lab</p><h2>L8 · One gate, every failure</h2><ol><li>Run make gate and save the log. How many failures does it show?</li><li>Rewrite the gate so independent checks don&#x27;t stop each other</li><li>Add make fast: lint, types, tests, for each story&#x27;s commit</li><li>Write a PostToolUse hook that formats an edited .py file and nothing else</li><li>Run the new gate once. How many failures now?</li></ol><p class='min'>45 min</p></div><footer>Enforcing Engineering Discipline with AI · Day 2 · Build &amp; Ship<span>16</span></footer><aside class='note'>45 min. Workbook L8. The old gate showed one failure; the new one shows all of them.</aside></section><section class='slide s-section' data-n='17'><div class='in'><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><h1>Guards that ask</h1><div class='meta'><p>M8</p></div></div><footer>Enforcing Engineering Discipline with AI · Day 2 · Build &amp; Ship<span>17</span></footer><aside class='note'></aside></section><section class='slide s-content' data-n='18'><div class='in'><h2>Three acts</h2><ul><li>A guard parses commands the way the shell does: force-push, rm -rf ~, --no-verify</li><li>git accepts --no-veri for --no-verify; the guard has to as well</li><li>A guard that blocked big reads &#x27;never ran&#x27;: wired wrong for a week, unnoticed</li><li>Every guard now asks instead of refusing</li></ul></div><footer>Enforcing Engineering Discipline with AI · Day 2 · Build &amp; Ship<span>18</span></footer><aside class='note'>A guard that doesn&#x27;t fire looks exactly like a guard with nothing to catch.</aside></section><section class='slide s-columns' data-n='19'><div class='in'><h2>Deny versus ask</h2><div class='cols' style='--n:2'><div><h3>Deny</h3><p> The agent finds another spelling of the same command. You&#x27;ve trained the behavior you didn&#x27;t want.</p></div><div><h3>Ask</h3><p> The decision and the reason go to a person. Their approval is the override.</p></div></div></div><footer>Enforcing Engineering Discipline with AI · Day 2 · Build &amp; Ship<span>19</span></footer><aside class='note'>And two good optimizations can collide: a token-saving hook rewrote commands before the guards ran, and hid the real command from them.</aside></section><section class='slide s-code' data-n='20'><div class='in'><h2>An ask decision</h2><pre data-lang='json'><code>{&quot;hookSpecificOutput&quot;: {
+  &quot;hookEventName&quot;: &quot;PreToolUse&quot;,
+  &quot;permissionDecision&quot;: &quot;ask&quot;,
+  &quot;permissionDecisionReason&quot;: &quot;guard_bash: this command force-pushes&quot;
+}}</code></pre></div><footer>Enforcing Engineering Discipline with AI · Day 2 · Build &amp; Ship<span>20</span></footer><aside class='note'>Printed on stdout, exit 0. The reason appears in the permission prompt.</aside></section><section class='slide s-lab' data-n='21'><div class='in'><p class='tag'>Lab</p><h2>L9 · Two guards, tested both ways</h2><ol><li>guard_bash: ask on force-push, --no-verify (and prefixes), reset --hard, rm -rf ~</li><li>guard_suppressions: ask when an edit adds # noqa or type: ignore</li><li>Tests: each asks when it should and stays quiet when it shouldn&#x27;t</li><li>One end-to-end test: JSON in on stdin, decision out on stdout</li><li>Wire both in .claude/settings.json and try to trip them</li></ol><p class='min'>30 min</p></div><footer>Enforcing Engineering Discipline with AI · Day 2 · Build &amp; Ship<span>21</span></footer><aside class='note'>30 min. Workbook L9.</aside></section><section class='slide s-section' data-n='22'><div class='in'><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><h1>Review once, docs first, ship</h1><div class='meta'><p>M9</p></div></div><footer>Enforcing Engineering Discipline with AI · Day 2 · Build &amp; Ship<span>22</span></footer><aside class='note'></aside></section><section class='slide s-stat' data-n='23'><div class='in'><p class='label'>The review loop</p><p class='big'>18</p><p class='cap'>commits in a row with the message &#x27;fix(claude): address review findings&#x27;</p></div><footer>Enforcing Engineering Discipline with AI · Day 2 · Build &amp; Ship<span>23</span></footer><aside class='note'>An agent reviewing an agent&#x27;s repairs will always find something. That&#x27;s what it was asked to do. Nothing told it when to stop.</aside></section><section class='slide s-content' data-n='24'><div class='in'><h2>The rule that ended the loop</h2><ul><li>Review the whole chain once, at the end</li><li>Fix every finding, all tiers, in one commit</li><li>Check the fixes against the findings; never review them again</li><li>I didn&#x27;t reason my way to it. I read my own log</li></ul></div><footer>Enforcing Engineering Discipline with AI · Day 2 · Build &amp; Ship<span>24</span></footer><aside class='note'></aside></section><section class='slide s-content' data-n='25'><div class='in'><h2>The day I deleted the docs</h2><ul><li>A bloat study: the excess came from my own rules</li><li>Cut doc comments and test docs in the morning</li><li>Reverted it the same afternoon: agents work from the docs</li><li>Now: docs first; a code commit with no doc change says Docs-Impact: none (why)</li></ul></div><footer>Enforcing Engineering Discipline with AI · Day 2 · Build &amp; Ship<span>25</span></footer><aside class='note'>Hand-maintained code is a cost. Explanations of it are an asset. I had to delete them to find out which was which.</aside></section><section class='slide s-flow' data-n='26'><div class='in'><h2>Traceability</h2><div class='flow'><span>Decision</span><i>→</i><span>Epic</span><i>→</i><span>Story</span><i>→</i><span>Plan</span><i>→</i><span>Commit</span><i>→</i><span>PR</span></div></div><footer>Enforcing Engineering Discipline with AI · Day 2 · Build &amp; Ship<span>26</span></footer><aside class='note'>Six months later, the archaeology is trivial.</aside></section><section class='slide s-lab' data-n='27'><div class='in'><p class='tag'>Lab</p><h2>L10 · Review and verify settle-up</h2><ol><li>Write /review: tiers must_fix, should_fix, suggestion; &#x27;no findings&#x27; is allowed</li><li>Write /verify: criteria cited, one review, a real run, the gate once</li><li>Run /verify on your settle-up commits</li><li>Fixes in one commit; don&#x27;t re-review</li><li>Record the SHA the gate passed on in the plan</li></ol><p class='min'>55 min</p></div><footer>Enforcing Engineering Discipline with AI · Day 2 · Build &amp; Ship<span>27</span></footer><aside class='note'>55 min. Workbook L10.</aside></section><section class='slide s-content' data-n='28'><div class='in'><h2>Day 2 check</h2><ul><li>Ten questions, five minutes</li><li>Artifact: the settle-up branch: commits, plan with SHAs, green gate log</li><li>Back to yesterday&#x27;s flip chart: which skipped check is now a hook or a gate?</li></ul></div><footer>Enforcing Engineering Discipline with AI · Day 2 · Build &amp; Ship<span>28</span></footer><aside class='note'></aside></section></main><nav class='bar'><button id='prev' aria-label='Previous'>←</button><span id='pos'></span><button id='next' aria-label='Next'>→</button><button id='notes'>Notes (N)</button><button id='full'>Full screen (F)</button></nav><script>// Slide navigation: arrows, space, PageUp/PageDown, Home/End; N toggles notes, F full screen.
+// The slide number lives in the URL hash so a reload or a shared link lands on the same slide.
+(() => {
+  const slides = [...document.querySelectorAll(".slide")];
+  const pos = document.getElementById("pos");
+  const view = document.createElement("div");
+  view.id = "noteview";
+  document.querySelector(".bar").before(view);
+  let i = Math.min(Math.max(parseInt(location.hash.slice(1), 10) || 1, 1), slides.length) - 1;
+  const show = (n) => {
+    i = Math.min(Math.max(n, 0), slides.length - 1);
+    slides.forEach((s, k) => s.classList.toggle("on", k === i));
+    pos.textContent = `${i + 1} / ${slides.length}`;
+    view.textContent = slides[i].querySelector(".note").textContent || "(no notes)";
+    history.replaceState(null, "", `#${i + 1}`);
+  };
+  const notes = () => document.body.classList.toggle("notes-on");
+  const full = () => (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen());
+  document.getElementById("prev").onclick = () => show(i - 1);
+  document.getElementById("next").onclick = () => show(i + 1);
+  document.getElementById("notes").onclick = notes;
+  document.getElementById("full").onclick = full;
+  document.addEventListener("keydown", (ev) => {
+    const k = ev.key;
+    if (["ArrowRight", "PageDown", " "].includes(k)) { ev.preventDefault(); show(i + 1); }
+    else if (["ArrowLeft", "PageUp"].includes(k)) { ev.preventDefault(); show(i - 1); }
+    else if (k === "Home") show(0);
+    else if (k === "End") show(slides.length - 1);
+    else if (k === "n" || k === "N") notes();
+    else if (k === "f" || k === "F") full();
+  });
+  show(i);
+  // ?check: list slides whose content overflows, for the build's layout check (make.sh).
+  if (location.search.includes("check")) {
+    const bad = slides.filter((s) => {
+      s.classList.add("on");
+      const inner = s.querySelector(".in");
+      const over = inner.scrollHeight > inner.clientHeight + 1 || inner.scrollWidth > inner.clientWidth + 1
+        || [...inner.querySelectorAll("pre, .cols > div, .flow")].some((el) => el.scrollWidth > el.clientWidth + 1
+          || el.getBoundingClientRect().bottom > s.querySelector("footer").getBoundingClientRect().top);
+      s.classList.remove("on");
+      return over;
+    }).map((s) => s.dataset.n);
+    document.body.dataset.overflow = bad.join(",") || "none";
+    show(i);
+  }
+})();
+</script>
+</body>
+</html>

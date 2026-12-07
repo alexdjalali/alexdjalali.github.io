@@ -1,0 +1,82 @@
+/* Decks in the site's Byrne's Euclid palette (assets/css/tokens.css): one 16:9 slide at a
+   time, scaled to the window; notes and controls below; one slide per page in print. */
+:root {
+  --red: #D62718; --yellow: #F5C400; --blue: #1F4E9E; --black: #111111; --white: #FFFFFF;
+  --ink-2: #3A3A3A; --ink-3: #4A4A4A; --rule: #D9D9D9; --wash: #F7F7F5;
+  --f-display: "IBM Plex Sans", system-ui, sans-serif;
+  --f-body: "IBM Plex Serif", Georgia, serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+html, body { margin: 0; height: 100%; background: #1b1b1b; color: #ddd; font-family: var(--f-display); }
+.deck { display: grid; place-items: center; min-height: calc(100dvh - 56px); padding: 12px; box-sizing: border-box; }
+.slide { display: none; position: relative; width: min(100%, calc((100dvh - 90px) * 16 / 9)); aspect-ratio: 16 / 9;
+  container-type: inline-size; background: var(--white); color: var(--black); overflow: hidden;
+  box-shadow: 0 20px 60px -20px rgba(0,0,0,.7); }
+.slide.on { display: block; }
+.notes-on .slide { width: min(100%, calc((100dvh - 250px) * 16 / 9)); }
+.in { position: absolute; inset: 0; padding: 6cqw 7cqw 7cqw; display: grid; align-content: start; gap: 2.2cqw; }
+h1, h2, h3 { margin: 0; font-family: var(--f-display); line-height: 1.12; text-wrap: balance; }
+h2 { font-size: 4.2cqw; font-weight: 700; }
+h3 { font-size: 2.2cqw; font-weight: 600; color: var(--blue); }
+p { margin: 0; }
+ul, ol { margin: 0; padding-left: 3cqw; display: grid; gap: 1.3cqw; font-family: var(--f-body); font-size: 2.45cqw; line-height: 1.35; }
+li::marker { color: var(--red); font-family: var(--f-mono); }
+code { font-family: var(--f-mono); font-size: .9em; background: var(--wash); padding: 0 .3em; }
+footer { position: absolute; left: 7cqw; right: 7cqw; bottom: 2.4cqw; display: flex; font-family: var(--f-mono);
+  font-size: 1.1cqw; color: var(--ink-3); border-top: .12cqw solid var(--rule); padding-top: .8cqw; }
+footer span { margin-left: auto; }
+.mark { display: inline-flex; gap: .6cqw; }
+.mark i { width: 2.4cqw; height: 2.4cqw; display: block; }
+.mark i:nth-child(1) { background: var(--red); } .mark i:nth-child(2) { background: var(--yellow); }
+.mark i:nth-child(3) { background: var(--blue); border-radius: 50%; }
+.s-title .in, .s-section .in { align-content: center; }
+.s-title h1 { font-size: 6cqw; max-width: 18ch; }
+.s-section { background: var(--wash); }
+.s-section h1 { font-size: 5.4cqw; max-width: 20ch; }
+.s-section .in::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 2.2cqw; background: var(--red); }
+.meta { display: grid; gap: .5cqw; font-family: var(--f-mono); font-size: 1.9cqw; color: var(--ink-2); }
+.meta p:first-child { color: var(--red); font-weight: 600; }
+.cols { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 2.2cqw; }
+.cols > div { border-top: .5cqw solid var(--blue); padding-top: 1.2cqw; display: grid; gap: 1cqw; align-content: start; }
+.cols > div:nth-child(2) { border-color: var(--red); } .cols > div:nth-child(3) { border-color: var(--yellow); }
+.cols > div:nth-child(4) { border-color: var(--black); } .cols > div:nth-child(5) { border-color: var(--ink-3); }
+.cols p { font-family: var(--f-body); font-size: 2cqw; line-height: 1.35; overflow-wrap: anywhere; }
+.cols[style*="--n:4"] p, .cols[style*="--n:5"] p { font-size: 1.6cqw; }
+.cols[style*="--n:4"] h3, .cols[style*="--n:5"] h3 { font-size: 1.8cqw; }
+.label { font-family: var(--f-mono); font-size: 1.5cqw; letter-spacing: .12em; text-transform: uppercase; color: var(--red); }
+.big { font-size: 13cqw; font-weight: 700; line-height: 1; color: var(--blue); }
+.cap { font-family: var(--f-body); font-size: 2.3cqw; max-width: 60ch; color: var(--ink-2); }
+blockquote { margin: 0; font-family: var(--f-body); font-style: italic; font-size: 4cqw; line-height: 1.25; max-width: 30ch;
+  border-left: 1cqw solid var(--yellow); padding-left: 2.4cqw; }
+pre { margin: 0; background: var(--black); color: #f2f2f2; padding: 2cqw 2.4cqw; font-family: var(--f-mono);
+  font-size: 1.5cqw; line-height: 1.45; white-space: pre; overflow: hidden; border-left: 1cqw solid var(--blue); }
+pre code { background: none; padding: 0; font-size: 1em; }
+.flow { display: flex; flex-wrap: wrap; align-items: center; gap: 1cqw; margin-top: 3cqw; }
+.flow span { border: .3cqw solid var(--black); padding: 1.4cqw 1.6cqw; font-size: 2.1cqw; font-weight: 600; }
+.flow span:nth-of-type(3n+1) { background: var(--blue); color: var(--white); border-color: var(--blue); }
+.flow span:nth-of-type(3n+2) { background: var(--yellow); border-color: var(--yellow); }
+.flow i { font-style: normal; font-size: 2.6cqw; color: var(--red); }
+.agenda { list-style: none; padding: 0; display: block; columns: 2; column-gap: 4cqw; font-size: 1.75cqw; font-family: var(--f-display); }
+.agenda li { display: grid; grid-template-columns: 6cqw 4.5cqw 1fr; padding: .7cqw 0; border-bottom: .1cqw solid var(--rule); break-inside: avoid; }
+.agenda span { font-family: var(--f-mono); color: var(--ink-3); }
+.agenda b { font-family: var(--f-mono); color: var(--red); }
+.agenda .k-lab { font-weight: 600; } .agenda .k-break { color: var(--ink-3); font-style: italic; }
+.tag { justify-self: start; font-family: var(--f-mono); font-size: 1.4cqw; letter-spacing: .14em; text-transform: uppercase;
+  padding: .4cqw 1.2cqw; background: var(--red); color: var(--white); }
+.s-lab { background: var(--wash); }
+.s-demo .tag { background: var(--blue); }
+.min { position: absolute; top: 6cqw; right: 7cqw; font-family: var(--f-mono); font-size: 1.8cqw; background: var(--yellow); padding: .4cqw 1cqw; }
+.note { display: none; }
+#noteview { display: none; max-width: 1100px; margin: 0 auto 8px; padding: 10px 16px; background: #2a2a2a; color: #eee;
+  font-family: var(--f-body); font-size: 17px; line-height: 1.45; min-height: 110px; }
+.notes-on #noteview { display: block; }
+.bar { position: sticky; bottom: 0; display: flex; gap: 10px; justify-content: center; align-items: center; padding: 10px; font-family: var(--f-mono); font-size: 13px; }
+.bar button { background: #333; color: #eee; border: 1px solid #555; padding: 6px 12px; cursor: pointer; font: inherit; }
+.bar button:focus-visible { outline: 2px solid var(--yellow); }
+@media print {
+  @page { size: 13.333in 7.5in; margin: 0; }
+  html, body { background: var(--white); height: auto; }
+  .deck { display: block; padding: 0; min-height: 0; }
+  .slide { display: block !important; width: 13.333in; height: 7.5in; aspect-ratio: auto; box-shadow: none; break-after: page; }
+  .bar, #noteview { display: none !important; }
+}

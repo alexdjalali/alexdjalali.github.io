@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day 1 check and artifact rubric · Enforcing Engineering Discipline with AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;600;700&family=IBM+Plex+Serif:ital,wght@0,400;0,600;1,400&display=swap">
+<style>
+/* Kit pages in the site's Byrne's Euclid palette (assets/css/tokens.css): a masthead, one
+   reading column, typed callouts for facilitator cues; print-friendly for the PDFs. */
+:root {
+  --red: #D62718; --yellow: #F5C400; --blue: #1F4E9E; --black: #111111; --white: #FFFFFF;
+  --ink-2: #3A3A3A; --ink-3: #4A4A4A; --rule: #D9D9D9; --wash: #F7F7F5;
+  --green: #1E6B3A;
+  --f-display: "IBM Plex Sans", system-ui, sans-serif;
+  --f-body: "IBM Plex Serif", Georgia, serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--white); color: var(--black); font-family: var(--f-body); font-size: 17px; line-height: 1.6; }
+.wrap { max-width: 50rem; margin-inline: auto; padding-inline: clamp(16px, 4vw, 32px); }
+main.wrap { padding-block: 24px 64px; }
+h1, h2, h3, h4 { font-family: var(--f-display); line-height: 1.2; text-wrap: balance; }
+h2 { font-size: 1.6rem; margin: 2.4em 0 .6em; padding-top: .6em; border-top: 4px solid var(--black); }
+h3 { font-size: 1.2rem; margin: 1.8em 0 .4em; color: var(--blue); }
+h4 { font-size: 1rem; margin: 1.4em 0 .3em; }
+a { color: var(--blue); text-underline-offset: 3px; }
+a:focus-visible { outline: 2px solid var(--yellow); outline-offset: 2px; }
+code { font-family: var(--f-mono); font-size: .88em; background: var(--wash); padding: 1px 4px; }
+pre { background: var(--black); color: #f2f2f2; padding: 14px 16px; overflow-x: auto; border-left: 6px solid var(--blue); }
+pre code { background: none; padding: 0; color: inherit; }
+blockquote { margin: 1em 0; padding-left: 1em; border-left: 5px solid var(--yellow); font-style: italic; color: var(--ink-2); }
+table { border-collapse: collapse; width: 100%; font-size: .92rem; margin: 1em 0; }
+th, td { text-align: left; vertical-align: top; padding: 6px 8px; border-bottom: 1px solid var(--rule); }
+th { font-family: var(--f-display); background: var(--wash); }
+.scroll { overflow-x: auto; }
+.mast { border-bottom: 4px solid var(--black); padding-block: 22px 26px; }
+.mast .top { display: flex; align-items: center; gap: 14px; font-family: var(--f-mono); font-size: .85rem; margin: 0 0 18px; }
+.mast .top a { color: var(--ink-2); }
+.mark { display: inline-flex; gap: 5px; }
+.mark i { display: block; width: 16px; height: 16px; }
+.mark i:nth-child(1) { background: var(--red); } .mark i:nth-child(2) { background: var(--yellow); }
+.mark i:nth-child(3) { background: var(--blue); border-radius: 50%; }
+.kicker { font-family: var(--f-mono); font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; color: var(--red); margin: 0; }
+.mast h1 { font-size: clamp(1.8rem, 4vw, 2.6rem); margin: .2em 0 .3em; }
+.sub { margin: 0; color: var(--ink-2); max-width: 44rem; }
+.sched td.t { font-family: var(--f-mono); white-space: nowrap; }
+.sched td:nth-child(2) { font-family: var(--f-mono); color: var(--red); font-weight: 600; }
+.sched .k-break td { color: var(--ink-3); background: var(--wash); }
+.sched .k-lab td:nth-child(3) strong::before { content: "Lab · "; color: var(--red); font-family: var(--f-mono); font-size: .85em; }
+.cue { margin: 1em 0; padding: 10px 14px; border-left: 6px solid var(--blue); background: var(--wash); }
+.cue > :first-child { margin-top: 0; } .cue > :last-child { margin-bottom: 0; }
+.cue::before { display: block; font-family: var(--f-mono); font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; margin-bottom: 4px; }
+.cue.say { border-color: var(--blue); } .cue.say::before { content: "Say"; color: var(--blue); }
+.cue.do { border-color: var(--green); } .cue.do::before { content: "Do"; color: var(--green); }
+.cue.watch { border-color: var(--red); } .cue.watch::before { content: "Watch for"; color: var(--red); }
+.cue.key { border-color: var(--yellow); } .cue.key::before { content: "Answer key"; color: var(--ink-2); }
+.cue.done { border-color: var(--black); } .cue.done::before { content: "Done when"; color: var(--black); }
+.write { min-height: 5.5em; border: 1px dashed var(--ink-3); margin: .6em 0 1.2em; padding: 6px 10px; color: var(--ink-3); font-size: .85rem; }
+.docs { list-style: none; padding: 0; display: grid; gap: 10px; }
+.docs li { display: grid; grid-template-columns: 9rem 1fr; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--rule); }
+.docs .k { font-family: var(--f-mono); font-size: .8rem; text-transform: uppercase; letter-spacing: .1em; color: var(--red); }
+.docs a + a { margin-left: 12px; }
+@media print {
+  body { font-size: 11pt; }
+  .mast .top a { display: none; }
+  h2 { break-after: avoid; } pre, table, .cue { break-inside: avoid; }
+  a { color: inherit; }
+}
+</style>
+</head>
+<body>
+<header class='mast'><div class='wrap'><p class='top'><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><a href='index.html'>← Course kit</a></p><p class='kicker'>Assessment kit · Day 1 · Facilitators</p><h1>Day 1 check and artifact rubric</h1><p class='sub'>The check is formative: participants mark their own and the room discusses the misses. The rubric is for the facilitator&#x27;s walk-round during L5 and for any certificate of completion.</p></div></header><main class='wrap'><h2 id="check-answers">Check: answers</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Answer</th>
+<th>Points to draw out</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>CLAUDE.md</td>
+<td>Rules load by path, skills when invoked, templates when a skill reads them.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>About twenty times</td>
+<td>Each always-loaded line is paid on every turn; scoped, it's paid only on the turns that need it.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Any of: style a linter enforces, tutorials, motivational prose, material only some sessions need</td>
+<td>"Read on every turn, checked against reality never" is how text rots.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>A hook</td>
+<td>Instructions are followed usually; a hook runs every time. Rules for judgment, hooks for must-hold.</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Standard library, a dependency already in the repo, the shared library</td>
+<td>Order matters: the cheapest thing to own comes first.</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Release in the last 12 months, compatible license, real production adopters, no open critical advisory</td>
+<td>Stars measure attention, not maintenance or fitness. Evidence is checked on the day, never from memory.</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Agents made typing cheap; decisions, novelty and what breaks stay expensive</td>
+<td>Print what the score means next to the number.</td>
+</tr>
+<tr>
+<td>8</td>
+<td>It names no file or decision and doesn't end in a question, task or evidence</td>
+<td>Rewrite: "<code>settle</code> on 500 people: is O(n log n) fine? checked: 500 balances settle in 2 ms."</td>
+</tr>
+<tr>
+<td>9</td>
+<td><code>docs/local/plans/</code>, gitignored</td>
+<td>Plans are working notes for the agent, not a deliverable; this is also why worktrees arrive without them (Day 3).</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Only for a decision that's the user's, a destructive or outward-facing step, or a blocker</td>
+<td>Not to report progress, and never to ask "should I continue?"</td>
+</tr>
+</tbody>
+</table>
+<h2 id="artifact-rubric">Artifact rubric</h2>
+<p>Score each artifact Meets, Partly or Not yet. A participant completes Day 1 with Meets on four of the five.</p>
+<table>
+<thead>
+<tr>
+<th>Artifact</th>
+<th>Meets</th>
+<th>Partly</th>
+<th>Not yet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>CLAUDE.md</code></td>
+<td>under 60 lines; layout, commands, cadence, working rules; says what to do when docs and code disagree</td>
+<td>over 60 lines or carries style advice</td>
+<td>missing, or a pasted generic template</td>
+</tr>
+<tr>
+<td>Rules</td>
+<td>two path-scoped rules with correct <code>paths:</code>; standards moved out of CLAUDE.md, not copied</td>
+<td>one rule, or rules duplicated in CLAUDE.md</td>
+<td>none</td>
+</tr>
+<tr>
+<td>ADR</td>
+<td>two or more options, one stdlib; dated evidence for any library; decision by a person; timeout and failure behavior stated</td>
+<td>options without evidence, or a decision the agent made</td>
+<td>none</td>
+</tr>
+<tr>
+<td>Stories</td>
+<td>each one commit with testable criteria; five scores with reasons; gaps ending in a question, task or evidence; the missing date found</td>
+<td>scores without reasons, or generic gaps</td>
+<td>requests copied, not decomposed</td>
+</tr>
+<tr>
+<td>Plan</td>
+<td><code>Status: APPROVED</code>; gaps answered; tasks test-first; at least one agent decision pushed back on</td>
+<td>approved without reading, or tasks code-first</td>
+<td>no plan</td>
+</tr>
+</tbody>
+</table>
+<h2 id="what-to-watch-for-during-the-labs">What to watch for during the labs</h2>
+<ul>
+<li>A 200-line CLAUDE.md "because more context is better". Ask what each line costs on a turn that doesn't need it.</li>
+<li>Rules without frontmatter, which load always and save nothing.</li>
+<li>An ADR where the agent filled in Decision. Ask who will defend it in six months.</li>
+<li>Nobody notices that the CSV request wants a date and <code>Expense</code> has none. If no pair finds it by 2:30, ask the room what columns finance asked for.</li>
+<li>Plans approved in under a minute. Ask the pair to read one task aloud.</li>
+</ul></main>
+</body>
+</html>

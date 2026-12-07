@@ -74,6 +74,7 @@
     - {label: "Download HTML", url: "/presentations/enforcing-engineering-discipline.html", download: true, external: true}
     - {label: "Download PDF", url: "/presentations/enforcing-engineering-discipline.pdf", download: true, external: true}
     - {label: "Script", url: "/presentations/enforcing-engineering-discipline-script.md", download: true, external: true}
+    - {label: "Three-day course", url: "/courses/"}
 
 - figure: talks/esslli-2014-conceptual-epistemic
   sides: [academic]

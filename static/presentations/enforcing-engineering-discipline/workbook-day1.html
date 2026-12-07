@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The lifecycle, written down · Enforcing Engineering Discipline with AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;600;700&family=IBM+Plex+Serif:ital,wght@0,400;0,600;1,400&display=swap">
+<style>
+/* Kit pages in the site's Byrne's Euclid palette (assets/css/tokens.css): a masthead, one
+   reading column, typed callouts for facilitator cues; print-friendly for the PDFs. */
+:root {
+  --red: #D62718; --yellow: #F5C400; --blue: #1F4E9E; --black: #111111; --white: #FFFFFF;
+  --ink-2: #3A3A3A; --ink-3: #4A4A4A; --rule: #D9D9D9; --wash: #F7F7F5;
+  --green: #1E6B3A;
+  --f-display: "IBM Plex Sans", system-ui, sans-serif;
+  --f-body: "IBM Plex Serif", Georgia, serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--white); color: var(--black); font-family: var(--f-body); font-size: 17px; line-height: 1.6; }
+.wrap { max-width: 50rem; margin-inline: auto; padding-inline: clamp(16px, 4vw, 32px); }
+main.wrap { padding-block: 24px 64px; }
+h1, h2, h3, h4 { font-family: var(--f-display); line-height: 1.2; text-wrap: balance; }
+h2 { font-size: 1.6rem; margin: 2.4em 0 .6em; padding-top: .6em; border-top: 4px solid var(--black); }
+h3 { font-size: 1.2rem; margin: 1.8em 0 .4em; color: var(--blue); }
+h4 { font-size: 1rem; margin: 1.4em 0 .3em; }
+a { color: var(--blue); text-underline-offset: 3px; }
+a:focus-visible { outline: 2px solid var(--yellow); outline-offset: 2px; }
+code { font-family: var(--f-mono); font-size: .88em; background: var(--wash); padding: 1px 4px; }
+pre { background: var(--black); color: #f2f2f2; padding: 14px 16px; overflow-x: auto; border-left: 6px solid var(--blue); }
+pre code { background: none; padding: 0; color: inherit; }
+blockquote { margin: 1em 0; padding-left: 1em; border-left: 5px solid var(--yellow); font-style: italic; color: var(--ink-2); }
+table { border-collapse: collapse; width: 100%; font-size: .92rem; margin: 1em 0; }
+th, td { text-align: left; vertical-align: top; padding: 6px 8px; border-bottom: 1px solid var(--rule); }
+th { font-family: var(--f-display); background: var(--wash); }
+.scroll { overflow-x: auto; }
+.mast { border-bottom: 4px solid var(--black); padding-block: 22px 26px; }
+.mast .top { display: flex; align-items: center; gap: 14px; font-family: var(--f-mono); font-size: .85rem; margin: 0 0 18px; }
+.mast .top a { color: var(--ink-2); }
+.mark { display: inline-flex; gap: 5px; }
+.mark i { display: block; width: 16px; height: 16px; }
+.mark i:nth-child(1) { background: var(--red); } .mark i:nth-child(2) { background: var(--yellow); }
+.mark i:nth-child(3) { background: var(--blue); border-radius: 50%; }
+.kicker { font-family: var(--f-mono); font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; color: var(--red); margin: 0; }
+.mast h1 { font-size: clamp(1.8rem, 4vw, 2.6rem); margin: .2em 0 .3em; }
+.sub { margin: 0; color: var(--ink-2); max-width: 44rem; }
+.sched td.t { font-family: var(--f-mono); white-space: nowrap; }
+.sched td:nth-child(2) { font-family: var(--f-mono); color: var(--red); font-weight: 600; }
+.sched .k-break td { color: var(--ink-3); background: var(--wash); }
+.sched .k-lab td:nth-child(3) strong::before { content: "Lab · "; color: var(--red); font-family: var(--f-mono); font-size: .85em; }
+.cue { margin: 1em 0; padding: 10px 14px; border-left: 6px solid var(--blue); background: var(--wash); }
+.cue > :first-child { margin-top: 0; } .cue > :last-child { margin-bottom: 0; }
+.cue::before { display: block; font-family: var(--f-mono); font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; margin-bottom: 4px; }
+.cue.say { border-color: var(--blue); } .cue.say::before { content: "Say"; color: var(--blue); }
+.cue.do { border-color: var(--green); } .cue.do::before { content: "Do"; color: var(--green); }
+.cue.watch { border-color: var(--red); } .cue.watch::before { content: "Watch for"; color: var(--red); }
+.cue.key { border-color: var(--yellow); } .cue.key::before { content: "Answer key"; color: var(--ink-2); }
+.cue.done { border-color: var(--black); } .cue.done::before { content: "Done when"; color: var(--black); }
+.write { min-height: 5.5em; border: 1px dashed var(--ink-3); margin: .6em 0 1.2em; padding: 6px 10px; color: var(--ink-3); font-size: .85rem; }
+.docs { list-style: none; padding: 0; display: grid; gap: 10px; }
+.docs li { display: grid; grid-template-columns: 9rem 1fr; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--rule); }
+.docs .k { font-family: var(--f-mono); font-size: .8rem; text-transform: uppercase; letter-spacing: .1em; color: var(--red); }
+.docs a + a { margin-left: 12px; }
+@media print {
+  body { font-size: 11pt; }
+  .mast .top a { display: none; }
+  h2 { break-after: avoid; } pre, table, .cue { break-inside: avoid; }
+  a { color: inherit; }
+}
+</style>
+</head>
+<body>
+<header class='mast'><div class='wrap'><p class='top'><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><a href='index.html'>← Course kit</a></p><p class='kicker'>Participant workbook · Day 1 · Decide</p><h1>The lifecycle, written down</h1><p class='sub'>Five labs in the Tally repository. Work in pairs, one keyboard, swap at each lab. Boxes are for your notes; the check at the end is for you, not a grade.</p></div></header><main class='wrap'><div class="toc">
+<ul>
+<li><a href="#before-the-first-lab">Before the first lab</a></li>
+<li><a href="#l1">L1 · Write the always-loaded file</a></li>
+<li><a href="#l2">L2 · Scope the rules</a></li>
+<li><a href="#l3">L3 · An ADR for the rates client</a></li>
+<li><a href="#l4">L4 · Stories and scores</a></li>
+<li><a href="#l5">L5 · Write /plan, then use it</a></li>
+<li><a href="#check">Day 1 check</a></li>
+</ul>
+</div>
+<h2 id="before-the-first-lab">Before the first lab</h2>
+<p>You set up Tally before the course (<a href="setup.html">setup</a>). Open a terminal in <code>tally-lab</code>, start <code>claude</code>, and keep a second terminal for running commands yourself. Read <code>README.md</code> and <code>src/tally/</code> before you ask the agent anything. Every lab today produces a file you'll use tomorrow, so commit at the end of each one:</p>
+<pre class="highlight"><code class="language-sh">git add -A &amp;&amp; git commit -m "docs: L1 CLAUDE.md"     # your own message per lab</code></pre>
+<p>Two rules for the whole day. Don't fix Tally's code yet: today is decisions, and the gaps you find go in your notes. And don't open <code>reference/</code> until a lab says to; it's the answer, and reading it first teaches you nothing.</p>
+<div class="write">Gaps I noticed in Tally while reading (file and what's wrong):</div>
+
+<h2 id="l1">L1 · Write the always-loaded file</h2>
+<p><strong>Goal.</strong> A <code>CLAUDE.md</code> at the repository root that tells any agent what Tally is and how to work in it, in under 60 lines. It loads on every turn of every session, so every line has to earn its place.</p>
+<ol>
+<li>
+<p>Ask Claude to draft it:</p>
+<pre class="highlight"><code class="language-text">Read README.md, pyproject.toml, Makefile and src/tally/. Draft a CLAUDE.md for this
+repository: what it is, its layout and which way imports go, the commands to run its
+checks, and how you should work here. Don't write style advice the linter already
+enforces. Show me the draft; don't write the file yet.</code></pre>
+</li>
+<li>
+<p>Read the draft as its next reader will, an agent with no other context. Cut anything that is advice rather than fact, anything a linter enforces, and anything only some sessions need (those become rules in L2).</p>
+</li>
+<li>Add a line about the README. It promises <code>tally settle</code>, which doesn't exist. What should an agent do when a doc and the code disagree?</li>
+<li>Write the file and measure it: <code>wc -lc CLAUDE.md</code>.</li>
+<li>Now open <code>reference/CLAUDE.md</code> and compare. Note one thing you have that it doesn't, and one thing it has that you'd take.</li>
+</ol>
+<div class="write">Lines and characters: ______ / ______. One thing I'd take from the reference:</div>
+
+<div class="cue done">
+<p><code>CLAUDE.md</code> exists, is under 60 lines, names the check commands, and says what to do when docs and code disagree.</p>
+</div>
+<h2 id="l2">L2 · Scope the rules</h2>
+<p><strong>Goal.</strong> Standards that only matter for some files load only for those files.</p>
+<ol>
+<li>
+<p>Create <code>.claude/rules/python.md</code> with frontmatter scoping it to source files:</p>
+<pre class="highlight"><code class="language-markdown">---
+paths:
+  - "src/**/*.py"
+---
+
+## Python in Tally</code></pre>
+<p>Move into it every Python standard from your CLAUDE.md, and add the two that Tally most needs: money is <code>Decimal</code> and shares must add up to the total; an external call sits behind an interface, chosen by configuration, with an explicit timeout.
+2. Create <code>.claude/rules/testing.md</code> scoped to <code>tests/**/*.py</code>: failing test first; for bug fixes, the test comes after the fix and is proven by a revert; unit tests mock only external boundaries; every test says why it matters and what it tests.
+3. Measure <code>CLAUDE.md</code> again.
+4. Start a new <code>claude</code> session, ask it to open <code>tests/unit/test_money.py</code>, then ask which project rules it has loaded and what they say. Do the same with <code>README.md</code> open instead.</p>
+</li>
+</ol>
+<div class="write">CLAUDE.md before / after (characters): ______ / ______. What loaded with the test file open? With only the README?</div>
+
+<p><strong>Other tools.</strong> Cursor reads <code>.cursor/rules/*.mdc</code> with <code>globs:</code>; GitHub Copilot reads <code>.github/instructions/*.instructions.md</code> with <code>applyTo:</code>, plus <code>.github/copilot-instructions.md</code> and <code>AGENTS.md</code>. Same idea, different frontmatter.</p>
+<h2 id="l3">L3 · An ADR for the rates client</h2>
+<p><strong>Goal.</strong> A decision record for how Tally gets exchange rates, written before anyone touches <code>rates.py</code>.</p>
+<ol>
+<li>Read <code>src/tally/rates.py</code>, <code>tests/unit/test_rates.py</code> and <code>docs/requests/multi-currency.md</code>. Run <code>uv run pytest -q tests/unit/test_rates.py</code> and read the failure.</li>
+<li>
+<p>Write <code>docs/adr/0001-&lt;title&gt;.md</code> from <code>reference/docs/adr/0000-template.md</code>, yourself or with the agent:</p>
+<pre class="highlight"><code class="language-text">Draft an ADR for how Tally should fetch exchange rates. Read rates.py, its test and
+docs/requests/multi-currency.md first. Give at least two options, one of them the
+Python standard library. For any third-party library, check today and record: its last
+release date, its license, who uses it in production, and any open security advisory.
+Recommend one option and leave the Decision section for me.</code></pre>
+</li>
+<li>
+<p>Check every fact it recorded about a library: open the project's release page and its license yourself. Anything it couldn't verify must say so.</p>
+</li>
+<li>Make the decision and write it in. Include what the client does when the service is slow or down.</li>
+</ol>
+<div class="write">Our decision, in one sentence. What happens when the rates service hangs?</div>
+
+<div class="cue done">
+<p>The ADR has two or more options with evidence and a date, a decision made by a person, and a stated timeout and failure behavior.</p>
+</div>
+<h2 id="l4">L4 · Stories and scores</h2>
+<p><strong>Goal.</strong> Both product requests turned into stories an agent can finish, scored on what's actually expensive.</p>
+<ol>
+<li>Read <code>docs/requests/settle-up.md</code> and <code>docs/requests/multi-currency.md</code>.</li>
+<li>Split each into stories: one commit each, testable on its own, with acceptance criteria someone could check. Use <code>reference/docs/stories/TEMPLATE.md</code>.</li>
+<li>
+<p>Score each story 1 to 3 on each axis, with a short reason:</p>
+<table>
+<thead>
+<tr>
+<th>Axis</th>
+<th>1</th>
+<th>3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Decisions</td>
+<td>none open</td>
+<td>several, a person must make them</td>
+</tr>
+<tr>
+<td>Novelty</td>
+<td>done before in this repo</td>
+<td>nothing like it here</td>
+</tr>
+<tr>
+<td>Operational surface</td>
+<td>code only</td>
+<td>config, data format, deploy, permissions</td>
+</tr>
+<tr>
+<td>Blast radius</td>
+<td>one command misbehaves</td>
+<td>every balance could be wrong</td>
+</tr>
+<tr>
+<td>Context cost</td>
+<td>one module</td>
+<td>most of the repo</td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>
+<p>List gaps and unknowns. Each names a file or decision and ends in a question for the product owner, a task, or <code>checked: &lt;evidence&gt;</code>. Read the requests closely: at least one asks for something Tally doesn't store.</p>
+</li>
+<li>For the multi-currency stories, write down which files each one owns. Could three people work on them at once without touching the same file?</li>
+</ol>
+<div class="write">Our hardest gap, and the question it ends in:</div>
+
+<div class="write">Multi-currency stories and the files each owns:</div>
+
+<h2 id="l5">L5 · Write /plan, then use it</h2>
+<p><strong>Goal.</strong> A planning skill, and an approved plan for settle-up that the agent will implement tomorrow.</p>
+<ol>
+<li>Create <code>.claude/skills/plan/SKILL.md</code>. The frontmatter needs a <code>name</code> and a <code>description</code>; the description decides when the skill fires, so say what it does and when to use it. The body is numbered steps: read docs then code; write gaps and ask them one at a time; split into scored stories; tasks test-first; write <code>docs/local/plans/&lt;slug&gt;.md</code>; show it and stop.</li>
+<li>Copy <code>reference/docs/plans/TEMPLATE.md</code> to <code>docs/plans/TEMPLATE.md</code> and point the skill at it.</li>
+<li>Run <code>/plan docs/requests/settle-up.md</code>. Answer its questions. If it decided something that was yours to decide ("fewest payments" has more than one reading), push back.</li>
+<li>Read the plan. Approve it, or send it back with one specific change. On approval, set <code>Status: APPROVED</code>.</li>
+<li>Compare your skill with <code>reference/.claude/skills/plan/SKILL.md</code>.</li>
+</ol>
+<div class="write">One thing the agent decided that should have been ours:</div>
+
+<div class="cue done">
+<p><code>docs/local/plans/settle-up.md</code> exists with <code>Status: APPROVED</code>, gaps answered, stories scored, and test-first tasks. Keep it: <code>/implement</code> runs it at 10:45 tomorrow.</p>
+</div>
+<h2 id="check">Day 1 check</h2>
+<p>Five minutes, on your own. Answers are discussed in the room.</p>
+<ol>
+<li>Which loads on every turn: CLAUDE.md, a path-scoped rule, a skill body, or a template?</li>
+<li>A rule is relevant on 1 turn in 20. Roughly how much cheaper is it as a path-scoped rule than as a line in CLAUDE.md?</li>
+<li>Name one thing that should never go in CLAUDE.md.</li>
+<li>Something must hold every time, such as no force-push to main. Rule or hook? Why?</li>
+<li>In adopt-before-build, what comes before "a well-regarded third-party tool"?</li>
+<li>Name two pieces of evidence you check before adopting a library. Why aren't GitHub stars one of them?</li>
+<li>Why score stories on decisions and blast radius instead of in story points?</li>
+<li>A gap reads "performance might be an issue". What's wrong with it?</li>
+<li>Where does the plan live, and why is that folder gitignored?</li>
+<li>After the plan is approved, when may the agent stop and ask you something?</li>
+</ol></main>
+</body>
+</html>

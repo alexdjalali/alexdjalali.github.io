@@ -31,14 +31,29 @@ TIYA_DAYS = (
 """``(colour, label)`` for each TIYA course day."""
 
 
-def _course_days(taught: tuple[int, ...], dates: tuple[str, ...] = ()) -> Fig:
-    """Draw the three TIYA days, washing the ``taught`` ones (1-based) and outlining the rest.
+DISCIPLINE_DAYS = (
+    (B, "Decide"),
+    (Y, "Build &amp; Ship"),
+    (R, "Scale"),
+)
+"""``(colour, label)`` for each day of Enforcing Engineering Discipline: one lifecycle phase each."""
+
+DISCIPLINE_LABS = 14
+"""Labs in the discipline course (``course.py`` in its kit), all in one repository."""
+
+
+def _course_days(
+    taught: tuple[int, ...],
+    dates: tuple[str, ...] = (),
+    days: tuple[tuple[str, str], ...] = TIYA_DAYS,
+) -> Fig:
+    """Draw three course ``days``, washing the ``taught`` ones (1-based) and outlining the rest.
 
     ``dates`` labels the taught days, in order, for one delivery; the course figure passes none.
     """
     when = dict(zip(taught, dates, strict=True)) if dates else {}
     f = Fig(LEAD)
-    for i, (c, label) in enumerate(TIYA_DAYS):
+    for i, (c, label) in enumerate(days):
         x = 10 + i * 28
         if i + 1 in taught:
             f.wash(rect(x, 30, 24, 24, c))
@@ -77,6 +92,17 @@ def days_two_three(_ctx: FigureContext) -> Figure:
     caption = (
         "Three squares for the three TIYA course days; day 1 is an outline, and days 2 and 3, "
         "agentic AI on December 1 and advanced agents on December 2, are filled in"
+    )
+    return Figure(f.svg(), caption)
+
+
+def discipline_days(_ctx: FigureContext) -> Figure:
+    """Draw Enforcing Engineering Discipline: three days, one lifecycle phase each, one repository."""
+    f = _course_days((1, 2, 3), days=DISCIPLINE_DAYS)
+    f.text(50, 86, f"{DISCIPLINE_LABS} labs · one repository", 3.2)
+    caption = (
+        "Three squares for the three course days, one phase of the lifecycle each: decide, build "
+        f"and ship, scale; {DISCIPLINE_LABS} labs run in one repository"
     )
     return Figure(f.svg(), caption)
 

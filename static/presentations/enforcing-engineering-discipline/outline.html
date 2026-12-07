@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Enforcing Engineering Discipline with AI · Enforcing Engineering Discipline with AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;600;700&family=IBM+Plex+Serif:ital,wght@0,400;0,600;1,400&display=swap">
+<style>
+/* Kit pages in the site's Byrne's Euclid palette (assets/css/tokens.css): a masthead, one
+   reading column, typed callouts for facilitator cues; print-friendly for the PDFs. */
+:root {
+  --red: #D62718; --yellow: #F5C400; --blue: #1F4E9E; --black: #111111; --white: #FFFFFF;
+  --ink-2: #3A3A3A; --ink-3: #4A4A4A; --rule: #D9D9D9; --wash: #F7F7F5;
+  --green: #1E6B3A;
+  --f-display: "IBM Plex Sans", system-ui, sans-serif;
+  --f-body: "IBM Plex Serif", Georgia, serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--white); color: var(--black); font-family: var(--f-body); font-size: 17px; line-height: 1.6; }
+.wrap { max-width: 50rem; margin-inline: auto; padding-inline: clamp(16px, 4vw, 32px); }
+main.wrap { padding-block: 24px 64px; }
+h1, h2, h3, h4 { font-family: var(--f-display); line-height: 1.2; text-wrap: balance; }
+h2 { font-size: 1.6rem; margin: 2.4em 0 .6em; padding-top: .6em; border-top: 4px solid var(--black); }
+h3 { font-size: 1.2rem; margin: 1.8em 0 .4em; color: var(--blue); }
+h4 { font-size: 1rem; margin: 1.4em 0 .3em; }
+a { color: var(--blue); text-underline-offset: 3px; }
+a:focus-visible { outline: 2px solid var(--yellow); outline-offset: 2px; }
+code { font-family: var(--f-mono); font-size: .88em; background: var(--wash); padding: 1px 4px; }
+pre { background: var(--black); color: #f2f2f2; padding: 14px 16px; overflow-x: auto; border-left: 6px solid var(--blue); }
+pre code { background: none; padding: 0; color: inherit; }
+blockquote { margin: 1em 0; padding-left: 1em; border-left: 5px solid var(--yellow); font-style: italic; color: var(--ink-2); }
+table { border-collapse: collapse; width: 100%; font-size: .92rem; margin: 1em 0; }
+th, td { text-align: left; vertical-align: top; padding: 6px 8px; border-bottom: 1px solid var(--rule); }
+th { font-family: var(--f-display); background: var(--wash); }
+.scroll { overflow-x: auto; }
+.mast { border-bottom: 4px solid var(--black); padding-block: 22px 26px; }
+.mast .top { display: flex; align-items: center; gap: 14px; font-family: var(--f-mono); font-size: .85rem; margin: 0 0 18px; }
+.mast .top a { color: var(--ink-2); }
+.mark { display: inline-flex; gap: 5px; }
+.mark i { display: block; width: 16px; height: 16px; }
+.mark i:nth-child(1) { background: var(--red); } .mark i:nth-child(2) { background: var(--yellow); }
+.mark i:nth-child(3) { background: var(--blue); border-radius: 50%; }
+.kicker { font-family: var(--f-mono); font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; color: var(--red); margin: 0; }
+.mast h1 { font-size: clamp(1.8rem, 4vw, 2.6rem); margin: .2em 0 .3em; }
+.sub { margin: 0; color: var(--ink-2); max-width: 44rem; }
+.sched td.t { font-family: var(--f-mono); white-space: nowrap; }
+.sched td:nth-child(2) { font-family: var(--f-mono); color: var(--red); font-weight: 600; }
+.sched .k-break td { color: var(--ink-3); background: var(--wash); }
+.sched .k-lab td:nth-child(3) strong::before { content: "Lab · "; color: var(--red); font-family: var(--f-mono); font-size: .85em; }
+.cue { margin: 1em 0; padding: 10px 14px; border-left: 6px solid var(--blue); background: var(--wash); }
+.cue > :first-child { margin-top: 0; } .cue > :last-child { margin-bottom: 0; }
+.cue::before { display: block; font-family: var(--f-mono); font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; margin-bottom: 4px; }
+.cue.say { border-color: var(--blue); } .cue.say::before { content: "Say"; color: var(--blue); }
+.cue.do { border-color: var(--green); } .cue.do::before { content: "Do"; color: var(--green); }
+.cue.watch { border-color: var(--red); } .cue.watch::before { content: "Watch for"; color: var(--red); }
+.cue.key { border-color: var(--yellow); } .cue.key::before { content: "Answer key"; color: var(--ink-2); }
+.cue.done { border-color: var(--black); } .cue.done::before { content: "Done when"; color: var(--black); }
+.write { min-height: 5.5em; border: 1px dashed var(--ink-3); margin: .6em 0 1.2em; padding: 6px 10px; color: var(--ink-3); font-size: .85rem; }
+.docs { list-style: none; padding: 0; display: grid; gap: 10px; }
+.docs li { display: grid; grid-template-columns: 9rem 1fr; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--rule); }
+.docs .k { font-family: var(--f-mono); font-size: .8rem; text-transform: uppercase; letter-spacing: .1em; color: var(--red); }
+.docs a + a { margin-left: 12px; }
+@media print {
+  body { font-size: 11pt; }
+  .mast .top a { display: none; }
+  h2 { break-after: avoid; } pre, table, .cue { break-inside: avoid; }
+  a { color: inherit; }
+}
+</style>
+</head>
+<body>
+<header class='mast'><div class='wrap'><p class='top'><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><a href='index.html'>← Course kit</a></p><p class='kicker'>Course outline</p><h1>Enforcing Engineering Discipline with AI</h1><p class='sub'>Three days, fourteen modules, fourteen labs, one repository. For working engineers and the leads who set their team&#x27;s standards.</p></div></header><main class='wrap'><h2 id="why-this-course">Why this course</h2>
+<p>Every engineering team already knows the lifecycle: decide, design, plan, implement, test, verify, ship. The trouble was never knowing it. It was following it every time, under deadline pressure. AI coding agents make that worse and better at once. Worse, because an agent makes every phase trivially easy to skip ("build me an app" goes straight to code). Better, because an agent will follow written-down standards every time, without fatigue, and a hook or a gate will hold even when the agent doesn't.</p>
+<p>This course teaches teams to write their discipline down in a form an agent works from, and to keep it cheap to run. The second half matters as much as the first: every rule, check and review has a running cost, paid every time it fires, and a system that ignores that spends its life re-running lint on half-written code and reviewing its own reviews. The material comes from nine months of running such a system on real work and the history of what had to change, written up in <a href="/posts/anatomy-revisited/">Anatomy, Revisited</a>.</p>
+<h2 id="who-its-for">Who it's for</h2>
+<p>Working software engineers and tech leads who already use an AI coding assistant, or are about to, and want it to follow their team's process instead of improvising one. Examples are in Python; nothing in the course depends on Python, and the capstone runs on each participant's own repository in their own language.</p>
+<p><strong>Prerequisites.</strong> Comfortable at a terminal, with git and with one test framework. A laptop with Claude Code, uv, git and make (<a href="setup.html">setup</a>). No prior experience configuring an agent.</p>
+<h2 id="what-participants-leave-able-to-do">What participants leave able to do</h2>
+<ol>
+<li>Write a project's always-loaded instructions, and keep them small by scoping everything else to where it's needed.</li>
+<li>Record decisions as ADRs, with an adopt-before-build search and evidence checked on the day.</li>
+<li>Decompose a request into stories an agent can finish, scored on decisions, novelty, operational surface, blast radius and context cost, with gaps that end in a question.</li>
+<li>Author skills that plan, implement test-first, fix bugs with revert-proven tests, review once and verify once.</li>
+<li>Set the cadence of checks (format per edit, lint per story, the full gate once) and write a gate that reports every failure in one run.</li>
+<li>Write hooks that ask a person before dangerous commands or suppressions, and test that they fire.</li>
+<li>Put an external boundary behind a seam chosen by configuration, with a timeout.</li>
+<li>Keep a long session on track through compaction, and run independent stories as parallel lanes in their own worktrees.</li>
+</ol>
+<h2 id="day-1-decide-the-lifecycle-written-down">Day 1 · Decide: the lifecycle, written down</h2>
+<div class='scroll'><table class='sched'><thead><tr><th>Time</th><th></th><th>Block</th></tr></thead><tbody><tr class='k-open'><td class='t'>9:00–9:30</td><td></td><td><strong>Opening: the lifecycle hasn&#x27;t changed</strong><br>Why the process you already believe in is now enforceable, and what skipping it at machine speed costs.</td></tr><tr class='k-talk'><td class='t'>9:30–10:00</td><td>M1</td><td><strong>Anatomy of an agent system</strong><br>Instructions, rules, skills, hooks and subagents: what each is for and when each loads.</td></tr><tr class='k-lab'><td class='t'>10:00–10:30</td><td>L1</td><td><strong>Write the always-loaded file</strong><br>A project CLAUDE.md for Tally, under 60 lines.</td></tr><tr class='k-break'><td class='t'>10:30–10:45</td><td></td><td><strong>Break</strong></td></tr><tr class='k-talk'><td class='t'>10:45–11:05</td><td>M2</td><td><strong>Context is the budget</strong><br>Every always-loaded line is paid for on every turn; load a rule where it&#x27;s needed and nowhere else.</td></tr><tr class='k-lab'><td class='t'>11:05–11:30</td><td>L2</td><td><strong>Scope the rules</strong><br>Move standards out of CLAUDE.md into path-scoped rules and measure what that saves.</td></tr><tr class='k-talk'><td class='t'>11:30–11:45</td><td>M3</td><td><strong>Decisions before code</strong><br>ADRs, adopt-before-build, and why the human decides.</td></tr><tr class='k-lab'><td class='t'>11:45–12:15</td><td>L3</td><td><strong>An ADR for the rates client</strong><br>Decide how Tally talks to the exchange-rate service, with evidence.</td></tr><tr class='k-break'><td class='t'>12:15–1:15</td><td></td><td><strong>Lunch</strong></td></tr><tr class='k-talk'><td class='t'>1:15–1:40</td><td>M4</td><td><strong>Stories an agent can finish</strong><br>Decomposition, the five-axis score, and gaps that end in a question.</td></tr><tr class='k-lab'><td class='t'>1:40–2:45</td><td>L4</td><td><strong>Stories and scores</strong><br>Turn both product requests into scored stories with their gaps.</td></tr><tr class='k-break'><td class='t'>2:45–3:00</td><td></td><td><strong>Break</strong></td></tr><tr class='k-talk'><td class='t'>3:00–3:20</td><td>M5</td><td><strong>The plan and its one gate</strong><br>A plan skill, a plan file, and approval as the only stop.</td></tr><tr class='k-lab'><td class='t'>3:20–4:15</td><td>L5</td><td><strong>Write /plan, then use it</strong><br>Author the plan skill and plan the settle-up story with it.</td></tr><tr class='k-assess'><td class='t'>4:15–4:30</td><td></td><td><strong>Day 1 check and close</strong><br>Ten-question check; what carries into Day 2.</td></tr></tbody></table></div>
+
+<h2 id="day-2-build-ship-checks-that-run-once">Day 2 · Build &amp; Ship: checks that run once</h2>
+<div class='scroll'><table class='sched'><thead><tr><th>Time</th><th></th><th>Block</th></tr></thead><tbody><tr class='k-open'><td class='t'>9:00–9:15</td><td></td><td><strong>Recap: plausible is not correct</strong><br>AI code is a statistical approximation; a test is an invariant.</td></tr><tr class='k-talk'><td class='t'>9:15–9:40</td><td>M6</td><td><strong>TDD with an agent</strong><br>Red, green, refactor; the bug-fix exception; the test-double policy.</td></tr><tr class='k-lab'><td class='t'>9:40–10:30</td><td>L6</td><td><strong>Fix the lost cent</strong><br>A /fix skill, the rounding bug, and the revert that proves the test.</td></tr><tr class='k-break'><td class='t'>10:30–10:45</td><td></td><td><strong>Break</strong></td></tr><tr class='k-lab'><td class='t'>10:45–11:45</td><td>L7</td><td><strong>Build settle-up</strong><br>An /implement skill runs yesterday&#x27;s approved plan, story by story.</td></tr><tr class='k-talk'><td class='t'>11:45–12:15</td><td>M7</td><td><strong>Run it once</strong><br>The cadence table, capture once and read many, and never fail fast.</td></tr><tr class='k-break'><td class='t'>12:15–1:15</td><td></td><td><strong>Lunch</strong></td></tr><tr class='k-lab'><td class='t'>1:15–2:00</td><td>L8</td><td><strong>One gate, every failure</strong><br>Rewrite Tally&#x27;s gate and its edit hook to the cadence.</td></tr><tr class='k-talk'><td class='t'>2:00–2:15</td><td>M8</td><td><strong>Guards that ask</strong><br>Hooks that put a decision in front of a person, and tests that prove they fire.</td></tr><tr class='k-lab'><td class='t'>2:15–2:45</td><td>L9</td><td><strong>Two guards, tested both ways</strong><br>A shell guard and a suppression guard, each with tests.</td></tr><tr class='k-break'><td class='t'>2:45–3:00</td><td></td><td><strong>Break</strong></td></tr><tr class='k-talk'><td class='t'>3:00–3:20</td><td>M9</td><td><strong>Review once, docs first, ship</strong><br>One review over the chain, fixes never re-reviewed, docs in the same commit.</td></tr><tr class='k-lab'><td class='t'>3:20–4:15</td><td>L10</td><td><strong>Review and verify settle-up</strong><br>/review and /verify over the settle-up commits; the gate once, last.</td></tr><tr class='k-assess'><td class='t'>4:15–4:30</td><td></td><td><strong>Day 2 check and close</strong><br>Ten-question check; the settle-up branch is the artifact.</td></tr></tbody></table></div>
+
+<h2 id="day-3-scale-many-agents-one-discipline">Day 3 · Scale: many agents, one discipline</h2>
+<div class='scroll'><table class='sched'><thead><tr><th>Time</th><th></th><th>Block</th></tr></thead><tbody><tr class='k-talk'><td class='t'>9:00–9:30</td><td>M10</td><td><strong>Generate, don&#x27;t hand-write</strong><br>Rules and skills as generated output; seams as declared shapes; carrying it all to Cursor and Copilot.</td></tr><tr class='k-lab'><td class='t'>9:30–10:30</td><td>L11</td><td><strong>The rates seam</strong><br>A Protocol, a stub, an HTTP backend with a timeout, chosen by config.</td></tr><tr class='k-break'><td class='t'>10:30–10:45</td><td></td><td><strong>Break</strong></td></tr><tr class='k-talk'><td class='t'>10:45–11:05</td><td>M11</td><td><strong>Models by role, and compaction</strong><br>Which model does what, why one chain stays on one model, and the window that kept summarizing itself.</td></tr><tr class='k-lab'><td class='t'>11:05–11:30</td><td>L12</td><td><strong>Survive compaction</strong><br>A compact-anchor hook and model pins on the skills.</td></tr><tr class='k-demo'><td class='t'>11:30–12:15</td><td>M12</td><td><strong>One checkout per story</strong><br>Worktrees, the files git doesn&#x27;t carry, and cleaning up after merge.</td></tr><tr class='k-break'><td class='t'>12:15–1:15</td><td></td><td><strong>Lunch</strong></td></tr><tr class='k-talk'><td class='t'>1:15–1:30</td><td>M13</td><td><strong>Lanes</strong><br>Parallel agents on stories that share no files, merged in order.</td></tr><tr class='k-lab'><td class='t'>1:30–2:45</td><td>L13</td><td><strong>Three lanes, one epic</strong><br>Run the multi-currency stories side by side and merge them.</td></tr><tr class='k-break'><td class='t'>2:45–3:00</td><td></td><td><strong>Break</strong></td></tr><tr class='k-talk'><td class='t'>3:00–3:15</td><td>M14</td><td><strong>Keep going</strong><br>Attention is a cost too; finish the authorized block.</td></tr><tr class='k-lab'><td class='t'>3:15–4:10</td><td>L14</td><td><strong>Capstone: your own repository</strong><br>Audit your repo and leave with its CLAUDE.md, one rule, one guard and one gate.</td></tr><tr class='k-assess'><td class='t'>4:10–4:30</td><td></td><td><strong>Show and tell, check, close</strong><br>Three capstones on screen; the course check; what to do Monday.</td></tr></tbody></table></div>
+
+<h2 id="the-lab-repository">The lab repository</h2>
+<p><strong>Tally</strong> is a small Python service for splitting shared expenses (money, ledger, store, command line, and an exchange-rate client), about 150 lines with no runtime dependencies. It comes with gaps planted for the labs to find: a documented command that doesn't exist, a rounding bug, a test that calls the network, a gate that stops at its first failure, a suppression hiding a type error, an external call with no timeout, and two product requests with a requirement the data model can't meet. Participants find each one with an agent in the loop and close it the disciplined way.</p>
+<p>Tally ships with a <code>reference/</code> configuration showing where the course ends up: a project CLAUDE.md, two path-scoped rules, six skills, four tested hooks, a gate and the templates the skills fill in. Participants compare with it after each lab, never before.</p>
+<h2 id="formats">Formats</h2>
+<ul>
+<li><strong>Onsite, three consecutive days</strong>, 9:00 to 4:30, up to 16 participants per facilitator. Labs run in pairs on Days 1 and 2 and in threes for the Day 3 lanes.</li>
+<li><strong>Remote</strong>, as six half-days: each course day splits at lunch. The labs are unchanged; pairs work in breakout rooms.</li>
+<li><strong>Day 1 alone</strong> works as a standalone workshop for leads deciding how their team will adopt an agent.</li>
+</ul>
+<h2 id="materials">Materials</h2>
+<p>Slides with speaker notes, a workbook per day, an agenda per day, an assessment kit per day (a ten-question check and an artifact rubric), a facilitator guide with timings, cues and the answer key, and the Tally lab repository, all on this site.</p>
+<h2 id="about-the-sources">About the sources</h2>
+<p>Figures quoted in the course (sizes of instruction files, commit counts, prompt counts, eval scores) come from the git history and local history of my own agent configuration, reported in Anatomy, Revisited. Parts of that system are newer than others, and the course says so where it matters: the parallel-lanes workflow taught on Day 3 is shipped but had not yet run on a real project when the course was written.</p></main>
+</body>
+</html>
